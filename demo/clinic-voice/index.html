@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinic Voice Agent Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* VOICE: calm, clinical, reassuring; a working product, not a brochure
+   IDEA: a clinic front desk: the call on the left, the clinic's booking screen filling in on the right
+   PICTURE: the live call panel and the booking card it fills
+   COLOUR and TYPE: white and deep teal, coral for the live/recording state; DM Sans
+   LAYOUT: try-it first (call + desk side by side), then recorded calls, then the clinic's call log */
+:root{--bg:#f6f8f8;--card:#fff;--ink:#12302f;--mute:#5d7472;--teal:#0f5c5c;--teal2:#e3f0ef;--coral:#e8603c;--line:#dbe5e4;--agent:#e8f2f1;--me:#0f5c5c;--meink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1414;--card:#122020;--ink:#e3eeed;--mute:#93aba9;--teal:#58c2b8;--teal2:#16302f;--coral:#ff8a66;--line:#22393a;--agent:#183030;--me:#2b7d76;--meink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1414;--card:#122020;--ink:#e3eeed;--mute:#93aba9;--teal:#58c2b8;--teal2:#16302f;--coral:#ff8a66;--line:#22393a;--agent:#183030;--me:#2b7d76;--meink:#fff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.callhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.st{font-size:14px;color:var(--mute)}.st b{color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--coral);font-weight:700;font-size:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+.log{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:12px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;font-size:15px}
+.m.a{background:var(--agent);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--me);color:var(--meink);align-self:flex-end;border-bottom-right-radius:4px}
+.m.sys{align-self:center;background:none;color:var(--mute);font-size:13px;padding:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--teal)}
+.row{display:flex;gap:8px}
+.row input{flex:1;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.b{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 16px;min-height:46px;cursor:pointer;background:var(--teal);color:#fff}
+button.b.alt{background:var(--teal2);color:var(--teal)}
+button.b.rec{background:var(--coral)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.desk h3{margin:0 0 2px;font-size:17px}
+.fields{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:12px 0;font-size:15px}
+.fields dt{color:var(--mute)}.fields dd{margin:0;font-weight:500}
+.fields dd.e{color:var(--mute);font-weight:400}
+.fields dd.new{animation:f 1.2s}
+@keyframes f{from{background:var(--teal2)}to{background:transparent}}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--teal2);color:var(--teal)}
+.badge.hot{background:var(--coral);color:#fff}
+.sum{background:var(--teal2);border-radius:12px;padding:12px;font-size:14px;margin-top:10px}
+.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.calls .card{display:flex;flex-direction:column;gap:10px}
+.kind{font-size:13px;color:var(--teal);font-weight:700}
+audio{width:100%}
+.tr{max-height:260px;overflow-y:auto;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.tr p{margin:0;padding:6px 9px;border-radius:9px;transition:background .2s}
+.tr p.on{background:var(--teal2)}
+.tr b{font-weight:700;color:var(--teal)}
+section{margin-top:34px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td.n{text-align:right;white-space:nowrap}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:6px 0 14px}
+.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:26px;color:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.how .card{font-size:15px}.how strong{display:block;margin-bottom:4px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.calls{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}.log{height:340px}}
+@media(prefers-reduced-motion:reduce){.live i,.fields dd.new{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="w">
+  <h1>Asha, the AI receptionist for a physio clinic</h1>
+  <p class="lead">A working demo built by Anvaaya. Talk or type to Asha as if you were calling the clinic: she books, reschedules and cancels sessions, takes home-visit requests and answers common questions. Medical questions are always handed to a physiotherapist. On the right is what the clinic's front desk sees as the call happens.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="callhead">
+        <div class="av">A</div>
+        <div><b>Sahaj Physio</b> · Asha<div class="st" id="st">Not connected</div></div>
+        <span class="live" id="live" hidden><i></i>On call</span>
+        <span style="flex:1"></span>
+        <button class="b" id="call">Start call</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"><div class="m sys">Press Start call. Asha speaks her replies; turn your volume up.</div></div>
+      <div class="chips" id="chips"></div>
+      <form class="row" id="f">
+        <button type="button" class="b alt" id="mic" title="Speak">🎙 Speak</button>
+        <input id="in" placeholder="Type what you would say…" autocomplete="off" aria-label="Your reply">
+        <button class="b">Send</button>
+      </form>
+      <div class="note" id="micnote">Tap Speak and talk to Asha (works best in Chrome; allow the microphone), or type and tap the suggestions.</div>
+    </div>
+
+    <div class="card desk">
+      <h3>Front desk screen</h3>
+      <span class="badge" id="intent">Waiting for a call</span>
+      <dl class="fields" id="fields"></dl>
+      <div id="sum"></div>
+      <div class="note">The live demo follows a fixed set of clinic flows. The deployed version runs on an AI voice platform with a real phone number, understands free speech in English, Hindi and Hinglish, and writes into the clinic's booking system or sheet.</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Three recorded calls</h2>
+    <p class="lead" style="margin:0">Generated with the same neural Indian voices the deployed agent uses. Press play; the transcript follows along.</p>
+    <div class="calls" id="calls"></div>
+  </section>
+
+  <section>
+    <h2>The clinic's call log</h2>
+    <div class="stats" id="stats"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Caller</th><th>Type</th><th>Outcome</th><th>Action for the team</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>How it would run at a clinic</h2>
+    <div class="how">
+      <div class="card"><strong>Your number</strong>Calls to the clinic's number reach Asha first, any hour. Callers can ask for a person at any point.</div>
+      <div class="card"><strong>Your schedule</strong>Asha reads free slots from the booking system or a shared sheet and writes bookings back.</div>
+      <div class="card"><strong>Reminders</strong>Calls the day before each session and after a missed one, and offers renewals when a package ends.</div>
+      <div class="card"><strong>Safe by design</strong>No medical advice. Calls are announced as recorded, patients consent to reminders, and the team sees every summary.</div>
+    </div>
+  </section>
+  <p class="note">The clinic, callers, slots and prices on this page are fictional, for demonstration only.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BR=['Andheri','Powai','Thane'];
+const AREA={andheri:'Andheri',juhu:'Andheri',versova:'Andheri',goregaon:'Andheri','vile parle':'Andheri',powai:'Powai',vikhroli:'Powai',ghatkopar:'Powai',kanjurmarg:'Powai',chandivali:'Powai',thane:'Thane',ghodbunder:'Thane',mulund:'Thane',majiwada:'Thane'};
+const SERV=[[/back|kamar|spine|slip disc/,'Back pain'],[/knee|ghutna|ghutne/,'Knee'],[/neck|gardan|cervical/,'Neck pain'],[/shoulder|kandha/,'Shoulder'],[/sport|gym|running|ligament|acl/,'Sports injury'],[/surgery|operation|replacement/,'Post-surgery rehab'],[/stroke|paraly/,'Neuro rehab']];
+const DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const SLOTS={morning:['9:30 am','11:00 am'],afternoon:['2:00 pm','3:30 pm'],evening:['6:15 pm','7:30 pm']};
+let S,on=false,voices=[];
+const KEY='Anvaaya-voice-demo-log';
+const seed=[['09:12','Priya S.','Inbound','Booked: neck pain, Andheri, Sat 11:00 am','—'],['10:40','Mr. Iyer','Reminder (out)','Moved to Sat 9:30 am; package renewal','Send payment link'],['12:05','Caller ending 4417','Inbound','Asked if it is a fracture','Physio to call back','hot'],['15:20','Mrs. Khan','Inbound · Hindi','Home visit request, Thane','Confirm address today']];
+let rows=seed.slice();
+try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(x))rows=rows.concat(x.filter(r=>Array.isArray(r)))}catch(e){}
+
+function reset(){S={intent:null,step:null,service:null,branch:null,day:null,part:null,time:null,name:null,phone:null,area:null,offer:null,done:false,flags:[]};renderDesk()}
+const dl=d=>/^(Today|Tomorrow|Day after)/.test(d)?d.toLowerCase():'on '+d;
+function say(t){add('a',t);try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voices.find(v=>/en-IN/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+function add(k,t){const d=document.createElement('div');d.className='m '+k;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e6}
+function chips(a){$('chips').innerHTML=(a||[]).map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('')}
+let last={};
+function renderDesk(){
+  const L={intent:'Request',service:'Reason',branch:'Branch',area:'Area',day:'Day',time:'Time',name:'Name',phone:'Phone'};
+  const show=['intent','service','branch','area','day','time','name','phone'].filter(k=>k==='intent'||S[k]||(S.intent&&need(S.intent).includes(k)));
+  $('fields').innerHTML=show.map(k=>{const v=k==='intent'?(S.intent?NAMES[S.intent]:''):S[k];const nw=v&&last[k]!==v?' new':'';return `<dt>${L[k]}</dt><dd class="${v?'':'e'}${nw}">${esc(v||'…')}</dd>`}).join('');
+  last=Object.fromEntries(show.map(k=>[k,k==='intent'?(S.intent?NAMES[S.intent]:''):S[k]]));
+  const hot=S.flags.includes('medical');
+  $('intent').textContent=!on&&!S.done?'Waiting for a call':S.done?'Call summary saved':hot?'Needs a physio call-back':'Listening';
+  $('intent').className='badge'+(hot?' hot':'');
+}
+const NAMES={book:'New booking',resched:'Reschedule',cancel:'Cancel session',home:'Home visit',info:'Question'};
+function need(i){return i==='book'?['service','branch','day','time','name']:i==='home'?['area','day','time','name']:i==='resched'?['phone','day','time']:i==='cancel'?['phone']:[]}
+
+function parse(t){
+  const x=' '+t.toLowerCase()+' ';
+  if(/re-?schedul|move|change (my|the)|postpone|shift|another (day|time)/.test(x))S.intent='resched';
+  else if(/cancel|can't come|cannot come|won't come/.test(x)&&S.intent!=='resched')S.intent=S.intent||'cancel';
+  else if(/home ?visit|at home|come home|ghar|house visit/.test(x))S.intent='home';
+  else if(/book|appointment|session|see a (physio|doctor)|consult|assessment|pain|dard|injur|physio/.test(x)&&!S.intent)S.intent='book';
+  for(const [r,v] of SERV)if(r.test(x)&&!S.service)S.service=v;
+  for(const b of BR)if(x.includes(b.toLowerCase()))S.branch=b;
+  if((S.intent==='home'||S.step==='area')&&!S.area)for(const a in AREA)if(x.includes(a)){S.area=(x.includes(a+' west')?a+' west':x.includes(a+' east')?a+' east':a).replace(/\b\w/g,c=>c.toUpperCase());S.branch=AREA[a];break}
+  if(/\b(today|aaj)\b/.test(x))S.day='Today';
+  if(/day after|parso|parson/.test(x))S.day='Day after tomorrow';else if(/tomorrow|\bkal\b/.test(x))S.day='Tomorrow';
+  for(const d of DAYS)if(x.includes(d))S.day=d[0].toUpperCase()+d.slice(1);
+  if(/morning|subah|\bam\b/.test(x))S.part='morning';if(/afternoon|dopahar|lunch/.test(x))S.part='afternoon';if(/evening|shaam|night|after work|\bpm\b/.test(x))S.part='evening';
+  const ph=x.replace(/[\s-]/g,'').match(/\d{10}/);if(ph)S.phone=ph[0].replace(/(\d{5})(\d{5})/,'$1 $2');
+  if(S.offer){const f=/first|1st|pehla|earlier|^ ?(the )?1 /.test(x),s=/second|2nd|later|doosra|dusra/.test(x);let pick=f?S.offer[0]:s?S.offer[1]:S.offer.find(o=>x.includes(o.split(' ')[0].replace(':00','')))||S.offer.find(o=>x.includes(o.split(' ')[0]));if(pick){S.time=pick;S.offer=null}}
+  else{const tm=x.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)?\b/);if(tm&&S.step==='time'&&+tm[1]<=12){let h=+tm[1];const ap=tm[3]==='am'?'am':tm[3]==='pm'?'pm':(h<8||h===12?'pm':'am');S.time=`${h}:${tm[2]||'00'} ${ap}`}}
+  if(S.step==='name'&&!S.name){const n=t.replace(/^(my name is|i am|i'm|this is|it's|name is|mera naam)\s*/i,'').replace(/[.!]+$/,'').trim();if(n&&n.split(/\s+/).length<=4&&!/\d/.test(n))S.name=n.replace(/\b\w/g,c=>c.toUpperCase())}
+}
+function medical(x){return /medicine|painkiller|tablet|should i take|is it serious|fracture|x-?ray|mri|injection|swelling|numb|ice or heat|exercise at home|dawai|dawa/.test(x.toLowerCase())}
+function info(x){x=x.toLowerCase();
+  if(/timing|open|close|hours|kab tak|what time do you/.test(x))return 'We are open Monday to Saturday, 7 am to 9 pm, and Sunday 8 am to 1 pm, at all three branches.';
+  if(/fee|charge|cost|price|kitna|how much|rate/.test(x))return 'The first assessment is 800 rupees, follow-up sessions are 700, and a ten-session package is 6,500 rupees. Home visits are 1,200 per session.';
+  if(/where|address|location|parking/.test(x))return 'We have branches in Andheri West near the metro, Powai at Hiranandani, and Thane West on Ghodbunder Road. I can send the map link on WhatsApp.';
+  if(/insurance|cashless|mediclaim/.test(x))return 'We give a detailed bill and prescription copy for insurance claims. Cashless depends on your insurer, and our front desk can check it for you.';
+  return null}
+function next(){
+  const i=S.intent;
+  if(!i){chips(['I want to book a session for back pain','I need to reschedule my appointment','Can someone visit my mother at home?','What are your timings and fees?']);return say('You can book a session, change or cancel one, ask for a home visit, or ask me about timings and fees. What would you like to do?')}
+  if(i==='cancel'){if(!S.phone){S.step='phone';chips(['98200 12345']);return say('I can help with that. What is the mobile number the booking is under?')}
+    finish(`Cancelled the knee rehab session at Andheri for ${S.phone}`,'Offer a new slot if they call back');return say('I have found your knee rehab session tomorrow at 10 am at Andheri, and cancelled it. Would you like to book another time later? You can call me any time. Take care.')}
+  if(i==='resched'&&!S.phone){S.step='phone';chips(['98200 12345']);return say('Sure. What is the mobile number your booking is under?')}
+  if(i==='resched'&&!S.branch){S.branch='Andheri';S.service='Knee';say('Thank you. I can see your knee rehab session tomorrow at 10 am at Andheri.')}
+  if(i==='book'&&!S.service){S.step='service';chips(['Lower back pain','Knee pain after a fall','Neck and shoulder stiffness']);return say('Could you tell me briefly what the problem is, so I book the right therapist?')}
+  if(i==='home'&&!S.area){S.step='area';chips(['Thane West, near Ghodbunder Road','Powai','Andheri East']);return say('Yes, we do home visits. Which area do you live in?')}
+  if(i==='book'&&!S.branch){S.step='branch';chips(BR);return say(`${S.service==='Back pain'||S.service==='Neck pain'?'Sorry to hear about the pain. ':''}Which branch is easier for you: Andheri, Powai or Thane?`)}
+  if(!S.day){S.step='day';chips(['Tomorrow evening','Saturday morning','Today']);return say(i==='resched'?'Which day would you like instead?':'Which day would you like to come in?'.replace('come in',i==='home'?'have the visit':'come in'))}
+  if(!S.time){S.step='time';const p=S.part||(i==='home'?'morning':'evening');S.offer=SLOTS[p];chips([`${S.offer[0]}`,`${S.offer[1]}`,'Something in the morning']);return say(`${S.day}${S.branch&&i!=='home'?' at '+S.branch:''}, I have ${S.offer[0]} or ${S.offer[1]}. Which one suits you?`)}
+  if(i!=='resched'&&!S.name){S.step='name';chips(['Rohan Mehta']);return say('May I have the patient\'s full name, please?')}
+  if(i==='book'){finish(`Booked: ${S.service.toLowerCase()} assessment, ${S.branch}, ${S.day} ${S.time}`,S.flags.includes('medical')?'Physio to answer patient\'s question':'—');return say(`Done. ${S.name}, you are booked for a ${S.service.toLowerCase()} assessment at ${S.branch}, ${dl(S.day)} at ${S.time}. Please wear loose clothes and bring any reports. You will get a WhatsApp confirmation now and a reminder before the session. Is there anything else?`)}
+  if(i==='home'){finish(`Home visit request: ${S.area}, ${S.day} ${S.time}`,'Senior physio to call and confirm address');return say(`I have noted a home visit request for ${S.name} in ${S.area}, ${dl(S.day)} at ${S.time}. Our senior physiotherapist will call you today to confirm the address. Please keep the doctor's reports ready.`)}
+  if(i==='resched'){finish(`Moved knee rehab to ${S.day} ${S.time}, Andheri`,'—');return say(`Done. Your session is moved to ${dl(S.day).replace(/^on /,'')} at ${S.time} at Andheri, with the same therapist. You will get the new time on WhatsApp. Anything else?`)}
+}
+function finish(outcome,action){
+  S.done=true;on=false;S.step=null;chips(['Start a new call']);
+  const now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const r=[hh,S.name||('Caller '+(S.phone?'ending '+S.phone.slice(-4):'(you)')),NAMES[S.intent]||'Inbound',outcome,action,S.flags.includes('medical')?'hot':''];
+  rows.push(r);try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');x.push(r);localStorage.setItem(KEY,JSON.stringify(x.slice(-20)))}catch(e){}
+  $('sum').innerHTML=`<div class="sum"><b>Summary sent to the team</b><br>${esc(outcome)}${action!=='—'?'<br>Action: '+esc(action):''}</div>`;
+  renderLog();renderDesk();$('st').textContent='Call ended';$('live').hidden=true;$('call').textContent='Start call';
+}
+function hear(t){
+  t=t.trim();if(!t)return;
+  if(!on){if(/new call/i.test(t)||!S.done){start()}return}
+  add('u',t);
+  if(/bye|that's all|nothing else|no thanks|thank you,? bye|bas/i.test(t)&&S.done!==true&&!S.intent){say('Thank you for calling Sahaj Physio. Take care.');end();return}
+  if(/human|person|reception|talk to someone|manager/i.test(t)){S.intent=S.intent||'info';finish('Asked for a person','Front desk to call back within 15 minutes');say('Of course. I am passing your call to our front desk now. If they are busy, they will call you back within fifteen minutes.');return}
+  const pre=[];
+  if(medical(t)){S.flags.push('medical');pre.push('I cannot give medical advice, but I have noted your question and the physiotherapist will answer it. If the pain is severe or you feel numbness, please see a doctor right away.')}
+  const inf=info(t);if(inf)pre.push(inf);
+  parse(t);renderDesk();
+  if(pre.length){add('a',pre.join(' '));try{speechSynthesis&&speechSynthesis.speak(new SpeechSynthesisUtterance(pre.join(' ')))}catch(e){}}
+  if(!S.intent&&inf){chips(['Book a session','No, that is all']);return}
+  if(S.intent==='info'&&!inf){S.intent=null}
+  setTimeout(()=>{try{const q=speechSynthesis&&speechSynthesis.speaking;}catch(e){} next();renderDesk()},pre.length?200:0);
+}
+function start(){reset();on=true;$('log').innerHTML='';$('sum').innerHTML='';$('st').innerHTML='<b>Connected</b> · demo line';$('live').hidden=false;$('call').textContent='End call';renderDesk();
+  say('Good evening, thank you for calling Sahaj Physio. This is Asha, the clinic\'s assistant. This call may be recorded. How can I help you today?');
+  chips(['I want to book a session for back pain','I need to reschedule my appointment','Can someone visit my mother at home?','What are your timings and fees?'])}
+function end(){on=false;$('live').hidden=true;$('st').textContent='Call ended';$('call').textContent='Start call';chips([]);try{speechSynthesis.cancel()}catch(e){};renderDesk()}
+$('call').addEventListener('click',()=>on?end():start());
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('in').value;$('in').value='';hear(v)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)hear(b.textContent)});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$('mic').addEventListener('click',()=>{
+  if(!SR){$('micnote').textContent='Speech input is not available in this browser. Type instead.';return}
+  if(!on)start();
+  try{speechSynthesis.cancel()}catch(e){}
+  rec=new SR();rec.lang='en-IN';rec.interimResults=false;
+  $('mic').classList.add('rec');$('mic').textContent='● Listening';
+  rec.onresult=e=>hear(e.results[0][0].transcript);
+  rec.onerror=e=>{$('micnote').textContent=e.error==='not-allowed'?'The microphone is blocked here. Type or tap a suggestion instead.':'Did not catch that. Try again or type.'};
+  rec.onend=()=>{$('mic').classList.remove('rec');$('mic').textContent='🎙 Speak'};
+  try{rec.start()}catch(e){$('micnote').textContent='The microphone is blocked here. Type or tap a suggestion instead.'}
+});
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+
+function renderLog(){
+  $('tb').innerHTML=rows.slice().reverse().map(r=>`<tr><td class="n">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[5]==='hot'?'<span class="badge hot">'+esc(r[4])+'</span>':esc(r[4])}</td></tr>`).join('');
+  const bk=rows.filter(r=>/Booked|Moved|Home visit/.test(r[3])).length,cb=rows.filter(r=>r[4]!=='—').length;
+  $('stats').innerHTML=`<div><b>${rows.length}</b>calls handled</div><div><b>${bk}</b>bookings or changes</div><div><b>${cb}</b>follow-ups for the team</div><div><b>0</b>missed calls</div>`;
+}
+fetch('calls.json').then(r=>r.json()).then(C=>{
+  $('calls').innerHTML=C.map((c,k)=>`<div class="card"><span class="kind">${esc(c.kind)} · ${Math.round(c.dur)} s</span><h3 style="margin:0;font-size:17px">${esc(c.title)}</h3><audio controls preload="none" src="${esc(c.src)}" data-k="${k}"></audio><div class="tr" id="tr${k}">${c.lines.map((l,j)=>`<p data-t="${l.t}"><b>${l.who==='agent'?'Asha':'Caller'}:</b> ${esc(l.text)}</p>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('audio').forEach(a=>{const tr=$('tr'+a.dataset.k),ps=[...tr.children];
+    a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()}));
+    a.addEventListener('timeupdate',()=>{let j=-1;ps.forEach((p,i)=>{if(a.currentTime>=+p.dataset.t)j=i});ps.forEach((p,i)=>p.classList.toggle('on',i===j));if(j>=0){const p=ps[j];if(p.offsetTop<tr.scrollTop||p.offsetTop>tr.scrollTop+tr.clientHeight-40)tr.scrollTop=p.offsetTop-tr.offsetTop-20}});
+    ps.forEach(p=>p.addEventListener('click',()=>{a.currentTime=+p.dataset.t;a.play().catch(()=>{})}));});
+}).catch(()=>{$('calls').innerHTML='<p class="note">The recorded calls could not be loaded.</p>'});
+reset();renderLog();
+}
+</script>
+
+</body>
+</html>
