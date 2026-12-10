@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Anvaaya CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233D5AFE'/%3E%3Cpath d='M19 22 10 32 19 42M45 22 54 32 45 42' stroke='%23fff' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25 43 32 20 39 43' stroke='%239FE9FF' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="mockbar" class="mockbar" hidden>Preview mode: anonymised sample data, with simulated email history for the charts. Nothing is saved to a server.</div>
+
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></div>
+    <p class="muted">Sign in with the account you were given.</p>
+    <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
+    <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+    <p id="loginErr" class="err" role="alert"></p>
+    <p id="loginHint" class="muted small" hidden>Preview: any email and password will do.</p>
+  </form>
+</section>
+
+<section id="setpw" class="login" hidden>
+  <form id="setpwForm" class="login-card" autocomplete="on">
+    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></div>
+    <p class="muted">Welcome. Choose your password to finish setting up your account.</p>
+    <label>New password<input id="setpw1" type="password" required minlength="10" autocomplete="new-password"></label>
+    <label>Repeat password<input id="setpw2" type="password" required minlength="10" autocomplete="new-password"></label>
+    <button class="btn primary" type="submit" id="setpwBtn">Save password</button>
+    <p id="setpwErr" class="err" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <a class="brand" href="#/dashboard"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#/dashboard" data-r="dashboard">Dashboard</a>
+      <a href="#/analytics" data-r="analytics">Analytics</a>
+      <a href="#/leads" data-r="leads">Leads</a>
+      <a href="#/pipeline" data-r="pipeline">Pipeline</a>
+      <a href="#/first100" data-r="first100">First 100</a>
+      <a href="#/partners" data-r="partners">Partnerships</a>
+      <a href="#/revenue" data-r="revenue">Revenue</a>
+    </nav>
+    <div class="who"><span id="whoName" class="small muted"></span><button id="themeBtn" class="btn ghost sm" type="button" aria-label="Switch light / dark theme" title="Light / dark theme"><span aria-hidden="true">&#9680;</span></button><button id="signOut" class="btn ghost sm" type="button">Sign out</button></div>
+  </header>
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
