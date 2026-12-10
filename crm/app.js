@@ -493,7 +493,11 @@
         });
         // 10-Dec: invite / password-reset links arrive as #access_token=...&type=invite|recovery.
         // Read the type BEFORE supabase-js consumes the hash, then ask the person to choose their own password.
-        const linkType = new URLSearchParams((location.hash || '').replace(/^#/, '')).get('type');
+        const hp = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+        const linkType = hp.get('type');
+        // 10-Dec: scanner-proof links. Mail scanners opened the old one-time links and used them up. New links carry
+        // #setpw=<token_hash>; the token is only verified when the PERSON submits the form (never on page load).
+        const setToken = hp.get('setpw');
         const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,
           { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'anv-crm-auth', storage: LS, detectSessionInUrl: true } });
         API = SupaApi(sb);
@@ -501,6 +505,7 @@
           if (ev === 'SIGNED_OUT') showLogin();
           if (ev === 'PASSWORD_RECOVERY') showSetPassword(sb);
         });
+        if (setToken) return showSetPassword(sb, setToken);
         if (linkType === 'invite' || linkType === 'recovery') {
           await sb.auth.getSession();
           return showSetPassword(sb);
@@ -521,7 +526,7 @@
     if (!location.hash || location.hash === '#' || location.hash === '#/') location.hash = '#/dashboard'; else route();
   }
 
-  function showSetPassword(sb) {
+  function showSetPassword(sb, tokenHash) {
     $('#app').hidden = true; $('#login').hidden = true; $('#setpw').hidden = false;
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* keep going */ }
     const f = $('#setpwForm');
@@ -533,6 +538,11 @@
       if (a !== b) { err.textContent = 'The two passwords do not match.'; return; }
       const btn = $('#setpwBtn'); btn.disabled = true;
       try {
+        if (tokenHash) {   // verify the one-time token only now, on a real person's submit
+          const v = await sb.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' });
+          if (v.error) throw new Error('This link has already been used or has expired. Ask the admin for a new one.');
+          tokenHash = null;
+        }
         const { error } = await sb.auth.updateUser({ password: a });
         if (error) throw error;
         $('#setpw1').value = ''; $('#setpw2').value = '';
