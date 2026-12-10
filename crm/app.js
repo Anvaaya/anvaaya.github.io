@@ -500,7 +500,7 @@
         const setToken = hp.get('setpw');
         const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,
           { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'anv-crm-auth', storage: LS, detectSessionInUrl: true } });
-        API = SupaApi(sb);
+        API = SupaApi(sb); SB = sb;
         sb.auth.onAuthStateChange(ev => {
           if (ev === 'SIGNED_OUT') showLogin();
           if (ev === 'PASSWORD_RECOVERY') showSetPassword(sb);
@@ -515,9 +515,54 @@
     } catch (e) { showLogin(e.message); }
   }
 
+  // 10-Dec (Sughosh: "yes do the Authenticator"): two-step login. After the password, the person must give a 6-digit
+  // code from an authenticator app; first time, they scan a QR code. The DATABASE also refuses data to any session
+  // that has not passed this step (is_crm_user() requires aal2), so this is not just a screen.
+  let SB = null;
+  async function mfaGate() {
+    const lvl = (await SB.auth.mfa.getAuthenticatorAssuranceLevel()).data;
+    if (lvl && lvl.currentLevel === 'aal2') return true;
+    const fac = (await SB.auth.mfa.listFactors()).data || {};
+    const verified = (fac.totp || []).filter(f => f.status === 'verified');
+    $('#login').hidden = true; $('#app').hidden = true; $('#setpw').hidden = true; $('#mfa').hidden = false;
+    $('#mfaErr').textContent = ''; $('#mfaCode').value = '';
+    let factorId;
+    if (verified.length) {
+      factorId = verified[0].id;
+      $('#mfaTitle').textContent = 'Enter the 6-digit code from your authenticator app.';
+      $('#mfaEnroll').hidden = true;
+    } else {
+      for (const f of (fac.all || [])) if (f.status !== 'verified') { try { await SB.auth.mfa.unenroll({ factorId: f.id }); } catch (e) { /* ignore */ } }
+      const en = await SB.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Anvaaya CRM ' + new Date().toISOString().slice(0, 16) });
+      if (en.error) { $('#mfaErr').textContent = en.error.message; return false; }
+      factorId = en.data.id;
+      $('#mfaTitle').textContent = 'Set up two-step login: scan this QR code with Google Authenticator or Microsoft Authenticator, then enter the 6-digit code it shows.';
+      $('#mfaQr').src = en.data.totp.qr_code;
+      $('#mfaSecret').textContent = en.data.totp.secret;
+      $('#mfaEnroll').hidden = false;
+    }
+    $('#mfaForm').onsubmit = async e => {
+      e.preventDefault();
+      const code = $('#mfaCode').value.replace(/\D/g, '');
+      if (code.length !== 6) { $('#mfaErr').textContent = 'Enter the 6 digits.'; return; }
+      const btn = $('#mfaBtn'); btn.disabled = true;
+      try {
+        const r = await SB.auth.mfa.challengeAndVerify({ factorId, code });
+        if (r.error) throw r.error;
+        $('#mfa').hidden = true; $('#mfaSecret').textContent = ''; $('#mfaQr').removeAttribute('src');
+        await afterAuth();
+      } catch (ex) { $('#mfaErr').textContent = 'That code did not work. Check the time on your phone and try the newest code.'; }
+      finally { btn.disabled = false; }
+    };
+    $('#mfaCancel').onclick = async () => { $('#mfa').hidden = true; await API.signOut(); showLogin(); };
+    setTimeout(() => $('#mfaCode').focus(), 50);
+    return false;
+  }
+
   async function afterAuth() {
     const s = await API.session();
     if (!s) return showLogin();
+    if (SB && !(await mfaGate())) return;
     ME = await API.me();
     if (!ME || ME.blocked) { await API.signOut(); return showLogin('This account is not enabled for the CRM. Ask the admin to add it.'); }
     REPS = (await API.profiles()).map(p => p.display_name);
