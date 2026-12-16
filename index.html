@@ -548,6 +548,18 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
  .foot .wrap{padding-block:36px 26px;gap:22px}
  .fab{height:50px}
 }
+/* free automation audit banner (17-Dec) */
+.nav ul a{white-space:nowrap}
+@media (min-width:901px){.nav .wrap{gap:20px}.nav ul{gap:18px}}
+@media (min-width:901px) and (max-width:1180px){.nav ul{gap:13px}.nav ul a{font-size:14px}.nav .mark{font-size:19px}}
+@media (max-width:1000px){.nav ul li.nav-audit{display:none}}
+.audit-band{padding-block:clamp(36px,5vw,56px)}
+.audit-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--brand);border-radius:16px;padding:clamp(20px,3vw,30px)}
+.audit-card .eb{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.audit-card h3{font-size:clamp(22px,2.4vw,28px);margin-top:10px}
+.audit-card p.s{margin-top:8px;max-width:62ch}
+.audit-card .calm{margin-top:8px;font-size:14.5px;color:var(--muted)}
+@media (max-width:720px){.audit-card{grid-template-columns:1fr}.audit-card .btn{justify-self:start}}
 </style>
 <link rel="canonical" href="https://anvaaya.co.in/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://anvaaya.co.in/#org", "name": "Anvaaya", "alternateName": "Anvaaya AI", "url": "https://anvaaya.co.in/", "logo": "https://anvaaya.co.in/icon-192.png", "image": "https://anvaaya.co.in/share.png", "email": "info@anvaaya.co.in", "description": "Anvaaya builds AI agents, integrations, automation, dashboards and apps on top of the systems a business already runs. First month free.", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}, "areaServed": [{"@type": "City", "name": "Mumbai"}, {"@type": "City", "name": "Hyderabad"}, {"@type": "State", "name": "Maharashtra"}, {"@type": "State", "name": "Telangana"}, {"@type": "Country", "name": "India"}], "sameAs": ["https://www.linkedin.com/company/anvaaya", "https://www.instagram.com/anvaaya_ai/"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "info@anvaaya.co.in", "areaServed": "IN", "availableLanguage": ["en", "hi"]}, "identifier": [{"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": "UDYAM-TS-20-0230685"}, {"@type": "PropertyValue", "propertyID": "GeM Seller ID", "value": "3NM5260015261143"}], "knowsAbout": ["AI agents", "Model Context Protocol", "ERP integration", "Tally integration", "Workflow automation", "Report automation", "Business dashboards", "Custom business apps"]}, {"@type": "WebSite", "@id": "https://anvaaya.co.in/#site", "url": "https://anvaaya.co.in/", "name": "Anvaaya", "publisher": {"@id": "https://anvaaya.co.in/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you need access to our live systems?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want it. You can start the free month with dummy data and move to your real data and access whenever you are comfortable. Either way we read from your systems with read-only access and write only to what we build."}}, {"@type": "Question", "name": "Will the AI send anything on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. Agents draft the reply, the report or the posting, and a person on your team reads and approves it before anything leaves."}}, {"@type": "Question", "name": "Which systems can you connect to?", "acceptedAnswer": {"@type": "Answer", "text": "Anything with a database, an export, an API or a mailbox. That covers ERPs such as SAP, Oracle and NetSuite, SQL databases, Microsoft 365 and SharePoint, spreadsheets, bank files and web portals."}}, {"@type": "Question", "name": "What happens after the free month?", "acceptedAnswer": {"@type": "Answer", "text": "You keep only what is useful, and the charges are kept small. A one-time setup is a single fee; work that runs every day or week is a low monthly fee. Nothing carries on unless you ask."}}, {"@type": "Question", "name": "Who owns what you build?", "acceptedAnswer": {"@type": "Answer", "text": "You do: the running system, the source code and a handover your team can maintain."}}, {"@type": "Question", "name": "Do you work remotely or on site?", "acceptedAnswer": {"@type": "Answer", "text": "Both. Most of the work is done remotely, and we come on site when the job needs it."}}]}]}</script>
@@ -563,6 +575,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
       <li><a href="#connect">Connectors</a></li>
       <li><a href="#what">What we build</a></li>
       <li><a href="#offer">Free month</a></li>
+      <li class="nav-audit"><a href="/audit/">Free automation audit</a></li>
       <li><a href="#about">About us</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact us</a></li>
@@ -768,6 +781,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
     <div class="go">
       <a class="btn btn-white" href="#start">Start your free month</a>
       <p>Open to any work you have: services, integrations, automation and AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="audit-band" id="audit" aria-label="Free automation audit">
+  <div class="wrap">
+    <div class="audit-card">
+      <div>
+        <p class="eb">Free, 30 minutes</p>
+        <h3>Free 30-minute Automation Audit</h3>
+        <p class="s">Tell us the one report or task that eats your team's time. We'll show you how to automate it - free, with a one-page plan that is yours to keep.</p>
+        <p class="calm">No sales pressure. No cost. Just a clear plan.</p>
+      </div>
+      <a class="btn btn-brand" href="/audit/">Book my free audit</a>
     </div>
   </div>
 </section>
