@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Anvaaya Billing</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261220">
+</head>
+<body>
+<section id="login" class="auth" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>Billing</b></div>
+    <p class="muted">Sign in with your Anvaaya CRM account.</p>
+    <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
+    <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+    <p id="loginErr" class="err" role="alert"></p>
+    <p class="muted small">First sign-in or new password: use the link the admin sent you for the <a href="../crm/">CRM</a>.</p>
+  </form>
+</section>
+
+<section id="mfa" class="auth" hidden>
+  <form id="mfaForm" class="login-card" autocomplete="off">
+    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>Billing</b></div>
+    <p id="mfaTitle" class="muted"></p>
+    <div id="mfaEnroll" hidden>
+      <img id="mfaQr" alt="QR code for your authenticator app" width="200" height="200" style="display:block;margin:6px auto 8px;background:#fff;border-radius:8px;padding:6px;max-width:100%">
+      <p class="muted small">Can't scan? Type this key into the app: <code id="mfaSecret" style="word-break:break-all"></code></p>
+    </div>
+    <label>6-digit code<input id="mfaCode" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" required autocomplete="one-time-code"></label>
+    <button class="btn primary" type="submit" id="mfaBtn">Verify</button>
+    <button class="btn ghost" type="button" id="mfaCancel">Cancel and sign out</button>
+    <p id="mfaErr" class="err" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" class="ui" hidden>
+<header class="ui-top">
+ <div class="b"><img src="logo.png" alt=""><div>Anv<span>aa</span>ya Billing</div></div>
+ <nav class="ui-tabs" id="tabs">
+  <button data-tab="create" class="on">Create</button>
+  <button data-tab="history">History</button>
+  <button data-tab="catalogue">Services</button>
+  <button data-tab="customers">Customers</button>
+  <button data-tab="settings">Settings</button>
+ </nav>
+ <div class="ui-who"><span id="saveState" class="ui-save" role="status"></span><span id="whoName"></span><a class="ui-btn ghost sm" href="../crm/">CRM</a><button class="ui-btn ghost sm" type="button" id="signOut">Sign out</button></div>
+</header>
+
+<!-- ============ CREATE ============ -->
+<section class="view on" id="v-create">
+ <div class="ui-create">
+  <div class="ui-ed is-inv" id="editor">
+   <div class="ui-card">
+    <div class="ui-row" style="justify-content:space-between">
+     <div class="ui-seg" id="typeSeg"><button data-type="inv" class="on">Invoice</button><button data-type="quo">Quotation</button></div>
+     <div class="ui-row">
+      <button class="ui-btn ghost sm" data-act="newDoc">+ New</button>
+     </div>
+    </div>
+    <div class="ui-status" id="status"></div>
+    <div class="ui-row" style="margin-top:10px">
+     <button class="ui-btn dark" data-act="issue" id="btnIssue">Save &amp; issue</button>
+     <button class="ui-btn" data-act="print">Print / Save as PDF</button>
+     <button class="ui-btn ghost qonly" data-act="convertCur" id="btnConvert">Convert to invoice</button>
+    </div>
+   </div>
+
+   <div class="ui-card">
+    <h3>Document details</h3>
+    <div class="ui-g2">
+     <label class="ui-l">Date<input type="date" data-df="date"></label>
+     <label class="ui-l ionly">Due in (days)<input type="number" min="0" data-df="dueDays"></label>
+     <label class="ui-l qonly">Valid for (days)<input type="number" min="0" data-df="validDays"></label>
+     <label class="ui-l full">Place of supply<select data-df="pos" id="posSel"></select></label>
+     <label class="ui-l ionly">Customer PO (optional)<input data-df="po" placeholder="PO no. / date"></label>
+     <label class="ui-l ionly">Quotation ref. (optional)<input data-df="quoteRef" placeholder="ANV/Q/26-27/0001 (18-Dec-26)"></label>
+     <label class="ui-l qonly">Revision<input data-df="revision"></label>
+     <label class="ui-l ionly">Copy<select data-df="copy"><option value="orig">Original for Recipient</option><option value="dup">Duplicate for Supplier</option><option value="both">Both copies (2 pages)</option></select></label>
+    </div>
+   </div>
+
+   <div class="ui-card">
+    <h3>Customer</h3>
+    <div class="ui-row" style="margin-bottom:8px">
+     <select id="custPick" style="flex:1"></select>
+     <button class="ui-btn ghost sm" data-act="saveCust">Save customer</button>
+    </div>
+    <div class="ui-g2">
+     <label class="ui-l full">Name<input data-cf="name" placeholder="Company / customer name"></label>
+     <label class="ui-l full">Address<textarea data-cf="address" rows="2" placeholder="Street, city, PIN"></textarea></label>
+     <label class="ui-l">State<select data-cf="state" id="custState"></select></label>
+     <label class="ui-l">GSTIN<input data-cf="gstin" placeholder="or Unregistered" maxlength="15"></label>
+     <label class="ui-l full">Contact (Attn.)<input data-cf="contact" placeholder="Name, email (optional)"></label>
+    </div>
+    <div class="ionly">
+     <div class="ui-g2" style="margin-top:8px">
+      <label class="ui-l">Ship to / service location<input data-df="shipTo"></label>
+      <label class="ui-l">Delivery<input data-df="delivery"></label>
+     </div>
+    </div>
+   </div>
+
+   <div class="ui-card">
+    <h3>Services &amp; amounts</h3>
+    <div class="ui-row" style="margin-bottom:8px">
+     <select id="catPick" style="flex:1;min-width:180px"></select>
+     <button class="ui-btn sm" data-act="addCat">Add</button>
+     <button class="ui-btn ghost sm" data-act="addCustom">+ Custom line</button>
+    </div>
+    <div id="lines"></div>
+    <div class="ui-hint">Discount takes rupees (2500) or a percent (10%). Free pilot = 100%.</div>
+   </div>
+
+   <div class="ui-card qonly">
+    <h3>Quotation text</h3>
+    <label class="ui-l full">Use case (intro)<textarea data-df="intro" rows="3" placeholder="What this quote automates, in two or three plain sentences"></textarea></label>
+    <label class="ui-l full" style="margin-top:8px">Scope summary <span style="font-weight:400">(one phase per line: Phase | Deliverables | Timeline; start with * for the free-pilot phase)</span><textarea data-df="scope" rows="5"></textarea></label>
+    <label class="ui-l full" style="margin-top:8px">Assumptions (one per line)<textarea data-df="assumptions" rows="4"></textarea></label>
+    <label class="ui-l full" style="margin-top:8px">Exclusions (one per line)<textarea data-df="exclusions" rows="4"></textarea></label>
+   </div>
+
+   <div class="ui-card">
+    <h3>Totals</h3>
+    <div class="ui-tots" id="edTots"></div>
+   </div>
+  </div>
+
+  <div class="ui-pv">
+   <div class="ui-pvbar"><span class="t">Live preview (A4)</span><span class="ui-warn" id="pvWarn"></span><button class="ui-btn sm" data-act="print">Print / Save as PDF</button></div>
+   <div id="pvOuter"><div id="pvScale"><div id="doc"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="v-history"><div class="ui-wrap">
+ <div class="ui-sec-t">Issued documents</div>
+ <div class="ui-kpi" id="kpi"></div>
+ <div class="ui-row" style="margin-bottom:10px">
+  <select id="hType" style="max-width:180px"><option value="">All documents</option><option value="inv">Invoices</option><option value="quo">Quotations</option></select>
+  <input id="hSearch" placeholder="Search number or customer" style="max-width:280px">
+ </div>
+ <div class="ui-scroll"><table class="ui-tbl"><thead><tr><th>No.</th><th>Type</th><th>Date</th><th>Customer</th><th class="n">Amount (&#8377;)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="hBody"></tbody></table></div>
+</div></section>
+
+<!-- ============ CATALOGUE ============ -->
+<section class="view" id="v-catalogue"><div class="ui-wrap">
+ <div class="ui-sec-t">Services catalogue</div>
+ <div class="ui-hint" style="margin:-4px 0 10px">These are the built-in services. Edit any name, description, SAC, unit or rate; changes save as you type and apply to lines you add from now on. GST is 18% on all lines.</div>
+ <div class="ui-row" style="margin-bottom:10px">
+  <button class="ui-btn" data-act="catAdd">+ Add service</button>
+  <button class="ui-btn red" data-act="catReset">Reset to built-in list</button>
+ </div>
+ <div class="ui-scroll"><table class="ui-tbl ed"><thead><tr><th style="min-width:190px">Name</th><th style="min-width:230px">Default description</th><th>SAC</th><th>Unit</th><th>Rate (&#8377;)</th><th>Default discount</th><th>Badge</th><th></th></tr></thead><tbody id="catBody"></tbody></table></div>
+</div></section>
+
+<!-- ============ CUSTOMERS ============ -->
+<section class="view" id="v-customers"><div class="ui-wrap">
+ <div class="ui-sec-t">Customers</div>
+ <div class="ui-row" style="margin-bottom:10px"><button class="ui-btn" data-act="custAdd">+ Add customer</button></div>
+ <div class="ui-scroll"><table class="ui-tbl ed"><thead><tr><th style="min-width:180px">Name</th><th style="min-width:220px">Address</th><th>State</th><th>GSTIN</th><th style="min-width:160px">Contact</th><th></th></tr></thead><tbody id="custBody"></tbody></table></div>
+</div></section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="view" id="v-settings"><div class="ui-wrap" style="max-width:900px">
+ <div class="ui-sec-t">Settings</div>
+ <div class="ui-ph-note">Empty fields print as yellow placeholders on the documents until you fill them in (legal name, address, GSTIN, PAN, bank details and so on).</div>
+ <div id="setForm"></div>
+ <div class="ui-card">
+  <h3>Numbering</h3>
+  <div class="ui-hint" style="margin:0 0 8px">Invoice ANV/26-27/0001, quotation ANV/Q/26-27/0001. The series restarts every 1 April. Set the last number already used if you issued any outside this tool.</div>
+  <div class="ui-g2" id="ctrForm"></div>
+ </div>
+ <div class="ui-card">
+  <h3>Backup</h3>
+  <div class="ui-hint" style="margin:0 0 8px">Saved online for every signed-in Anvaaya user. To bring in the offline billing tool's data: <b>Import from this browser</b> (if the offline tool was used in this browser on this site), or in the offline tool use Export backup and then <b>Import backup file</b> here. Importing only adds what is missing; it never deletes or overwrites issued documents.</div>
+  <div class="ui-row">
+   <button class="ui-btn" data-act="importLocal">Import from this browser</button>
+   <button class="ui-btn dark" data-act="export">Export backup (JSON)</button>
+   <label class="ui-btn ghost" style="display:inline-block">Import backup file<input type="file" id="impFile" accept=".json,application/json" style="display:none"></label>
+  </div>
+ </div>
+</div></section>
+
+<div class="ui-toast" id="toast"></div>
+
+</div>
+<script src="config.js?v=20261220"></script>
+<script src="app.js?v=20261220"></script>
+</body>
+</html>
