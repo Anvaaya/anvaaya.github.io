@@ -323,6 +323,8 @@
       },
       async revenue() { return must(await sb.from('revenue').select('*, leads(company)').order('invoice_date', { ascending: false, nullsFirst: false })); },
       async revenueSummary() { return must(await sb.from('v_revenue_summary').select('*').single()); },
+      // 20-Dec: invoices / quotations issued in the billing portal (anvaaya.co.in/billing/) for this lead
+      async billingDocs(id) { return must(await sb.from('billing_documents').select('id,doc_type,doc_no,status,doc_date,amount').eq('crm_lead_id', id).order('doc_date', { ascending: false })); },
       async saveRevenue(r) {
         const { revenue_id, leads, total_billed, outstanding, profit, ...rest } = r;
         if (revenue_id) return must(await sb.from('revenue').update(rest).eq('revenue_id', revenue_id).select().single());
@@ -1151,9 +1153,15 @@
             ${ro('Hypothesis', esc(l.p1_requirement))}${ro('Proposed solution', esc(l.p1_solution))}${ro('Status note', esc(l.p1_contact_status))}</dl></section>` : ''}
           <section class="card"><h2>Email history <span class="small muted">${ev.length} events</span></h2>
             ${ev.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Email</th><th>Status</th><th class="hide-sm">Sent / scheduled</th><th class="hide-sm">Mailbox</th><th>Detail</th></tr></thead><tbody>${evRows}</tbody></table></div>` : '<div class="empty">No email events yet.</div>'}</section>
+          <section class="card" id="billCard"><h2>Invoices and quotations <a class="btn sm" href="../billing/">Open billing</a></h2><div id="billList"><div class="empty">Loading...</div></div></section>
         </div>
       </div>`;
 
+    if (API.billingDocs) API.billingDocs(id).then(B => {
+      if (stale(tok) || !$('#billList')) return;
+      $('#billList').innerHTML = B.length ? `<div class="tablewrap"><table><thead><tr><th>No.</th><th>Type</th><th>Date</th><th class="num">Total incl. GST</th><th>Status</th></tr></thead><tbody>${B.map(d => `<tr><td>${esc(d.doc_no || '')}</td><td>${d.doc_type === 'inv' ? 'Invoice' : 'Quotation'}</td><td>${fmtD(d.doc_date)}</td><td class="num">${inr(d.amount)}</td><td><span class="badge">${esc(d.status || '')}</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No invoices or quotations for this lead yet.</div>';
+    }).catch(e => { if ($('#billList')) $('#billList').innerHTML = `<div class="empty">Could not load: ${esc(e.message)}</div>`; });
+    else $('#billCard').hidden = true;
     const form = $('#leadForm');
     const liveTotal = () => {
       const tmp = {}; SCORES.forEach(([k]) => { const v = form.elements[k].value; tmp[k] = v === '' ? null : +v; });
