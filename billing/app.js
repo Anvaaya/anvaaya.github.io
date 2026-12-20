@@ -142,18 +142,15 @@ function renderInvoice(doc,sup,copyLabel){
  var C=calc(doc,sup),T=C.T,c=doc.cust,no=doc.no||nextNo('inv',doc.date);
  var h='<div class="page">'+ribbon(doc)+band(sup,'TAX INVOICE',copyLabel);
  h+='<div class="row r2"><div class="box nav"><div class="lbl">Supplier</div><div class="nm">'+esc(sup.trade)+' <span class="small" style="font-weight:400">(trade name)</span></div><div class="kv" style="margin-top:1mm">'
-  +'<b>Legal name</b><span>'+ph(sup.legal,'[Proprietor legal name, as on GST]')+', Proprietor</span>'
+  +'<b>Legal name</b><span>'+ph(sup.legal,'[Legal name, as on GST]')+'</span>'
   +'<b>Address</b><span>'+(addrJoin(sup.address,', ')||ph('','[Registered address, city, PIN, State]'))+'</span>'
-  +'<b>GSTIN</b><span>'+ph(sup.gstin,'[GSTIN]')+' &middot; State: '+supState(sup)+'</span>'
-  +'<b>PAN</b><span>'+ph(sup.pan,'[PAN]')+'</span>'
-  +'<b>Udyam</b><span>'+ph(sup.udyam,'[Udyam no.]')+'</span>'
-  +'<b>Contact</b><span>'+esc(sup.email)+(sup.web?' &middot; '+esc(sup.web):'')+'</span></div></div>';
+  +'<b>GSTIN</b><span>'+ph(sup.gstin,'[GSTIN]')+'</span>'
+  +'<b>Contact</b><span>'+esc(sup.email)+'</span></div></div>';
  h+='<div class="box acc"><div class="lbl">Invoice details</div><div class="kv">'
   +'<b>Invoice no.</b><span style="font-weight:700;color:#14213d">'+esc(no)+'</span>'
   +'<b>Invoice date</b><span>'+fmtD(doc.date)+'</span>'
   +'<b>Due date</b><span>'+fmtD(addDays(doc.date,doc.dueDays))+' ('+esc(doc.dueDays)+' days)</span>'
   +'<b>Place of supply</b><span>'+esc(stTxt(C.pos))+'</span>'
-  +'<b>Reverse charge</b><span>No</span>'
   +(String(doc.quoteRef||'').trim()?'<b>Quotation ref.</b><span>'+esc(doc.quoteRef)+'</span>':'')
   +(String(doc.po||'').trim()?'<b>Customer PO</b><span>'+esc(doc.po)+'</span>':'')
   +'</div></div></div>';
@@ -211,9 +208,9 @@ function renderInvoice(doc,sup,copyLabel){
 function renderQuote(doc,sup){
  var C=calc(doc,sup),c=doc.cust,no=doc.no||nextNo('quo',doc.date),Q=quoteSummary(C),ctx=tokCtx(doc,sup);
  var h='<div class="page">'+ribbon(doc)+band(sup,'QUOTATION','Proposal &amp; price estimate');
- h+='<div class="row r3"><div class="box nav"><div class="lbl">From</div><div class="nm">'+esc(sup.trade)+'</div><div class="small">Prop. '+ph(sup.legal,'[Proprietor legal name]')+'<br>'+(addrJoin(sup.address,', ')||ph('','[Registered address, city, State]'))+'<br>GSTIN '+ph(sup.gstin,'[GSTIN]')+'<br>Udyam '+ph(sup.udyam,'[Udyam no.]')+'<br>'+esc(sup.email)+(sup.web?' &middot; '+esc(sup.web):'')+'</div></div>';
+ h+='<div class="row r3"><div class="box nav"><div class="lbl">From</div><div class="nm">'+esc(sup.trade)+'</div><div class="small">'+ph(sup.legal,'[Legal name]')+'<br>'+(addrJoin(sup.address,', ')||ph('','[Registered address, city, State]'))+'<br>GSTIN '+ph(sup.gstin,'[GSTIN]')+'<br>'+esc(sup.email)+'</div></div>';
  h+='<div class="box"><div class="lbl">Prepared for</div><div class="nm">'+ph(c.name,'[Customer name]')+'</div><div class="small">'+(addrJoin(c.address,'<br>')||ph('','[Customer address line]'))+'<br>'+(c.state?esc(stTxt(c.state)):ph('','[State]'))+'<br>GSTIN '+ph(c.gstin,'[GSTIN or Unregistered]')+(String(c.contact||'').trim()?'<br>Attn. '+esc(c.contact):'')+'</div></div>';
- h+='<div class="box acc"><div class="lbl">Quotation details</div><div class="kv"><b>Quote no.</b><span style="font-weight:700;color:#14213d">'+esc(no)+'</span><b>Date</b><span>'+fmtD(doc.date)+'</span><b>Valid until</b><span>'+fmtD(addDays(doc.date,doc.validDays))+' ('+esc(doc.validDays)+' days)</span><b>Supply</b><span>'+esc(stTxt(C.pos))+'</span>'+(String(doc.revision||'').trim()?'<b>Revision</b><span>'+esc(doc.revision)+'</span>':'')+'</div></div></div>';
+ h+='<div class="box acc"><div class="lbl">Quotation details</div><div class="kv"><b>Quote no.</b><span style="font-weight:700;color:#14213d">'+esc(no)+'</span><b>Date</b><span>'+fmtD(doc.date)+'</span><b>Valid until</b><span>'+fmtD(addDays(doc.date,doc.validDays))+' ('+esc(doc.validDays)+' days)</span>'+(String(doc.revision||'').trim()?'<b>Revision</b><span>'+esc(doc.revision)+'</span>':'')+'</div></div></div>';
  if(String(doc.intro||'').trim())h+='<p class="intro"><b>Use case:</b> '+esc(doc.intro.trim())+'</p>';
  var sc=linesOf(doc.scope);
  if(sc.length){
@@ -358,7 +355,7 @@ function issue(){
   if(no.length>16){toast('Number '+no+' is longer than the 16-character GST limit. Shorten the prefix in Settings.');return false;}
   d.no=no;d.status='issued';d.issuedAt=new Date().toISOString();S.counters[ctrKey(d.type,d.date)]=n;
  }
- d.sup=clone(S.settings);d.updatedAt=new Date().toISOString();d.amount=docAmount(d);
+ d.sup=clone(S.settings);d.updatedAt=new Date().toISOString();d.amount=docAmount(d);d.taxable=calc(d,supOf(d)).T.taxable;
  var i=S.history.findIndex(function(x){return x.id===d.id;});
  if(i>=0)S.history[i]=clone(d);else S.history.push(clone(d));
  if(d.type==='inv'&&d.fromQuote){var q=S.history.filter(function(x){return x.id===d.fromQuote;})[0];if(q&&q.status==='issued'){q.status='converted';q.convertedTo=d.no;}}
@@ -488,7 +485,7 @@ document.addEventListener('change',function(e){
  var el=e.target;
  if(el.matches('select[data-lf],input[type=checkbox][data-lf],select[data-df],select[data-cf],select[data-cat],select[data-cu],select[data-set],input[type=checkbox][data-set]')){el.dispatchEvent(new Event('input',{bubbles:true}));return;}
  if(el.id==='hType'){renderHistory();return;}
- if(el.id==='custPick'){var c=S.customers.filter(function(x){return x.id===el.value;})[0];if(c){S.cur.cust={name:c.name||'',address:c.address||'',state:c.state||'',gstin:c.gstin||'',contact:c.contact||''};$$('[data-cf]').forEach(function(f){f.value=S.cur.cust[f.getAttribute('data-cf')]||'';});changed();}el.value='';return;}
+ if(el.id==='custPick'){var c=S.customers.filter(function(x){return x.id===el.value;})[0];if(c){S.cur.cust={name:c.name||'',address:c.address||'',state:c.state||'',gstin:c.gstin||'',contact:c.contact||'',crmLeadId:c.crmLeadId||'',crmCompany:c.crmCompany||''};$$('[data-cf]').forEach(function(f){f.value=S.cur.cust[f.getAttribute('data-cf')]||'';});changed();}el.value='';return;}
  if(el.id==='impFile'&&el.files&&el.files[0]){
   var r=new FileReader();r.onload=function(){try{var obj=JSON.parse(r.result);portalImport(obj,'the backup file');}catch(err){toast('Import failed: '+err.message);}el.value='';};r.readAsText(el.files[0]);
  }
@@ -524,7 +521,7 @@ document.addEventListener('click',function(e){
   case 'catReset':if(!confirm('Replace your catalogue with the built-in list? Your edits and added services will be lost.'))return;S.catalogue=clone(BUILTIN);lsSet('catalogue',S.catalogue);renderCat();toast('Catalogue reset');break;
   case 'custAdd':S.customers.push({id:uid(),name:'New customer',address:'',state:'',gstin:'',contact:''});lsSet('customers',S.customers);renderCustomers();break;
   case 'custDel':if(!confirm('Delete customer "'+S.customers[i].name+'"?'))return;S.customers.splice(i,1);lsSet('customers',S.customers);renderCustomers();break;
-  case 'custUse':var cu=S.customers[i];d.cust={name:cu.name||'',address:cu.address||'',state:cu.state||'',gstin:cu.gstin||'',contact:cu.contact||''};saveCur();showTab('create');fillEditor();break;
+  case 'custUse':var cu=S.customers[i];d.cust={name:cu.name||'',address:cu.address||'',state:cu.state||'',gstin:cu.gstin||'',contact:cu.contact||'',crmLeadId:cu.crmLeadId||'',crmCompany:cu.crmCompany||''};saveCur();showTab('create');fillEditor();break;
   case 'export':downloadBackup();break;
  }
 });
@@ -650,7 +647,7 @@ function portalImport(obj,from){
  var newCa=ca.filter(function(c){return c&&c.name&&!haveCa[c.id]&&!haveCa[String(c.name).trim().toLowerCase()];});
  if(!confirm('Import from '+from+':\n\u2022 '+newDocs.length+' document(s) not yet in the portal (of '+hi.length+')\n\u2022 '+newCu.length+' new customer(s) (of '+cu.length+')\n\u2022 '+newCa.length+' extra service(s)\n\nNothing already in the portal is deleted or overwritten. Continue?'))return false;
  var repSet=!!(obj.settings&&typeof obj.settings==='object')&&confirm('Also copy the Settings from '+from+' over the portal Settings?\n\nOK = copy them (business, bank, terms, numbering prefix)\nCancel = keep the portal Settings and fill only fields that are empty there');
- newDocs.forEach(function(d){d=clone(d);d.id=d.id||uid();S.history.push(d);});
+ newDocs.forEach(function(d){d=clone(d);d.id=d.id||uid();if(d.type==='inv'&&d.no){try{d.taxable=calc(d,supOf(d)).T.taxable;}catch(e){}}S.history.push(d);});
  newCu.forEach(function(c){c=clone(c);c.id=c.id||uid();S.customers.push(c);});
  newCa.forEach(function(c){c=clone(c);c.id=c.id||uid();S.catalogue.push(c);});
  Object.keys(ct).forEach(function(k){var n=parseInt(ct[k],10)||0;if(n>(parseInt(S.counters[k],10)||0))S.counters[k]=n;});
@@ -761,6 +758,57 @@ async function boot(){
  }catch(e){showLogin(e.message);}
 }
 
+/* ---- CRM link (20-Dec): each document belongs to a CRM lead; issued invoices then show in the CRM (lead page + Revenue) ---- */
+function crmClean(s){return String(s||'').replace(/[%,()*\\"':]/g,' ').replace(/\s+/g,' ').trim();}
+function emailOf(s){var m=String(s||'').match(/[^\s<>(),;:]+@[^\s<>(),;:]+\.[a-z]{2,}/i);return m?m[0].toLowerCase():'';}
+async function crmSearch(q,email,exact){
+ var f=[];q=crmClean(q);email=crmClean(email);
+ if(q)f.push('company.ilike."'+(exact?q:'*'+q+'*')+'"');
+ if(email)f.push('email.eq."'+email+'"');
+ if(!f.length)return [];
+ return must(await SB.from('leads').select('lead_id,company,city,email').or(f.join(',')).order('company').limit(exact?6:12));
+}
+function renderCrmLink(){
+ var el=$('#crmLink');if(!el||!S.cur)return;var c=S.cur.cust||{};
+ el.innerHTML=c.crmLeadId?'Linked to CRM: <b>'+esc(c.crmCompany||c.crmLeadId)+'</b> <span class="ui-src" style="display:inline">'+esc(c.crmLeadId)+'</span> <button class="ui-btn ghost sm" type="button" data-act="crmUnlink">Unlink</button>'
+  :'<span class="ui-src">Not linked to a CRM lead yet. Search below, or it links itself on issue when the name or email matches exactly one lead.</span>';
+}
+function setCrm(id,co){
+ var d=S.cur;d.cust.crmLeadId=id||'';d.cust.crmCompany=co||'';renderCrmLink();$('#crmRes').innerHTML='';
+ if(d.status==='draft')saveCur();else toast('Click Save changes to store the CRM link on '+d.no);
+}
+var crmT=null;
+async function crmFind(){
+ var box=$('#crmRes'),q=$('#crmQ').value.trim()||S.cur.cust.name,em=emailOf($('#crmQ').value)||emailOf(S.cur.cust.contact);
+ if(!q&&!em){box.innerHTML='<div class="ui-src">Type a company name or email.</div>';return;}
+ box.innerHTML='<div class="ui-src">Searching the CRM\u2026</div>';
+ try{
+  var rows=await crmSearch(emailOf(q)?'':q,em,false);
+  box.innerHTML=rows.length?rows.map(function(r){return '<button type="button" class="ui-btn ghost sm" data-act="crmPick" data-id="'+esc(r.lead_id)+'" data-co="'+esc(r.company)+'">'+esc(r.company)+' <span class="ui-src" style="display:inline">'+esc([r.lead_id,r.city,r.email].filter(Boolean).join(' \u00b7 '))+'</span></button>';}).join(''):'<div class="ui-src">No CRM lead matches. Add the company in the CRM first, then link it here.</div>';
+ }catch(e){box.innerHTML='<div class="ui-src">CRM search failed: '+esc(e.message)+'</div>';}
+}
+async function autoLink(doc){
+ try{
+  var rows=await crmSearch(doc.cust.name,emailOf(doc.cust.contact),true),m={};
+  rows.forEach(function(r){m[r.lead_id]=r;});var k=Object.keys(m);
+  if(k.length!==1){toast(doc.no+' saved. Not linked to a CRM lead ('+(k.length?k.length+' matches':'no match')+'): use CRM lead search, then Save changes.');return;}
+  var r=m[k[0]];
+  [S.cur,hFind(doc.id)].forEach(function(x){if(x&&x.id===doc.id){x.cust.crmLeadId=r.lead_id;x.cust.crmCompany=r.company;}});
+  lsSet('history',S.history);lsSet('current',S.cur);renderCrmLink();toast(doc.no+' linked to CRM lead '+r.company);
+ }catch(e){/* link can be set by hand */}
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act="crmFind"],[data-act="crmPick"],[data-act="crmUnlink"]');if(!b)return;
+ var a=b.getAttribute('data-act');
+ if(a==='crmFind')crmFind();
+ if(a==='crmPick')setCrm(b.getAttribute('data-id'),b.getAttribute('data-co'));
+ if(a==='crmUnlink')setCrm('','');
+});
+document.addEventListener('input',function(e){if(e.target.id==='crmQ'){clearTimeout(crmT);crmT=setTimeout(crmFind,400);}});
+document.addEventListener('keydown',function(e){if(e.target.id==='crmQ'&&e.key==='Enter'){e.preventDefault();crmFind();}});
+var _fillEditor=fillEditor;fillEditor=function(){_fillEditor();renderCrmLink();var r=$('#crmRes');if(r)r.innerHTML='';};
+var _changed=changed;changed=function(){_changed();renderCrmLink();};
+var _issue=issue;issue=function(){var r=_issue();if(r&&!(S.cur.cust||{}).crmLeadId)autoLink(S.cur);return r;};
 /* ---------- start (after sign-in) ---------- */
 function startApp(){
 loadAll();

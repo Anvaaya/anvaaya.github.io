@@ -217,3 +217,5 @@ body{font-family:"Segoe UI",Arial,sans-serif;background:#e9ecf2;color:#1d2433;fo
 .ui-save.busy{color:#fcd38a}
 .ui-save.err{color:#ffb4ab;cursor:pointer;text-decoration:underline}
 @media print{.auth{display:none!important}}
+.ui-crm{border-top:1px dashed #dfe3ec;padding-top:8px;margin-top:2px}
+.ui-crmres button{display:block;width:100%;text-align:left;margin-top:5px;white-space:normal}
