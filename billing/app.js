@@ -179,7 +179,7 @@ function renderInvoice(doc,sup,copyLabel){
   :'<b>Intra-state vs inter-state.</b> Supplier is in '+supSt+' and the place of supply is '+posSt+', so one <b>IGST 18%</b> line applies instead of CGST 9% + SGST 9%; the total is the same.';
  var freeNos=[];C.lines.forEach(function(l,i){if(l.free)freeNos.push(i+1);});
  if(freeNos.length)note+='<br><b>Free month.</b> Line'+(freeNos.length>1?'s ':' ')+freeNos.join(', ')+(freeNos.length>1?' show':' shows')+' the first-month free pilot: normal rate, 100% discount, so taxable value and GST are &#8377;0.';
- h+='<div class="note" style="margin-top:2mm">'+note+'</div></div>';
+ h+='</div>';
  // totals
  h+='<div><table class="tot"><tr><td>Total taxable value</td><td>'+fmt(T.taxable)+'</td></tr>';
  if(C.intra)h+='<tr><td>CGST @ 9%</td><td>'+fmt(T.cgst)+'</td></tr><tr><td>SGST @ 9%</td><td>'+fmt(T.sgst)+'</td></tr><tr><td class="small">IGST @ 18% (inter-state only)</td><td class="small">0.00</td></tr>';
@@ -187,20 +187,15 @@ function renderInvoice(doc,sup,copyLabel){
  h+='<tr class="sep"><td>Total before round-off</td><td>'+fmt(T.before)+'</td></tr><tr><td>Round-off</td><td>'+(T.round<0?'('+fmt(-T.round)+')':fmt(T.round))+'</td></tr><tr class="g"><td>Invoice total</td><td>&#8377; '+fmt(T.grand)+'</td></tr></table>';
  h+='<div class="words"><b>Amount in words:</b> '+rupeesWords(T.grand)+'<br><span class="small"><b>Tax in words:</b> '+rupeesWords(T.tax)+'</span></div></div></div>';
  // payment
- var link=linkOf(sup.payLink,no);
- h+='<h2>Payment</h2><div class="row r2" style="margin-bottom:0"><div class="box pay"><div class="kv">'
+ h+='<h2>Payment</h2><div class="row r2" style="margin-bottom:0"><div class="box"><div class="kv">'
   +'<b>Account name</b><span>'+ph(sup.accName,'[As per bank: legal name / Anvaaya]')+'</span>'
   +'<b>Bank / branch</b><span>'+ph(sup.bank,'[Bank name, branch]')+'</span>'
   +'<b>A/c no.</b><span>'+ph(sup.accNo,'[XXXXXXXX1234]')+' ('+esc(sup.accType||'Current')+')</span>'
   +'<b>IFSC</b><span>'+ph(sup.ifsc,'[ABCD0123456]')+'</span>'
-  +'<b>UPI ID</b><span>'+ph(sup.upi,'[anvaaya@bank]')+'</span></div></div>';
- if(sup.showPay!==false){
-  h+='<div class="box"><div class="lbl">Pay online</div><div class="small">Card, UPI or net banking via secure payment link</div><a class="btn" href="'+(link?esc(hrefOf(link)):'#')+'">Pay &#8377;'+fmt0(T.grand)+' online &rarr;</a>'
-   +'<div class="small" style="margin-top:1mm">'+(link?esc(link):'<span class="ph">[pay.anvaaya.co.in/'+esc(slugNo(no))+']</span>')+'</div><div class="small">Quote the invoice number in the transfer remark.</div></div>';
- } else h+='<div></div>';
- h+='</div>';
+  +'<b>UPI ID</b><span>'+ph(sup.upi,'[anvaaya@bank]')+'</span></div><div class="small" style="margin-top:1mm">Quote the invoice number in the transfer remark.</div></div>';
  var ctx=tokCtx(doc,sup),terms=linesOf(sup.invTerms);
- if(terms.length)h+='<div class="row r2" style="margin-top:2.5mm"><div><div class="lbl">Terms</div><ul class="t small">'+terms.map(function(t){return '<li>'+tok(t,ctx)+'</li>';}).join('')+'</ul></div></div>';
+ h+=terms.length?'<div><div class="lbl">Terms</div><ul class="t small">'+terms.map(function(t){return '<li>'+tok(t,ctx)+'</li>';}).join('')+'</ul></div>':'<div></div>';
+ h+='</div>';
  h+='<div class="foot"><span>This is a computer-generated invoice.</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 1 of 1</span></div></div>';
  return h;
 }
@@ -245,7 +240,7 @@ function renderQuote(doc,sup){
  C.lines.forEach(function(l,i){if(l.optional||l.free)return;k++;var L=String.fromCharCode(65+i);
   var when=l.unit==='month'?(Q.pilot?'1st of each month from Month 2, in advance':'1st of each month, in advance'):l.unit==='hour'?'Monthly, as used, in arrears':(Q.pilot?'On go-live sign-off, end of Month 1':'On acceptance / go-live');
   h+='<tr><td>'+k+'</td><td>'+esc(l.name)+' ('+L+')</td><td>'+when+'</td><td class="n">'+fmt(l.taxable)+'</td><td class="n">'+fmt(l.gst)+'</td><td class="n">'+fmt(l.taxable+l.gst)+'</td></tr>';});
- h+='</tbody></table><div class="small" style="margin-top:1.4mm;position:relative;z-index:1">Each invoice is due within '+esc(doc.dueDays||sup.dueDays)+' days. Pay by bank transfer, UPI or the online payment link on the invoice.</div>';
+ h+='</tbody></table><div class="small" style="margin-top:1.4mm;position:relative;z-index:1">Each invoice is due within '+esc(doc.dueDays||sup.dueDays)+' days. Pay by bank transfer or UPI.</div>';
  var as=linesOf(doc.assumptions),ex=linesOf(doc.exclusions);
  if(as.length||ex.length){
   h+='<div class="two" style="margin-top:1mm"><div>'+(as.length?'<h2>Assumptions</h2><ul class="t small">'+as.map(function(t){return '<li>'+tok(t,ctx)+'</li>';}).join('')+'</ul>':'')+'</div><div>'+(ex.length?'<h2>Exclusions</h2><ul class="t small">'+ex.map(function(t){return '<li>'+tok(t,ctx)+'</li>';}).join('')+'</ul>':'')+'</div></div>';
@@ -257,7 +252,6 @@ function renderQuote(doc,sup){
  h+='<div class="accept"><div style="display:flex;justify-content:space-between;align-items:center;gap:4mm"><div><div class="lbl" style="margin:0">Acceptance</div><div class="small">Accept online in one click, or sign and email this page to '+esc(sup.email)+'.</div></div>'
   +'<div style="text-align:right"><a class="btn" href="'+(al?esc(hrefOf(al)):'#')+'">Accept quotation online &rarr;</a><div class="small" style="margin-top:.8mm">'+(al?esc(al):'<span class="ph">[anvaaya.co.in/q/'+esc(slugNo(no))+']</span>')+'</div></div></div>'
   +'<div class="g3"><div><div class="line"></div><div class="cap">For '+(String(c.name||'').trim()?esc(c.name):'the customer')+': name &amp; signature</div></div><div><div class="line"></div><div class="cap">Designation &amp; date</div></div><div><div class="line"></div><div class="cap">Company seal / PO number</div></div></div></div>';
- if(Q.pilot)h+='<div class="row r2" style="margin-top:4mm"><div class="note"><b>How the free month shows up later.</b> When you continue, your first tax invoice lists Month 1 at the normal rate with a 100% discount, so it appears as a &#8377;0 line.</div></div>';
  h+='<div class="foot"><span>This quotation is not a tax invoice. Computer-generated.</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 2 of 2</span></div></div>';
  return h;
 }
