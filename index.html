@@ -16,7 +16,7 @@ gtag('js',new Date());gtag('config','G-3H10D7RMB5');
   else if(/wa\.me\//.test(h))ev('whatsapp_click',{link_text:t});
   else if(/^mailto:/.test(h))ev('email_click',{link_text:t});
   else if(/^tel:/.test(h))ev('phone_click',{link_text:t});
-  else if(/sarathi\.html/.test(h))ev('demo_open',{link_text:t});
+  else if(/assist\.html/.test(h))ev('demo_open',{link_text:t});
   else if(/^#/.test(h))ev('section_nav',{section:h.slice(1),link_text:t});
   else if(a.tagName==='BUTTON'||/\bbtn\b/.test(a.className||''))ev('cta_click',{link_text:t});
  },true);
@@ -212,7 +212,7 @@ a{color:var(--brand)}
 @media (max-width:900px){.three{grid-template-columns:1fr}}
 
 
-/* SARATHI: the flagship, shown in its own colours */
+/* Anvaaya Assist: the flagship, shown in its own colours */
 .sar{position:relative;background:#04080F;color:#9DB4CA;overflow:hidden;isolation:isolate}
 .sar{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(124,77,255,.55) 30%,rgba(159,233,255,.5) 70%,transparent) 1}
 .sar::before{content:"";position:absolute;z-index:-1;inset:0;
@@ -571,7 +571,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Anvaaya, home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5AFE"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#mg)"/><path d="M19 22 10 32 19 42" stroke="#FFFFFF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 22 54 32 45 42" stroke="#FFFFFF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 43 32 20 39 43" stroke="#9FE9FF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Anvaaya</a>
     <ul>
-      <li><a href="#sarathi">SARATHI</a></li>
+      <li><a href="#assist">Anvaaya Assist</a></li>
       <li><a href="#connect">Connectors</a></li>
       <li><a href="#what">What we build</a></li>
       <li><a href="#offer">Free month</a></li>
@@ -592,7 +592,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
       <p class="sub">Anvaaya builds AI agents, integrations and automation on top of your ERP, email, spreadsheets and APIs. Tell us what you want built and we work on it with you, free for the whole first month.</p>
       <div class="cta">
         <a class="btn btn-white" href="#start">Start your free month</a>
-        <a class="btn btn-ghost" href="#sarathi">Meet SARATHI</a>
+        <a class="btn btn-ghost" href="#assist">Meet Anvaaya Assist</a>
       </div>
     </div>
 
@@ -623,34 +623,34 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
 </header>
 
 <main>
-<section class="sec sar" id="sarathi">
+<section class="sec sar" id="assist">
   <div class="wrap">
     <div class="sar-head">
       <div>
         <span class="badge">Our flagship product</span>
-        <h2>SARATHI</h2>
+        <h2>Anvaaya Assist</h2>
         <p class="sar-tag">One voice in front of all your AI agents.</p>
       </div>
       <div class="sar-act">
-        <button class="btn btn-white" type="button" id="sarBtn" aria-expanded="false" aria-controls="sarMore"><span id="sarLbl">See what SARATHI is</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <a class="btn btn-ghost" href="sarathi.html">Open the live demo</a>
+        <button class="btn btn-white" type="button" id="sarBtn" aria-expanded="false" aria-controls="sarMore"><span id="sarLbl">See what Anvaaya Assist is</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <a class="btn btn-ghost" href="assist.html">Open the live demo</a>
       </div>
     </div>
 
     <div id="sarMore" hidden>
     <div class="sar-top">
       <div>
-        <p class="sar-sub">Ask a question out loud. SARATHI checks your mail, your databases and the agents working in the background, answers briefly in speech and puts the full detail on screen. Named for the charioteer: it steers the agents, it does not replace them.</p>
+        <p class="sar-sub">Ask a question out loud. Anvaaya Assist checks your mail, your databases and the agents working in the background, answers briefly in speech and puts the full detail on screen. It steers the agents, it does not replace them.</p>
         <div class="cta">
           <a class="btn btn-ghost" href="#start">Get it for your team</a>
         </div>
       </div>
-      <div class="talk" id="talk" aria-label="A sample exchange with SARATHI, on dummy data">
+      <div class="talk" id="talk" aria-label="A sample exchange with Anvaaya Assist, on dummy data">
         <div class="sorb" id="sorb"><i class="r1"></i><i class="r2"></i><i class="r3"></i><b></b></div>
         <p class="sstate" id="sstate">Speaking</p>
         <div class="said">
           <p class="you"><span>You</span><em id="sq">How did the northern plants dispatch last week?</em></p>
-          <p class="it"><span>SARATHI</span><em id="sa">Four hundred and twelve containers went out, about nine per cent ahead of the week before. The detail is on screen.</em></p>
+          <p class="it"><span>Anvaaya Assist</span><em id="sa">Four hundred and twelve containers went out, about nine per cent ahead of the week before. The detail is on screen.</em></p>
         </div>
       </div>
     </div>
@@ -658,23 +658,23 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
     <div class="win">
       <div class="win-bar">
         <span class="dots"><i></i><i></i><i></i></span>
-        <div class="tabs" role="tablist" aria-label="SARATHI screens">
+        <div class="tabs" role="tablist" aria-label="Anvaaya Assist screens">
           <button type="button" role="tab" aria-selected="true" aria-controls="winv" data-s="0">A spoken answer</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="winv" data-s="1">A draft, never sent</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="winv" data-s="2">Agents asking you</button>
         </div>
       </div>
       <div class="win-v" id="winv" role="tabpanel">
-        <img src="shots/sarathi-answer.jpg" width="2080" height="1440" alt="SARATHI answering a dispatch question: a short spoken summary with the full table on screen">
-        <img src="shots/sarathi-draft.jpg" width="2080" height="1440" alt="SARATHI with an email draft it prepared and did not send" loading="lazy" hidden>
-        <img src="shots/sarathi-waiting.jpg" width="2080" height="1440" alt="SARATHI listing two questions the agents are waiting on a person to answer" loading="lazy" hidden>
+        <img src="shots/assist-answer.jpg" width="1560" height="1080" alt="Anvaaya Assist answering a dispatch question: a short spoken summary with the full table on screen">
+        <img src="shots/assist-draft.jpg" width="1560" height="1080" alt="Anvaaya Assist with an email draft it prepared and did not send" loading="lazy" hidden>
+        <img src="shots/assist-waiting.jpg" width="1560" height="1080" alt="Anvaaya Assist listing two questions the agents are waiting on a person to answer" loading="lazy" hidden>
       </div>
     </div>
-    <p class="win-cap" id="wincap">The real interface, running on dummy data. It speaks a short answer and keeps the table for the screen.</p>
+    <p class="win-cap" id="wincap">The demo interface, running on dummy data. It speaks a short answer and keeps the table for the screen.</p>
 
     <h3 class="sar-h">How one question is handled</h3>
     <ol class="turn">
-      <li><b>You ask</b><span>By voice or by typing. Say “Hey Sarathi” and it starts listening.</span></li>
+      <li><b>You ask</b><span>By voice or by typing. Say the wake word and it starts listening.</span></li>
       <li><b>It works within its limits</b><span>It uses only the tools it has been given, and shows its progress as it goes.</span></li>
       <li><b>It answers twice</b><span>A short answer spoken aloud, and the full table or draft on screen.</span></li>
       <li><b>It asks when unsure</b><span>An agent that is not confident asks you, and your answer is reused from then on.</span></li>
@@ -728,7 +728,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
       <article class="tcard">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M6 7l3.8 3M18 7l-3.8 3M12 15v3.5"/></svg></span>
         <h3>MCP servers</h3>
-        <p>The Model Context Protocol hands an AI agent a small set of tools with exactly the permissions you grant. We build these servers, including one for Outlook.</p>
+        <p>The Model Context Protocol hands an AI agent a small set of tools with exactly the permissions you grant. We build these servers for email, files, databases and business apps.</p>
         <ul class="tags"><li>Model Context Protocol</li><li>Claude</li><li>Least-privilege tools</li><li>Per-user sign-in</li></ul>
       </article>
     </div>
@@ -758,11 +758,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
         <div class="flow"><div><i>Before</i><span>Written from scratch every month</span></div><div class="af"><i>After</i><span>Drafted, then signed off by an analyst</span></div></div></article>
     </div>
     <div class="also">
-      <h3>Work we have delivered</h3>
+      <h3>What we can build</h3>
       <ul>
-        <li><b>Outlook MCP server</b><span>Lets an AI agent draft mail with attachments under delegated, least-privilege permissions.</span></li>
-        <li><b>Variance commentary engine</b><span>Reads actual against plan, finds the drivers, and drafts the commentary for an analyst to approve.</span></li>
-        <li><b>Purchase order watcher</b><span>Watches a customer portal that sends no notifications and alerts the team when a new order appears.</span></li>
+        <li><b>AI email assistant (MCP)</b><span>An AI agent drafts replies, with attachments, using only the permissions you grant. A person approves before anything is sent.</span></li>
+        <li><b>Automated report commentary</b><span>Compares actuals with plan or last year, highlights the main drivers and drafts the commentary for review.</span></li>
+        <li><b>Portal and order alerts</b><span>Watches a website or portal that sends no notifications and alerts your team when something new appears.</span></li>
       </ul>
     </div>
   </div>
@@ -884,9 +884,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
 <footer class="foot">
   <div class="wrap">
     <div class="fbrand"><a class="mark" href="#top" aria-label="Anvaaya, home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5AFE"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#mg)"/><path d="M19 22 10 32 19 42" stroke="#FFFFFF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 22 54 32 45 42" stroke="#FFFFFF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 43 32 20 39 43" stroke="#9FE9FF" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Anvaaya</a><p>AI agents, integrations and automation, built on the systems you already run.</p><div class="msme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6z" fill="none" stroke="#9FE9FF" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="#9FE9FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Govt. of India registered MSME</b><span>Udyam No. <span class="no">UDYAM-TS-20-0230685</span></span><span>GeM Seller ID <span class="no">3NM5260015261143</span></span><span class="gemv"><a id="gem-verify" href="https://gem.gov.in/landing/gem_seller_id/" target="_blank" rel="noopener" title="Opens GeM's official seller lookup. The Seller ID is copied so you can paste it there.">Verify on GeM ↗</a></span><span class="req">Certificate available <a href="mailto:info@anvaaya.co.in?subject=Request%3A%20Anvaaya%20Udyam%20(MSME)%20certificate">on request</a></span></div></div></div>
-    <ul><li><a href="/services/">All services</a></li><li><a href="/catalogue/">Service catalogue</a></li><li><a href="/blog/">Insights</a></li><li><a href="#sarathi">SARATHI</a></li><li><a href="#connect">Connectors, APIs and MCP</a></li><li><a href="#what">What we build</a></li></ul>
+    <ul><li><a href="/services/">All services</a></li><li><a href="/catalogue/">Service catalogue</a></li><li><a href="/blog/">Insights</a></li><li><a href="#assist">Anvaaya Assist</a></li><li><a href="#connect">Connectors, APIs and MCP</a></li><li><a href="#what">What we build</a></li></ul>
     <ul><li><a href="#offer">Free month</a></li><li><a href="#about">About us</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact us</a></li></ul>
-    <ul><li><a href="tel:+917097050533">+91 70970 50533</a></li><li><a href="https://wa.me/917097050533" rel="noopener"><i class="wa"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 0 0-7.300 12.900L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z"/><path d="M8.500 11h7M8.500 14h4.500"/></svg></i>WhatsApp</a></li><li><a href="mailto:info@anvaaya.co.in"><i class="em"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i>info@anvaaya.co.in</a></li><li><a href="sarathi.html">SARATHI live demo</a></li></ul>
+    <ul><li><a href="tel:+917097050533">+91 70970 50533</a></li><li><a href="https://wa.me/917097050533" rel="noopener"><i class="wa"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 0 0-7.300 12.900L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z"/><path d="M8.500 11h7M8.500 14h4.500"/></svg></i>WhatsApp</a></li><li><a href="mailto:info@anvaaya.co.in"><i class="em"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i>info@anvaaya.co.in</a></li><li><a href="assist.html">Anvaaya Assist live demo</a></li></ul>
   </div>
   <div class="wrap fine"><span>© 2026 Anvaaya. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span><a href="#top">Back to top</a></div>
 </footer>
@@ -936,22 +936,22 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
 
 
 
-  /* ---- SARATHI: details open on request ----------------------------- */
+  /* ---- Anvaaya Assist: details open on request ----------------------------- */
   var sarBtn = document.getElementById("sarBtn"), sarMore = document.getElementById("sarMore"), sarLbl = document.getElementById("sarLbl");
   function sarOpen(on) {
     sarMore.hidden = !on; sarBtn.setAttribute("aria-expanded", on ? "true" : "false");
-    sarLbl.textContent = on ? "Hide the details" : "See what SARATHI is";
+    sarLbl.textContent = on ? "Hide the details" : "See what Anvaaya Assist is";
   }
   sarBtn.addEventListener("click", function () { sarOpen(sarMore.hidden); });
-  [].forEach.call(document.querySelectorAll('a[href="#sarathi"]'), function (a) {
+  [].forEach.call(document.querySelectorAll('a[href="#assist"]'), function (a) {
     a.addEventListener("click", function () { sarOpen(true); });
   });
-  if (location.hash === "#sarathi") sarOpen(true);
+  if (location.hash === "#assist") sarOpen(true);
 
-  /* ---- SARATHI: screen tabs ----------------------------------------- */
+  /* ---- Anvaaya Assist: screen tabs ----------------------------------------- */
   var tabs = [].slice.call(document.querySelectorAll(".tabs button")),
       shots = [].slice.call(document.querySelectorAll("#winv img")), cap = document.getElementById("wincap"),
-      CAPS = ["The real interface, running on dummy data. It speaks a short answer and keeps the table for the screen.",
+      CAPS = ["The demo interface, running on dummy data. It speaks a short answer and keeps the table for the screen.",
               "Asked to write to the logistics lead, it prepares the email and leaves it in drafts for a person to send.",
               "When an agent is not sure, it stops and asks. Here two questions are waiting for an answer."];
   tabs.forEach(function (b) {
@@ -963,7 +963,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,230,.55);o
     });
   });
 
-  /* ---- SARATHI: a short exchange that plays while it is on screen ----- */
+  /* ---- Anvaaya Assist: a short exchange that plays while it is on screen ----- */
   var orb = document.getElementById("sorb"), st = document.getElementById("sstate"),
       sq = document.getElementById("sq"), sa = document.getElementById("sa"), talk = document.getElementById("talk");
   var TALK = [
