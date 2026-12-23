@@ -273,6 +273,7 @@
       async responsesDaily(from) { return must(await sb.from('v_responses_daily').select('*').gte('day', from).order('day')); },
       async lastSync() { return must(await sb.from('sync_runs').select('*').order('run_id', { ascending: false }).limit(1))[0] || null; },
       async analytics(o) { return must(await sb.rpc('crm_analytics', { p_days: num(o.days) > 0 ? num(o.days) : null, p_region: o.region || null })); },
+      async demoActivity() { return must(await sb.rpc('crm_demo_activity')) || []; },
       async listLeads(o) {
         const f = o.filters || {};
         let q = sb.from('leads').select(o.cols || LIST_COLS, { count: 'exact', head: o.size === 0 });
@@ -414,6 +415,7 @@
         fix(stamp(l)); return delay(l);
       },
       async leadEvents(id) { return delay(D.email_events.filter(e => e.lead_id === id).sort((a, b) => String(b.event_date || '').localeCompare(String(a.event_date || '')))); },
+      async demoActivity() { return delay(D.demos || []); },
       async activities(id) { return delay(D.activities.filter(a => a.lead_id === id).sort((a, b) => String(b.activity_date).localeCompare(String(a.activity_date)))); },
       async saveActivity(a) {
         if (!a.summary) throw new Error('Summary is required');
@@ -632,7 +634,7 @@
     $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'lead' ? 'leads' : r)));
     view().onclick = null;
     view().innerHTML = '<div class="loading">Loading...</div>';
-    const screens = { dashboard: Dashboard, analytics: Analytics, leads: Leads, lead: LeadDetail, pipeline: Pipeline, first100: First100, partners: Partners, revenue: Revenue };
+    const screens = { dashboard: Dashboard, analytics: Analytics, leads: Leads, lead: LeadDetail, pipeline: Pipeline, first100: First100, partners: Partners, demos: Demos, revenue: Revenue };
     try { await (screens[r] || Dashboard)(tok, parts, q); }
     catch (e) { if (tok === routeToken) view().innerHTML = `<div class="card empty">Could not load: ${esc(e.message)}</div>`; console.warn(e); }
   }
@@ -1153,10 +1155,20 @@
             ${ro('Hypothesis', esc(l.p1_requirement))}${ro('Proposed solution', esc(l.p1_solution))}${ro('Status note', esc(l.p1_contact_status))}</dl></section>` : ''}
           <section class="card"><h2>Email history <span class="small muted">${ev.length} events</span></h2>
             ${ev.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Email</th><th>Status</th><th class="hide-sm">Sent / scheduled</th><th class="hide-sm">Mailbox</th><th>Detail</th></tr></thead><tbody>${evRows}</tbody></table></div>` : '<div class="empty">No email events yet.</div>'}</section>
+          <section class="card" id="demoCard" hidden><h2>Demo access <a class="btn sm" href="#/demos">All demos</a></h2><div id="demoList"></div></section>
           <section class="card" id="billCard"><h2>Invoices and quotations <a class="btn sm" href="../billing/">Open billing</a></h2><div id="billList"><div class="empty">Loading...</div></div></section>
         </div>
       </div>`;
 
+    if (API.demoActivity) API.demoActivity().then(R => {
+      R = (R || []).filter(r => r.lead_id === l.lead_id); if (stale(tok) || !$('#demoCard') || !R.length) return;
+      $('#demoCard').hidden = false;
+      $('#demoList').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Demo</th><th>Person</th><th>Access until</th><th>Opened</th><th class="num">Visits</th><th class="num">Time</th><th class="num">Clicks</th></tr></thead><tbody>${R.map((r, i) =>
+        `<tr class="click" data-i="${i}"><td>${esc(r.demo)}</td><td>${esc(r.display_name || '')}<span class="sub">${esc(r.email)}</span></td><td>${demoUntil(r)}</td>
+         <td>${r.first_open ? fmtDT(r.first_open) + (r.last_seen ? `<span class="sub">last ${fmtDT(r.last_seen)}</span>` : '') : '<span class="badge">Not opened yet</span>'}</td>
+         <td class="num">${fmtN(r.visits)}</td><td class="num">${fmtMins(r.active_seconds)}</td><td class="num">${fmtN(r.clicks)}</td></tr>`).join('')}</tbody></table></div>`;
+      $('#demoList').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) demoDetail(R[+tr.dataset.i]); };
+    }).catch(() => {});
     if (API.billingDocs) API.billingDocs(id).then(B => {
       if (stale(tok) || !$('#billList')) return;
       $('#billList').innerHTML = B.length ? `<div class="tablewrap"><table><thead><tr><th>No.</th><th>Type</th><th>Date</th><th class="num">Total incl. GST</th><th>Status</th></tr></thead><tbody>${B.map(d => `<tr><td>${esc(d.doc_no || '')}</td><td>${d.doc_type === 'inv' ? 'Invoice' : 'Quotation'}</td><td>${fmtD(d.doc_date)}</td><td class="num">${inr(d.amount)}</td><td><span class="badge">${esc(d.status || '')}</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No invoices or quotations for this lead yet.</div>';
@@ -1358,6 +1370,70 @@
   }
 
   // ------------------------------------------------------------------ Revenue
+  // ------------------------------------------------------------------ Demos (client demo logins and what they did)
+  const fmtMins = sec => { sec = num(sec); if (!sec) return '-'; const m = Math.round(sec / 60); return m < 1 ? '<1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+  const daysLeft = r => Math.ceil((new Date(r.expires_at) - Date.now()) / 86400000);
+  const demoState = r => daysLeft(r) <= 0 ? 'expired' : !r.first_open ? 'unopened' : daysLeft(r) <= 3 ? 'soon' : 'active';
+  const demoUntil = r => { const d = daysLeft(r);
+    return d <= 0 ? `<span class="badge lost">Ended ${fmtD(new Date(r.expires_at).toISOString())}</span>`
+      : `${fmtD(new Date(new Date(r.expires_at).getTime() + 5.5 * 3600e3).toISOString())}<span class="sub">${d <= 3 ? '<b style="color:var(--bad)">' + plural(d, 'day') + ' left</b>' : plural(d, 'day') + ' left'}</span>`; };
+  const KIND = { open: 'Opened the demo', click: 'Clicked', guide: 'How-to-use guide', download: 'Downloaded' };
+  function demoDetail(r) {
+    const m = document.createElement('div'); m.className = 'modal';
+    const ses = (r.sessions || []).map(s => `<tr><td>${fmtDT(s.started)}</td><td>${fmtDT(s.last)}</td><td class="num">${fmtMins(s.active_seconds)}</td><td class="hide-sm">${esc(s.device || '')}</td></tr>`).join('');
+    const evs = (r.recent || []).map(e => `<tr><td>${fmtDT(e.at)}</td><td>${esc(KIND[e.kind] || e.kind)}</td><td>${esc(e.label || '')}</td></tr>`).join('');
+    m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Demo activity" style="width:min(820px,100%)">
+      <div class="rowbtns" style="align-items:flex-start"><div style="flex:1"><h2 style="margin:0">${esc(r.demo)}</h2>
+        <p class="small muted" style="margin:.2rem 0 0">${esc(r.display_name || '')} · ${esc(r.email)}${r.company ? ' · ' + esc(r.company) : ''}${r.lead_id ? ` · <a href="#/lead/${encodeURIComponent(r.lead_id)}">${esc(r.lead_id)}</a>` : ''}</p></div>
+        <button class="btn" type="button" data-close>Close</button></div>
+      <div class="kpis" style="margin-top:.8rem">
+        <div class="kpi"><div class="v">${fmtDT(r.created_at) || '-'}</div><div class="l">Login created</div></div>
+        <div class="kpi"><div class="v">${r.sent_at ? fmtDT(r.sent_at) : '-'}</div><div class="l">Email sent</div></div>
+        <div class="kpi ${daysLeft(r) <= 3 ? 'alert' : ''}"><div class="v">${daysLeft(r) <= 0 ? 'Ended' : plural(daysLeft(r), 'day')}</div><div class="l">Access left</div></div>
+        <div class="kpi"><div class="v">${fmtN(r.visits)}</div><div class="l">Visits</div></div>
+        <div class="kpi"><div class="v">${fmtMins(r.active_seconds)}</div><div class="l">Time in demo</div></div>
+        <div class="kpi"><div class="v">${fmtN(r.clicks)}</div><div class="l">Clicks</div></div></div>
+      <h3 class="sub3">Visits</h3>${ses ? `<div class="tablewrap"><table><thead><tr><th>Started</th><th>Last activity</th><th class="num">Active time</th><th class="hide-sm">Device</th></tr></thead><tbody>${ses}</tbody></table></div>` : '<div class="empty">Not opened yet.</div>'}
+      <h3 class="sub3">What they clicked <span class="small muted">newest first${(r.recent || []).length >= 300 ? ', last 300' : ''}</span></h3>
+      ${evs ? `<div class="tablewrap" style="max-height:340px;overflow:auto"><table><thead><tr><th>When</th><th>Action</th><th>Button / tab</th></tr></thead><tbody>${evs}</tbody></table></div>` : '<div class="empty">No clicks yet.</div>'}
+      <p class="small muted note">Time counts only while the demo tab is on screen and in use. Typed text and files are never recorded.</p></div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    m.querySelector('[data-close]').onclick = close; m.addEventListener('click', e => { if (e.target === m || e.target.closest('a')) close(); });
+    m.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); m.querySelector('[data-close]').focus();
+  }
+  async function Demos(tok, parts, q) {
+    const all = await API.demoActivity(); if (stale(tok)) return;
+    const st = { show: q.show || 'all', internal: q.internal === '1' };
+    const draw = () => {
+      const R = all.filter(r => st.internal || !r.internal);
+      const rows = R.filter(r => st.show === 'all' || demoState(r) === st.show || (st.show === 'live' && daysLeft(r) > 0));
+      const people = new Set(R.map(r => r.email)).size, opened = R.filter(r => r.first_open).length, live = R.filter(r => daysLeft(r) > 0);
+      view().innerHTML = `
+      <div class="head"><div><h1>Demos</h1><p class="muted small">Client demo logins on anvaaya.co.in/demo/: who has access, when it ends, and what they did. Live from the demo site.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><div class="v">${fmtN(people)}</div><div class="l">People with a login</div></div>
+        <div class="kpi"><div class="v">${fmtN(R.length)}</div><div class="l">Demos shared</div></div>
+        <div class="kpi"><div class="v">${fmtN(opened)}</div><div class="l">Opened</div></div>
+        <div class="kpi ${R.length - opened ? 'alert' : ''}"><div class="v">${fmtN(R.length - opened)}</div><div class="l">Not opened yet</div></div>
+        <div class="kpi ${live.filter(r => daysLeft(r) <= 3).length ? 'alert' : ''}"><div class="v">${fmtN(live.filter(r => daysLeft(r) <= 3).length)}</div><div class="l">Ending in 3 days</div></div>
+        <div class="kpi"><div class="v">${fmtMins(R.reduce((a, r) => a + num(r.active_seconds), 0))}</div><div class="l">Total time in demos</div></div></div>
+      <div class="filters"><label class="small">Show <select id="dShow">${opt([['all', 'All'], ['live', 'Access still open'], ['unopened', 'Not opened yet'], ['active', 'Opened'], ['soon', 'Ending in 3 days'], ['expired', 'Ended']], st.show)}</select></label>
+        <label class="small" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="dInt" ${st.internal ? 'checked' : ''} style="width:auto"> Include Team Anvaaya logins</label></div>
+      <div class="tablewrap"><table><thead><tr><th>Client</th><th>Demo</th><th class="hide-sm">Login created</th><th class="hide-sm">Email sent</th><th>Access until</th><th>Opened</th><th class="num">Visits</th><th class="num">Time</th><th class="num">Clicks</th></tr></thead>
+      <tbody id="dbody">${rows.map(r => `<tr class="click" data-i="${all.indexOf(r)}"><td>${esc(r.display_name || r.email)}${r.internal ? ' <span class="badge">Team</span>' : ''}<span class="sub">${esc(r.email)}${r.company ? ' · ' + esc(r.company) : ''}</span></td>
+        <td>${esc(r.demo)}</td><td class="hide-sm">${fmtDT(r.created_at)}</td><td class="hide-sm">${r.sent_at ? fmtDT(r.sent_at) : '<span class="badge">Not sent yet</span>'}</td><td>${demoUntil(r)}</td>
+        <td>${r.first_open ? fmtDT(r.first_open) + `<span class="sub">last ${fmtDT(r.last_seen)}</span>` : '<span class="badge">Not opened yet</span>'}</td>
+        <td class="num">${fmtN(r.visits)}</td><td class="num">${fmtMins(r.active_seconds)}</td><td class="num">${fmtN(r.clicks)}</td></tr>`).join('') ||
+        '<tr><td class="empty" colspan="9">No demo logins match this filter.</td></tr>'}</tbody></table></div>
+      <p class="small muted note">Click a row for every visit and click. Time counts only while the demo is on screen and in use; what clients type or load is never recorded.</p>`;
+      $('#dShow').onchange = e => { st.show = e.target.value; setUrl('#/demos' + qsOf({ show: st.show === 'all' ? '' : st.show, internal: st.internal ? '1' : '' })); draw(); };
+      $('#dInt').onchange = e => { st.internal = e.target.checked; setUrl('#/demos' + qsOf({ show: st.show === 'all' ? '' : st.show, internal: st.internal ? '1' : '' })); draw(); };
+      $('#dbody').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) demoDetail(all[+tr.dataset.i]); };
+    };
+    draw();
+  }
+
   async function Revenue(tok) {
     const [R, S] = await Promise.all([API.revenue(), API.revenueSummary()]); if (stale(tok)) return;
     view().innerHTML = `
