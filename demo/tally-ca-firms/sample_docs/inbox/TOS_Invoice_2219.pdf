@@ -1,0 +1,95 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2988 >>
+stream
+0.6 w 30 30 535 782 re S
+q 0.92 0.94 0.97 rg 30 772 535 40 re f Q
+BT /F2 15 Tf 240.0 790.0 Td (TAX INVOICE) Tj ET
+BT /F1 7 Tf 40.0 776.0 Td (Original for Recipient  |  Received by e-mail) Tj ET
+BT /F2 12 Tf 40.0 752.0 Td (Test Office Supplies) Tj ET
+BT /F1 8 Tf 40.0 739.0 Td (Shop 3, Station Road, Vile Parle \(W\), Mumbai 400056) Tj ET
+BT /F2 9 Tf 40.0 727.0 Td (GSTIN: 27ADPPT5581C1Z3) Tj ET
+BT /F1 8 Tf 250.0 727.0 Td (State: Maharashtra \(Code 27\)) Tj ET
+BT /F2 9 Tf 400.0 752.0 Td (Invoice No: TOS-2219) Tj ET
+BT /F1 9 Tf 400.0 739.0 Td (Invoice Date: 08-12-2026) Tj ET
+BT /F1 8 Tf 400.0 726.0 Td (Place of Supply: Maharashtra \(27\)) Tj ET
+BT /F1 8 Tf 400.0 714.0 Td (Reverse Charge: No) Tj ET
+0.6 w 30.0 700.0 m 565.0 700.0 l S
+BT /F2 8 Tf 40.0 686.0 Td (Bill To) Tj ET
+BT /F2 10 Tf 40.0 673.0 Td (Buyer: Sample Traders Pvt Ltd) Tj ET
+BT /F1 8 Tf 40.0 661.0 Td (Unit 12, Demo Industrial Estate, Andheri \(E\), Mumbai 400093) Tj ET
+BT /F1 9 Tf 40.0 649.0 Td (Buyer GSTIN: 27AAKCS4821M1ZW) Tj ET
+BT /F1 8 Tf 300.0 649.0 Td (State: Maharashtra \(Code 27\)) Tj ET
+0.6 w 30.0 638.0 m 565.0 638.0 l S
+q 0.95 0.95 0.95 rg 30 619 535 18 re f Q
+BT /F2 8 Tf 36.0 624.0 Td (#) Tj ET
+BT /F2 8 Tf 52.0 624.0 Td (Description of goods / services) Tj ET
+BT /F2 8 Tf 300.0 624.0 Td (HSN/SAC) Tj ET
+BT /F2 8 Tf 360.0 624.0 Td (Qty) Tj ET
+BT /F2 8 Tf 405.0 624.0 Td (Rate) Tj ET
+BT /F2 8 Tf 455.0 624.0 Td (GST %) Tj ET
+BT /F2 8 Tf 505.0 624.0 Td (Amount) Tj ET
+BT /F1 8 Tf 36.0 606.0 Td (1) Tj ET
+BT /F1 8 Tf 52.0 606.0 Td (A4 copier paper 75 GSM \(box of 5 reams\)) Tj ET
+BT /F1 8 Tf 300.0 606.0 Td (4802) Tj ET
+BT /F1 8 Tf 382.0 606.0 Td (25) Tj ET
+BT /F1 8 Tf 421.0 606.0 Td (250.00) Tj ET
+BT /F1 8 Tf 462.0 606.0 Td (18%) Tj ET
+BT /F1 8 Tf 528.0 606.0 Td (6,250.00) Tj ET
+BT /F1 8 Tf 36.0 591.0 Td (2) Tj ET
+BT /F1 8 Tf 52.0 591.0 Td (Box files and registers) Tj ET
+BT /F1 8 Tf 300.0 591.0 Td (4820) Tj ET
+BT /F1 8 Tf 382.0 591.0 Td (40) Tj ET
+BT /F1 8 Tf 425.0 591.0 Td (55.00) Tj ET
+BT /F1 8 Tf 462.0 591.0 Td (18%) Tj ET
+BT /F1 8 Tf 528.0 591.0 Td (2,200.00) Tj ET
+0.6 w 30.0 576.0 m 565.0 576.0 l S
+BT /F2 9 Tf 300.0 558.0 Td (GST summary) Tj ET
+BT /F1 9 Tf 300.0 544.0 Td (Taxable Value @18%: 8,450.00) Tj ET
+BT /F1 9 Tf 300.0 531.0 Td (CGST @9%: 860.50) Tj ET
+BT /F1 9 Tf 300.0 518.0 Td (SGST @9%: 760.50) Tj ET
+0.6 w 300.0 509.0 m 565.0 509.0 l S
+BT /F2 11 Tf 300.0 495.0 Td (Invoice Total: Rs. 10,071.00) Tj ET
+BT /F1 8 Tf 40.0 495.0 Td (Total taxable value: 8,450.00) Tj ET
+BT /F1 8 Tf 40.0 477.0 Td (Amount in words: Rupees Ten Thousand Seventy One Only) Tj ET
+BT /F1 7 Tf 40.0 447.0 Td (Bank: Demo Bank Ltd, A/c 001234567890, IFSC DEMO0000123 \(dummy\)) Tj ET
+BT /F1 7 Tf 40.0 436.0 Td (Payment terms: 30 days. Interest @18% p.a. on delayed payment.) Tj ET
+BT /F2 8 Tf 420.0 90.0 Td (For Test Office Supplies) Tj ET
+BT /F1 8 Tf 440.0 50.0 Td (Authorised Signatory) Tj ET
+BT /F1 6 Tf 40.0 40.0 Td (DEMO DOCUMENT - dummy data generated for the Anvaaya demo. Not a real invoice.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Invoice TOS-2219) /Producer (Anvaaya demo generator) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000003297 00000 n 
+0000003394 00000 n 
+0000003496 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3578
+%%EOF

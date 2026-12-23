@@ -1,0 +1,194 @@
+[
+ {
+  "id": "booking",
+  "title": "New patient books a session",
+  "kind": "Inbound · English",
+  "src": "audio/booking.mp3",
+  "dur": 97.3,
+  "lines": [
+   {
+    "who": "agent",
+    "text": "Good evening, thank you for calling Sahaj Physio. This is Asha, the clinic's assistant. How can I help you today?",
+    "t": 0.0
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I've had lower back pain for about two weeks. I'd like to see a physiotherapist.",
+    "t": 9.79
+   },
+   {
+    "who": "agent",
+    "text": "I'm sorry to hear that. I can book a first assessment for you. Which branch is easier for you, Andheri, Powai or Thane?",
+    "t": 17.63
+   },
+   {
+    "who": "caller",
+    "text": "Powai, please. Is tomorrow evening possible?",
+    "t": 28.47
+   },
+   {
+    "who": "agent",
+    "text": "Tomorrow at Powai I have six fifteen or seven thirty in the evening. Which one suits you?",
+    "t": 33.36
+   },
+   {
+    "who": "caller",
+    "text": "Six fifteen is good.",
+    "t": 41.03
+   },
+   {
+    "who": "agent",
+    "text": "Done. May I have your full name, please?",
+    "t": 43.95
+   },
+   {
+    "who": "caller",
+    "text": "Rohan Mehta.",
+    "t": 48.72
+   },
+   {
+    "who": "agent",
+    "text": "Thank you, Rohan. You're booked for a back pain assessment at Powai, tomorrow at six fifteen p.m., with Doctor Kavya. The first session is forty five minutes. Please wear loose clothing and bring any scans or reports you have.",
+    "t": 51.04
+   },
+   {
+    "who": "caller",
+    "text": "Should I take a painkiller before coming?",
+    "t": 68.75
+   },
+   {
+    "who": "agent",
+    "text": "I can't give medical advice, but I've noted your question, and the physiotherapist will go through it with you. If the pain becomes severe, or you feel numbness in your legs, please see a doctor right away.",
+    "t": 72.39
+   },
+   {
+    "who": "caller",
+    "text": "Okay, thanks.",
+    "t": 86.52
+   },
+   {
+    "who": "agent",
+    "text": "You'll get a confirmation on WhatsApp in a minute, and a reminder tomorrow afternoon. Take care, Rohan.",
+    "t": 88.91
+   }
+  ]
+ },
+ {
+  "id": "reminder",
+  "title": "Reminder call that saves a no-show and renews a package",
+  "kind": "Outbound · English",
+  "src": "audio/reminder.mp3",
+  "dur": 64.2,
+  "lines": [
+   {
+    "who": "agent",
+    "text": "Hello, am I speaking with Mister Iyer? This is Asha calling from Sahaj Physio about your session tomorrow.",
+    "t": 0.0
+   },
+   {
+    "who": "caller",
+    "text": "Yes, speaking.",
+    "t": 8.63
+   },
+   {
+    "who": "agent",
+    "text": "Your knee rehab session is tomorrow at ten a.m. at Andheri. Will you be able to come?",
+    "t": 11.12
+   },
+   {
+    "who": "caller",
+    "text": "Actually I have a meeting then. Can we move it?",
+    "t": 18.31
+   },
+   {
+    "who": "agent",
+    "text": "Of course. I have tomorrow at five p.m., or Saturday at nine thirty a.m. Which works better?",
+    "t": 23.44
+   },
+   {
+    "who": "caller",
+    "text": "Saturday morning is better.",
+    "t": 32.82
+   },
+   {
+    "who": "agent",
+    "text": "I've moved you to Saturday at nine thirty a.m., same therapist. One more thing: this is session ten of your ten session package. Would you like me to renew it, so your plan continues without a gap?",
+    "t": 35.96
+   },
+   {
+    "who": "caller",
+    "text": "Yes, please renew it.",
+    "t": 50.71
+   },
+   {
+    "who": "agent",
+    "text": "Noted. Our front desk will send you the payment link on WhatsApp today. Thank you, Mister Iyer, see you on Saturday.",
+    "t": 53.73
+   }
+  ]
+ },
+ {
+  "id": "homevisit",
+  "title": "Home-visit request in Hindi",
+  "kind": "Inbound · Hindi",
+  "src": "audio/homevisit.mp3",
+  "dur": 74.8,
+  "lines": [
+   {
+    "who": "agent",
+    "text": "नमस्ते, सहज फिज़ियो में आपका स्वागत है। मैं आशा बोल रही हूँ। मैं आपकी क्या मदद कर सकती हूँ?",
+    "t": 0.0
+   },
+   {
+    "who": "caller",
+    "text": "नमस्ते। मेरी माँ का घुटने का ऑपरेशन हुआ है। क्या कोई घर पर आकर फिज़ियोथेरेपी कर सकता है?",
+    "t": 10.36
+   },
+   {
+    "who": "agent",
+    "text": "जी हाँ, हम होम विज़िट करते हैं। आप किस इलाके में रहते हैं?",
+    "t": 20.53
+   },
+   {
+    "who": "caller",
+    "text": "ठाणे वेस्ट में, घोडबंदर रोड के पास।",
+    "t": 26.76
+   },
+   {
+    "who": "agent",
+    "text": "ठीक है, वह इलाका हमारी ठाणे ब्रांच से कवर होता है। ऑपरेशन कब हुआ था?",
+    "t": 30.81
+   },
+   {
+    "who": "caller",
+    "text": "दस दिन पहले।",
+    "t": 38.56
+   },
+   {
+    "who": "agent",
+    "text": "धन्यवाद। आपको सुबह का समय ठीक रहेगा या शाम का?",
+    "t": 41.07
+   },
+   {
+    "who": "caller",
+    "text": "सुबह, दस बजे के आसपास।",
+    "t": 47.23
+   },
+   {
+    "who": "agent",
+    "text": "मैंने परसों सुबह दस बजे की होम विज़िट की रिक्वेस्ट दर्ज कर ली है। हमारे सीनियर फिज़ियोथेरेपिस्ट आज शाम आपको कॉल करके पता कन्फर्म करेंगे। कृपया डॉक्टर की डिस्चार्ज रिपोर्ट तैयार रखें।",
+    "t": 50.51
+   },
+   {
+    "who": "caller",
+    "text": "ठीक है, बहुत धन्यवाद।",
+    "t": 66.1
+   },
+   {
+    "who": "agent",
+    "text": "आपका स्वागत है। आपकी माँ जल्दी ठीक हों।",
+    "t": 69.33
+   }
+  ]
+ }
+]

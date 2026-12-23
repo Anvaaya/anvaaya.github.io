@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Anvaaya Demos – Sign in</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/portal.css?v=202612231344">
+</head>
+<body>
+
+<section id="vLogin" class="auth" hidden>
+  <div class="side">
+    <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Anvaaya</span></a>
+    <div>
+      <h1>Your demo, ready to try</h1>
+      <p>Sign in with the email and password we sent you. You will see the demos prepared for you.</p>
+      <ul>
+        <li>Works in your browser. Nothing to install.</li>
+        <li>Each demo has a "How to use" button with simple steps.</li>
+        <li>Try it with sample data first, then with your own.</li>
+      </ul>
+    </div>
+    <small>Access is personal and valid for 15 days from the date we send it.</small>
+  </div>
+  <div class="main">
+    <form id="fLogin" class="login card" autocomplete="on" novalidate>
+      <h2>Sign in</h2>
+      <p class="lead">Anvaaya client demos</p>
+      <label>Email<input id="iEmail" type="email" required autocomplete="username" inputmode="email"></label>
+      <label>Password<span class="pw"><input id="iPass" type="password" required autocomplete="current-password"><button type="button" id="bShow" aria-label="Show password">Show</button></span></label>
+      <button class="btn" type="submit" id="bLogin">Sign in</button>
+      <p class="err" id="eLogin" role="alert"></p>
+      <p class="help">Trouble signing in? Write to <b>subhash@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
+    </form>
+  </div>
+</section>
+
+<section id="vList" hidden>
+  <header class="top"><div class="in">
+    <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Anvaaya</span></a>
+    <div class="who"><span id="tWho"></span><button class="btn ghost" type="button" id="bOut">Sign out</button></div>
+  </div></header>
+  <main class="wrap">
+    <h1 id="tHello">Your demos</h1>
+    <p class="sub">Click <b>Open demo</b>. Inside every demo, the <b>How to use</b> button at the bottom right shows the steps. Everything uses sample data, and you can also try your own.</p>
+    <div class="grid" id="gDemos"></div>
+    <div class="card steps">
+      <h2>How to get the most out of it</h2>
+      <ol>
+        <li>Open a demo and follow the <b>How to use</b> steps once with the sample data.</li>
+        <li>Then try it with a small file of your own (a few rows are enough).</li>
+        <li>Note what you would change. Reply to our email and we will set it up to match the way you work.</li>
+      </ol>
+      <p class="foot">Full step-by-step guide for every demo: <a href="assets/Anvaaya-Demos-User-Guide.pdf" target="_blank" rel="noopener">Anvaaya Demos – User Guide (PDF)</a><br>
+      Need help? <b>subhash@anvaaya.co.in</b> &middot; <b>+91 70970 50533</b></p>
+    </div>
+  </main>
+</section>
+
+<script src="assets/config.js?v=202612231344"></script>
+<script src="assets/portal.js?v=202612231344"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var next = new URLSearchParams(location.search).get('next');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function showLogin(msg) { $('vList').hidden = true; $('vLogin').hidden = false; $('eLogin').textContent = msg || ''; setTimeout(function () { $('iEmail').focus(); }, 50); }
+  async function showList() {
+    var rows;
+    try { rows = await AnvDemo.rpc('demo_my'); } catch (e) { if (e.code === 'signin') return showLogin(); rows = null; }
+    var s = AnvDemo.current();
+    $('vLogin').hidden = true; $('vList').hidden = false;
+    $('tWho').textContent = s ? s.email : '';
+    var info = {}; (window.ANV_DEMOS || []).forEach(function (d) { info[d.slug] = d; });
+    if (rows && rows[0] && rows[0].display_name) $('tHello').textContent = 'Welcome, ' + rows[0].display_name;
+    if (!rows) { $('gDemos').innerHTML = '<div class="card empty">We could not load your demos. Please check your connection and refresh the page.</div>'; return; }
+    if (!rows.length) { $('gDemos').innerHTML = '<div class="card empty">No demos are enabled for this account yet. Please write to subhash@anvaaya.co.in.</div>'; return; }
+    var now = Date.now();
+    $('gDemos').innerHTML = rows.map(function (r) {
+      var end = new Date(r.expires_at), days = Math.ceil((end - now) / 86400000), d = info[r.slug] || {};
+      var acc = days <= 0 ? '<span class="acc gone">Access ended on ' + fmt(end) + '</span>'
+        : '<span class="acc' + (days <= 3 ? ' soon' : '') + '">Access until ' + fmt(end) + ' &middot; ' + days + (days === 1 ? ' day' : ' days') + ' left</span>';
+      var btn = days <= 0 ? '<a class="btn ghost" href="mailto:subhash@anvaaya.co.in?subject=Extend%20demo%20access">Ask to extend</a>'
+        : '<a class="btn" href="' + encodeURIComponent(r.slug) + '/">Open demo</a>';
+      return '<article class="card demo"><h2>' + esc(r.name) + '</h2><p>' + esc(d.one_line || '') + '</p>' + acc + btn + '</article>';
+    }).join('');
+    if (next && rows.some(function (r) { return r.slug === next && new Date(r.expires_at) > now; })) { location.replace(encodeURIComponent(next) + '/'); }
+  }
+  $('bShow').onclick = function () { var i = $('iPass'), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; this.textContent = sh ? 'Hide' : 'Show'; this.setAttribute('aria-label', sh ? 'Hide password' : 'Show password'); };
+  $('fLogin').onsubmit = async function (ev) {
+    ev.preventDefault();
+    var em = $('iEmail').value.trim(), pw = $('iPass').value;
+    if (!em || !pw) { $('eLogin').textContent = 'Please enter your email and password.'; return; }
+    $('bLogin').disabled = true; $('bLogin').textContent = 'Signing in…'; $('eLogin').textContent = '';
+    try { await AnvDemo.signIn(em, pw); $('iPass').value = ''; await showList(); }
+    catch (e) { $('eLogin').textContent = e.code === 'auth' ? e.message : 'Could not sign in. Please check your connection and try again.'; }
+    finally { $('bLogin').disabled = false; $('bLogin').textContent = 'Sign in'; }
+  };
+  $('bOut').onclick = async function () { await AnvDemo.signOut(); showLogin(); };
+  AnvDemo.session().then(function (s) { s ? showList() : showLogin(); });
+})();
+</script>
+</body>
+</html>
