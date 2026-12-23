@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.692
+Sample Silver &amp; Jewellers keeps its books in Tally. This page reads Tally by itself, read-only.
+
+00:00:11.133 --> 00:00:19.829
+GST to pay, credit at risk, TDS due and data-check flags, straight from the Tally ledgers.
+
+00:00:20.267 --> 00:00:28.602
+Is it automatic? Yes, from Tally to the return. Only the final filing needs your OTP.
+
+00:00:30.000 --> 00:00:38.260
+GST returns come from Tally vouchers: 3% on silver jewellery, 5% on job work.
+
+00:00:38.667 --> 00:00:46.003
+GSTR-3B: output tax, input credit and set-off give the exact cash to pay.
+
+00:00:47.400 --> 00:00:54.749
+GSTR-1 is ready as a portal JSON file, with the mistakes to fix listed first.
+
+00:00:56.200 --> 00:01:04.026
+GSTR-2B match: every purchase bill against what suppliers filed, and the credit at risk.
+
+00:01:05.400 --> 00:01:12.019
+HSN &amp; rate check, plus e-invoice and e-way bill checks on every invoice.
+
+00:01:13.000 --> 00:01:22.191
+TDS / TCS: karigars, job work, rent, professionals and bullion, section by section.
+
+00:01:23.133 --> 00:01:29.724
+Deducted vs deposited, month by month, with challans and late interest.
+
+00:01:31.133 --> 00:01:38.173
+The 26Q file is prepared from Tally, with no-PAN and short-deduction rows flagged.
+
+00:01:39.533 --> 00:01:48.985
+26AS / AIS vs books: TDS your customers deducted, matched with Form 26AS.
+
+00:01:49.933 --> 00:01:58.919
+Financial statements: P&amp;L, balance sheet and cash flow, Schedule III style, from Tally ledgers.
+
+00:02:00.333 --> 00:02:09.634
+13-week cash forecast: collections, silver, salaries, GST and TDS, week by week.
+
+00:02:11.000 --> 00:02:19.329
+Income tax &amp; advance tax: the year's tax, instalments paid, and the shortfall the checks reveal.
+
+00:02:20.267 --> 00:02:27.693
+Stock valuation: silver weight times the day's rate plus making, tied to the balance sheet.
+
+00:02:28.133 --> 00:02:34.409
+Figures reconcile: every figure is cross-checked with the other tabs on each sync.
+
+00:02:35.800 --> 00:02:46.085
+Data checks flag wrong or misleading entries: GSTIN, rates, duplicates, blocked credit, missing TDS.
+
+00:02:47.533 --> 00:02:53.675
+Each flag shows the exact voucher, why it matters and how to fix it.
+
+00:02:55.667 --> 00:03:02.424
+It also catches vouchers that do not balance, and dealers with no GSTIN.
+
+00:03:04.267 --> 00:03:13.975
+Use your own Tally data: Excel, CSV or XML exports, read in the browser; nothing is uploaded.
+
+00:03:15.400 --> 00:03:22.142
+What we read shows each sheet, its headings and columns; you can change any of it.
+
+00:03:23.533 --> 00:03:31.752
+Run on my data: every check, the GST, TDS and statements now run on your files.
+
+00:03:36.800 --> 00:03:46.431
+Ask your data (AI): plain questions, such as GST or advance tax due, answered from the same Tally figures.
+
+00:03:48.267 --> 00:03:56.808
+Automations: GST and TDS reminders, and a daily data-checks message on WhatsApp and email.
+
+00:03:57.200 --> 00:04:03.967
+All on your own Tally, read-only. Team Anvaaya · sample data only.
