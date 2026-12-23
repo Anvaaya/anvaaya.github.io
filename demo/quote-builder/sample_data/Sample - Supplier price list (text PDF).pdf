@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 979 >>
+stream
+BT /F1 14 Tf 40 545 Td (Price list - USD - fictional sample) Tj ET
+BT /F1 10 Tf 40 510 Td (Code) Tj ET
+BT /F1 10 Tf 140 510 Td (Description) Tj ET
+BT /F1 10 Tf 340 510 Td (Make) Tj ET
+BT /F1 10 Tf 520 510 Td (Price \(USD\)) Tj ET
+BT /F1 10 Tf 640 510 Td (HS Code) Tj ET
+BT /F1 10 Tf 40 490 Td (PDF-SP-1) Tj ET
+BT /F1 10 Tf 140 490 Td (UV-Vis spectrophotometer) Tj ET
+BT /F1 10 Tf 340 490 Td (Principal East \(Japan\)) Tj ET
+BT /F1 10 Tf 520 490 Td (14,800.00) Tj ET
+BT /F1 10 Tf 640 490 Td (9027.30.90) Tj ET
+BT /F1 10 Tf 40 472 Td (PDF-CU-2) Tj ET
+BT /F1 10 Tf 140 472 Td (Quartz cuvette pair) Tj ET
+BT /F1 10 Tf 340 472 Td (Principal East \(Japan\)) Tj ET
+BT /F1 10 Tf 520 472 Td (260.00) Tj ET
+BT /F1 10 Tf 640 472 Td (7020.00.90) Tj ET
+BT /F1 10 Tf 40 454 Td (PDF-BAL-3) Tj ET
+BT /F1 10 Tf 140 454 Td (Analytical balance 220 g) Tj ET
+BT /F1 10 Tf 340 454 Td (Principal East \(Japan\)) Tj ET
+BT /F1 10 Tf 520 454 Td (3,975.00) Tj ET
+BT /F1 10 Tf 640 454 Td (8423.10.00) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001271 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1368
+%%EOF
