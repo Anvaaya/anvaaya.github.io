@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/portal.css?v=202612231456">
+<link rel="stylesheet" href="assets/portal.css?v=202612231615">
 </head>
 <body>
 
@@ -35,6 +35,7 @@
       <button class="btn" type="submit" id="bLogin">Sign in</button>
       <p class="err" id="eLogin" role="alert"></p>
       <p class="help">Trouble signing in? Write to <b>connect@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
+      <p class="help">So we can help you better, we note which demos you open, for how long and which buttons you use. Nothing you type or upload is recorded.</p>
     </form>
   </div>
 </section>
@@ -56,13 +57,13 @@
         <li>Note what you would change. Reply to our email and we will set it up to match the way you work.</li>
       </ol>
       <p class="foot">Full step-by-step guide for every demo: <a href="assets/Anvaaya-Demos-User-Guide.pdf" target="_blank" rel="noopener">Anvaaya Demos – User Guide (PDF)</a><br>
-      Need help? <b>connect@anvaaya.co.in</b> &middot; <b>+91 70970 50533</b></p>
+      Need help? <b>connect@anvaaya.co.in</b> &middot; <b>+91&nbsp;70970&nbsp;50533</b></p>
     </div>
   </main>
 </section>
 
-<script src="assets/config.js?v=202612231456"></script>
-<script src="assets/portal.js?v=202612231456"></script>
+<script src="assets/config.js?v=202612231615"></script>
+<script src="assets/portal.js?v=202612231615"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -94,7 +95,7 @@
   $('bShow').onclick = function () { var i = $('iPass'), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; this.textContent = sh ? 'Hide' : 'Show'; this.setAttribute('aria-label', sh ? 'Hide password' : 'Show password'); };
   $('fLogin').onsubmit = async function (ev) {
     ev.preventDefault();
-    var em = $('iEmail').value.trim(), pw = $('iPass').value;
+    var em = $('iEmail').value.trim(), pw = $('iPass').value.trim();
     if (!em || !pw) { $('eLogin').textContent = 'Please enter your email and password.'; return; }
     $('bLogin').disabled = true; $('bLogin').textContent = 'Signing in…'; $('eLogin').textContent = '';
     try { await AnvDemo.signIn(em, pw); $('iPass').value = ''; await showList(); }
