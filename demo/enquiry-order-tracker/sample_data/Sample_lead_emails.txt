@@ -1,0 +1,32 @@
+From: leads@b2bportal.example
+Subject: Buyer enquiry for Nitrile Rubber Sheet
+
+Buyer Name: Mr. Vinod Kulkarni
+Company Name: Kulkarni Engineering Works
+Mobile: +91-9822012345
+Email: vinod@kulkarni.example
+City: Kolhapur
+State: Maharashtra
+Product: Nitrile Rubber Sheet 3 mm
+Quantity: 250 kg
+Date: 20-Dec-2026 14:35
+Source: B2B portal
+-----
+Buyer Name: Ms. Anjali Deshmukh
+Company Name: Deshmukh Food Products
+Mobile: +91-9890098900
+City: Nashik
+State: Maharashtra
+Product: Food Grade Silicone Hose 25 mm
+Quantity: 60 m
+Date: 21-Dec-2026 09:10
+Source: IndiaMART
+-----
+Buyer Name: Mr. Rajat Singh
+Company Name: Singh Cold Storage
+Mobile: +91-9415012345
+City: Lucknow
+Product: Neoprene Pad 150x150
+Quantity: 300 pcs
+Date: 22-Dec-2026 18:00
+Source: Website form
