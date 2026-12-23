@@ -1,0 +1,25 @@
+Date,Supplier,Supplier GSTIN,Bill No,HSN/SAC,Description,Taxable Value,GST Rate %,IGST,CGST,SGST,Place of Supply
+02-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1101,710691,Silver granules 999 - 32 kg,4800000.00,3,0.00,72000.00,72000.00,27-Maharashtra
+03-11-2026,Refinery Two (sample),08ZZZFR3102L1ZM,RT/0457,710691,Silver bar 999 - 20 kg,3000000.00,3,90000.00,0.00,0.00,27-Maharashtra
+04-11-2026,Hallmarking Centre (sample),27ZZZFH3104N1ZA,HC/882,9983,Hallmarking & assay charges,46500.00,18,0.00,4185.00,4185.00,27-Maharashtra
+05-11-2026,Filigree Job-work Unit (sample),08ZZZFF3103M1ZV,FJ/219,9988,Filigree job work - 41 kg,612000.00,5,30600.00,0.00,0.00,27-Maharashtra
+06-11-2026,Courier Services (sample),27ZZZCC3105P1Z,CS/7781,9968,Courier charges,18400.00,18,0.00,1656.00,1656.00,27-Maharashtra
+07-11-2026,Showroom Landlord (sample),27ZZZPL3106Q1ZT,SL/11,9972,Showroom rent - November,240000.00,18,0.00,21600.00,21600.00,27-Maharashtra
+09-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1102,,Silver granules 999 - 18 kg,2700000.00,3,0.00,40500.00,40500.00,27-Maharashtra
+10-11-2026,Casting Job-work Unit (sample),27ZZZFC3107R1ZK,CJ/0331,9988,Casting job work - 22 kg,286000.00,5,0.00,7150.00,7150.00,27-Maharashtra
+11-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1103,711411,Silver articles - trade purchase,520000.00,5,0.00,13000.00,13000.00,27-Maharashtra
+12-11-2026,Hallmarking Centre (sample),27ZZZFH3104N1ZQ,HC/889,9983,Hallmarking & assay charges,39800.00,18,0.00,3582.00,3582.00,27-Maharashtra
+13-11-2026,Refinery Two (sample),08ZZZFR3102L1ZM,RT/0457,710691,Silver bar 999 - 20 kg,3000000.00,3,90000.00,0.00,0.00,27-Maharashtra
+16-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1104,710691,Silver granules 999 - 26 kg,3900000.00,3,0.00,58500.00,58500.00,27-Maharashtra
+17-11-2026,Refinery Two (sample),08ZZZFR3102L1ZM,RT/0466,710691,Silver sheet 925 - 8 kg,200000.00,3,7000.00,0.00,0.00,27-Maharashtra
+18-11-2026,Filigree Job-work Unit (sample),08ZZZFF3103M1ZV,FJ/226,9988,Filigree job work - 36 kg,538000.00,5,26900.00,0.00,0.00,27-Maharashtra
+19-11-2026,Refinery Two (sample),08ZZZFR3102L1ZM,RT/0471,710691,Silver bar 999 - 15 kg,2250000.00,3,0.00,33750.00,33750.00,27-Maharashtra
+20-11-2026,Courier Services (sample),27ZZZCC3105P1ZW,CS/7809,9968,Courier charges,21600.00,18,0.00,1944.00,1944.00,27-Maharashtra
+21-11-2026,Casting Job-work Unit (sample),27ZZZFC3107R1ZK,CJ/0340,9988,Casting job work - 19 kg,247000.00,5,12350.00,0.00,0.00,27-Maharashtra
+23-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1105,710691,Silver granules 999 - 30 kg,4500000.00,3,0.00,67500.00,67500.00,27-Maharashtra
+31-11-2026,Hallmarking Centre (sample),27ZZZFH3104N1ZQ,HC/902,9983,Hallmarking & assay charges,41200.00,18,0.00,3708.00,3708.00,27-Maharashtra
+24-11-2026,Showroom Landlord (sample),27ZZZPL3106Q1ZT,SL/12,9972,Godown rent - November,65000.00,18,0.00,5850.00,5850.00,27-Maharashtra
+25-11-2026,Filigree Job-work Unit (sample),08ZZZFF3103M1ZV,FJ/231,9988,Filigree job work - 28 kg,418000.00,18,75240.00,0.00,0.00,27-Maharashtra
+26-11-2026,Refinery Two (sample),08ZZZFR3102L1ZM,RT/0480,710691,Silver bar 999 - 12 kg,1800000.00,3,54000.00,0.00,0.00,27-Maharashtra
+27-11-2026,Bullion Supplier One (sample),27ZZZFB3101K1Z5,BS/1098-R,710691,Return of silver granules,-150000.00,3,0.00,-2250.00,-2250.00,27-Maharashtra
+28-11-2026,Casting Job-work Unit (sample),27ZZZFC3107R1ZK,CJ/0348,9988,Casting job work - 24 kg,312000.00,5,0.00,7800.00,7800.00,27-Maharashtra
