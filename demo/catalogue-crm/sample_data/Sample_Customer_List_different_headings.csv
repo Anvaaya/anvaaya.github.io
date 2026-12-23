@@ -1,0 +1,5 @@
+﻿Party Name;Mobile No;E-mail;GSTIN/UIN;Town;State Name;Type;Credit Period;Opening Balance
+Sample Hardware House;98200 11223;orders@samplehardware.example;27AAQFS1234K1ZV;Pune;Maharashtra;Dealer;30 Days;"45,600.00 Dr"
+Demo Builders LLP;99001 22334;accounts@demobuilders.example;29AAKFD5678L1ZM;Bengaluru;Karnataka;Project;60 Days;"1,25,000.00 Dr"
+Example Electricals;90000 33445;;;Nashik;Maharashtra;Retail;0;
+Model Pipes Agency;91111 44556;model@pipes.example;24AAMFM9012P1ZT;Surat;Gujarat;Distributor;45 Days;"2,000.00 Cr"
