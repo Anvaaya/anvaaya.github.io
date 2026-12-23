@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:09.809
+A CA firm's day: client invoices arrive by email, WhatsApp or upload.
+
+00:00:10.933 --> 00:00:16.943
+A sample client mailbox: nine documents, including one phone photo.
+
+00:00:20.133 --> 00:00:26.230
+Process all reads and checks each one. Six are ready; three are held.
+
+00:00:28.533 --> 00:00:34.592
+What we read: every field, each with a flag that shows how it was found.
+
+00:00:35.467 --> 00:00:42.843
+Then the checks: GSTIN check digit, tax maths, the total and duplicates.
+
+00:00:43.733 --> 00:00:49.528
+Ledgers come from the client's own Tally ledger list, and the voucher balances.
+
+00:00:50.400 --> 00:00:54.843
+And this is the standard Tally Prime import XML.
+
+00:00:59.667 --> 00:01:10.604
+Held: the CGST should be ₹760.50, but the invoice shows ₹860.50.
+
+00:01:15.467 --> 00:01:22.391
+Held: the GSTIN check digit is wrong. Confirm it before taking the credit.
+
+00:01:27.200 --> 00:01:33.414
+Held: a forwarded copy of the same invoice. Nothing is posted twice.
+
+00:01:37.533 --> 00:01:45.417
+Bank statements become receipt, payment and contra vouchers. An unknown credit waits in Suspense.
+
+00:01:47.467 --> 00:01:54.179
+Approved vouchers go to Tally as one batch: new ledgers first, then the vouchers.
+
+00:01:56.200 --> 00:02:02.635
+Posting here is simulated. Live, a connector in your office posts to Tally.
+
+00:02:09.400 --> 00:02:17.932
+Now files like your own: a text PDF and a scan. Scans are read by OCR, in the browser.
+
+00:02:20.867 --> 00:02:29.092
+The text PDF is read in full: names, GSTINs, items, tax and the total.
+
+00:02:30.000 --> 00:02:37.876
+Any field can be confirmed or corrected by typing. The checks, the voucher and the XML follow.
+
+00:02:46.000 --> 00:02:53.389
+On the scan, OCR was not sure of the date, so it is left blank and marked please check.
+
+00:02:53.333 --> 00:03:01.590
+It shows what OCR saw. After checking the paper, one click on Use fills it in. Nothing is guessed.
+
+00:03:08.800 --> 00:03:14.782
+Your own bank statement is read by its column headings, in any bank's layout.
+
+00:03:17.933 --> 00:03:25.038
+A Tally trial balance, in Excel, CSV or XML, is read the same way.
+
+00:03:25.933 --> 00:03:33.169
+The dashboard: every client in one table, with trend, ageing and GST charts below.
+
+00:03:39.133 --> 00:03:46.279
+From the same trial balance: a Schedule III balance sheet and P&amp;L, with tie checks.
+
+00:03:48.600 --> 00:03:55.109
+Nothing is posted to Tally until a person approves the batch. Every post is logged.
+
+00:03:56.000 --> 00:04:02.081
+Tally stays inside your office. Team Anvaaya · sample data only.
