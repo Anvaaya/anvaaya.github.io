@@ -1,0 +1,9 @@
+Stock Statement
+Material Code,Material Description,UOM,Closing Qty,Rate,ROL,Item Group
+MC-001,"Shutter slat, GI 0.8 mm, galvanised",Sqft,"2,450",310.50,300,Goods
+MC-002,Shutter motor 1 HP,Nos,12,"18,500.00",3,Goods
+MC-003,"Remote, 4 button",Nos,40,"1,200.00",10,Goods
+MC-004,Photocell pair,Nos,3,"3,400.00",4,Goods
+MC-005,"Gear rack, 1 m",Mtr,60,950.00,10,Goods
+SV-001,Installation & commissioning,Lot,0,0.00,0,Services
+,Grand Total,,"2,565",,,
