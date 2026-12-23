@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261220">
+<link rel="stylesheet" href="styles.css?v=20261223">
 </head>
 <body>
 <section id="login" class="auth" hidden>
@@ -27,20 +27,6 @@
   </form>
 </section>
 
-<section id="mfa" class="auth" hidden>
-  <form id="mfaForm" class="login-card" autocomplete="off">
-    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>Billing</b></div>
-    <p id="mfaTitle" class="muted"></p>
-    <div id="mfaEnroll" hidden>
-      <img id="mfaQr" alt="QR code for your authenticator app" width="200" height="200" style="display:block;margin:6px auto 8px;background:#fff;border-radius:8px;padding:6px;max-width:100%">
-      <p class="muted small">Can't scan? Type this key into the app: <code id="mfaSecret" style="word-break:break-all"></code></p>
-    </div>
-    <label>6-digit code<input id="mfaCode" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" required autocomplete="one-time-code"></label>
-    <button class="btn primary" type="submit" id="mfaBtn">Verify</button>
-    <button class="btn ghost" type="button" id="mfaCancel">Cancel and sign out</button>
-    <p id="mfaErr" class="err" role="alert"></p>
-  </form>
-</section>
 
 <div id="app" class="ui" hidden>
 <header class="ui-top">
@@ -195,7 +181,7 @@
 <div class="ui-toast" id="toast"></div>
 
 </div>
-<script src="config.js?v=20261220"></script>
-<script src="app.js?v=20261220"></script>
+<script src="config.js?v=20261223"></script>
+<script src="app.js?v=20261223"></script>
 </body>
 </html>

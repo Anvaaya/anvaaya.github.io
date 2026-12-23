@@ -525,7 +525,7 @@ if(window.ResizeObserver){new ResizeObserver(function(){fitPreview();}).observe(
 /* ================= ONLINE PORTAL LAYER (anvaaya.co.in/billing/) =================
    Injected by billing\build_web.py into the offline tool's script, in place of its localStorage storage.
    - Sign-in is the CRM's: same Supabase project, same users, same session (storageKey 'anv-crm-auth'),
-     same authenticator-code step. The database refuses every row unless is_crm_user() (active profile + aal2).
+     email + password only (no authenticator step, 23-Dec). The database refuses every row unless is_crm_user() (active profile).
    - Nothing about the business (GSTIN, address, bank, invoices) is in this file; it is loaded after sign-in. */
 var CFG=window.BILL_CONFIG||{};
 var SUPABASE_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
@@ -669,8 +669,8 @@ document.addEventListener('click',function(e){
  importFromThisBrowser();
 });
 
-/* ---- sign-in (same as the CRM: password, then the authenticator code) ---- */
-function show(id){['login','mfa','app'].forEach(function(x){var el=document.getElementById(x);if(el)el.hidden=x!==id;});}
+/* ---- sign-in (same as the CRM: email + password) ---- */
+function show(id){['login','app'].forEach(function(x){var el=document.getElementById(x);if(el)el.hidden=x!==id;});}
 function showLogin(msg){show('login');$('#loginErr').textContent=msg||'';}
 async function signOut(){
  try{await flush();}catch(e){}
@@ -678,44 +678,9 @@ async function signOut(){
  try{if(SB)await SB.auth.signOut();}catch(e){}
  if(was||STARTED)location.replace(location.pathname);else showLogin();
 }
-async function mfaGate(){
- var lvl=(await SB.auth.mfa.getAuthenticatorAssuranceLevel()).data;
- if(lvl&&lvl.currentLevel==='aal2')return true;
- var fac=(await SB.auth.mfa.listFactors()).data||{};
- var verified=(fac.totp||[]).filter(function(f){return f.status==='verified';});
- show('mfa');$('#mfaErr').textContent='';$('#mfaCode').value='';
- var factorId;
- if(verified.length){
-  factorId=verified[0].id;$('#mfaTitle').textContent='Enter the 6-digit code from your authenticator app.';$('#mfaEnroll').hidden=true;
- }else{
-  for(var i=0;i<(fac.all||[]).length;i++){var f=fac.all[i];if(f.status!=='verified'){try{await SB.auth.mfa.unenroll({factorId:f.id});}catch(e){}}}
-  var en=await SB.auth.mfa.enroll({factorType:'totp',friendlyName:'Anvaaya '+new Date().toISOString().slice(0,16)});
-  if(en.error){$('#mfaErr').textContent=en.error.message;return false;}
-  factorId=en.data.id;
-  $('#mfaTitle').textContent='Set up two-step login: scan this QR code with Google Authenticator or Microsoft Authenticator, then enter the 6-digit code it shows.';
-  $('#mfaQr').src=en.data.totp.qr_code;$('#mfaSecret').textContent=en.data.totp.secret;$('#mfaEnroll').hidden=false;
- }
- $('#mfaForm').onsubmit=async function(e){
-  e.preventDefault();
-  var code=$('#mfaCode').value.replace(/\D/g,'');
-  if(code.length!==6){$('#mfaErr').textContent='Enter the 6 digits.';return;}
-  var btn=$('#mfaBtn');btn.disabled=true;
-  try{
-   var r=await SB.auth.mfa.challengeAndVerify({factorId:factorId,code:code});
-   if(r.error)throw r.error;
-   $('#mfaSecret').textContent='';$('#mfaQr').removeAttribute('src');
-   await afterAuth();
-  }catch(ex){$('#mfaErr').textContent='That code did not work. Check the time on your phone and try the newest code.';}
-  finally{btn.disabled=false;}
- };
- $('#mfaCancel').onclick=function(){signOut();};
- setTimeout(function(){$('#mfaCode').focus();},50);
- return false;
-}
 async function afterAuth(){
  var s=must(await SB.auth.getSession()).session;
  if(!s)return showLogin();
- if(!(await mfaGate()))return;
  var p=must(await SB.from('profiles').select('id,display_name,email,role').eq('id',s.user.id));
  if(!p[0]){await SB.auth.signOut();return showLogin('This account is not enabled. Ask the admin to add it.');}
  ME=p[0];
@@ -745,7 +710,7 @@ async function boot(){
    s.onload=ok;s.onerror=function(){no(new Error('Could not load supabase-js from the CDN'));};
    document.head.appendChild(s);
   });
-  // Same storage key as the CRM, so one sign-in (and one authenticator code) covers both pages on anvaaya.co.in.
+  // Same storage key as the CRM, so one sign-in covers both pages on anvaaya.co.in.
   SB=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'anv-crm-auth',storage:window.localStorage,detectSessionInUrl:false}});
   SB.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'&&ME){ME=null;MEM={};location.replace(location.pathname);}});
   await afterAuth();
