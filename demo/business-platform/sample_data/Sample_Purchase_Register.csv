@@ -1,0 +1,4 @@
+﻿Date;Supplier Inv No;Vendor Name;Vendor GSTIN;Purchase Ledger;Taxable Amount;Input CGST;Input SGST;Input IGST;Invoice Value;Vch Type
+03/10/2026;GST/2627/0881;Gujarat Steel Traders;24AAFFG5505E1ZV;Purchase - Goods;1,20,000.00;10,800.00;10,800.00;;1,41,600.00;Purchase
+21/10/2026;PMC/26/4417;Pune Motor Components Pvt Ltd;27AACCP6606F1ZJ;Purchase - Goods;2,45,000.00;;;44,100.00;2,89,100.00;Purchase
+08/11/2026;SPC-339;Surat Packaging Co;24AAFFS7707G1Z7;Packing Material;18,500.00;1,665.00;1,665.00;;21,830.00;Purchase
