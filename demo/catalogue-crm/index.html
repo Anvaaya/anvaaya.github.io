@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Anvaaya Demo – Product Catalogue &amp; Customer CRM</title>
-<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/portal.css?v=202612231344"></head>
+<link rel="icon" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/portal.css?v=202612231456"></head>
 <body class="ld"><main class="ld-card"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span>Anvaaya</span></a>
 <h1>Product Catalogue &amp; Customer CRM</h1><p id="msg">Opening your demo&hellip;</p><div class="spin" id="spin" aria-hidden="true"></div><div id="act"></div></main>
-<script src="../assets/config.js?v=202612231344"></script><script src="../assets/portal.js?v=202612231344"></script>
+<script src="../assets/config.js?v=202612231456"></script><script src="../assets/portal.js?v=202612231456"></script>
 <script>
 (async function(){
  var slug="catalogue-crm";
  function show(m,a){document.getElementById('spin').remove();document.getElementById('msg').innerHTML=m;document.getElementById('act').innerHTML=a||'';}
  try{
   var k=await AnvDemo.rpc('demo_key',{p_slug:slug});
-  var r=await fetch('app.enc?v=202612231344');if(!r.ok)throw new Error('file');
+  var r=await fetch('app.enc?v=202612231456');if(!r.ok)throw new Error('file');
   var b=new Uint8Array(await r.arrayBuffer());
   var raw=Uint8Array.from(atob(k),function(c){return c.charCodeAt(0)});
   var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
@@ -21,7 +23,7 @@
  }catch(e){
   var c=String(e.code||e.message||'');
   if(c==='signin'){location.replace('../?next='+encodeURIComponent(slug));return}
-  if(/expired/.test(c))show('Your 15-day access to this demo has ended.','<p>To extend it, write to <b>subhash@anvaaya.co.in</b> or call <b>+91 70970 50533</b>.</p><a class="btn" href="../">My demos</a>');
+  if(/expired/.test(c))show('Your 15-day access to this demo has ended.','<p>To extend it, write to <b>connect@anvaaya.co.in</b> or call <b>+91 70970 50533</b>.</p><a class="btn" href="../">My demos</a>');
   else if(/no access/.test(c))show('This demo is not enabled for your account.','<a class="btn" href="../">See my demos</a>');
   else show('The demo could not be opened. Please check your internet connection and refresh the page.','<a class="btn" href="">Try again</a>');
  }

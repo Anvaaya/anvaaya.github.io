@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/portal.css?v=202612231344">
+<link rel="stylesheet" href="assets/portal.css?v=202612231456">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
       <label>Password<span class="pw"><input id="iPass" type="password" required autocomplete="current-password"><button type="button" id="bShow" aria-label="Show password">Show</button></span></label>
       <button class="btn" type="submit" id="bLogin">Sign in</button>
       <p class="err" id="eLogin" role="alert"></p>
-      <p class="help">Trouble signing in? Write to <b>subhash@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
+      <p class="help">Trouble signing in? Write to <b>connect@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
     </form>
   </div>
 </section>
@@ -56,13 +56,13 @@
         <li>Note what you would change. Reply to our email and we will set it up to match the way you work.</li>
       </ol>
       <p class="foot">Full step-by-step guide for every demo: <a href="assets/Anvaaya-Demos-User-Guide.pdf" target="_blank" rel="noopener">Anvaaya Demos – User Guide (PDF)</a><br>
-      Need help? <b>subhash@anvaaya.co.in</b> &middot; <b>+91 70970 50533</b></p>
+      Need help? <b>connect@anvaaya.co.in</b> &middot; <b>+91 70970 50533</b></p>
     </div>
   </main>
 </section>
 
-<script src="assets/config.js?v=202612231344"></script>
-<script src="assets/portal.js?v=202612231344"></script>
+<script src="assets/config.js?v=202612231456"></script>
+<script src="assets/portal.js?v=202612231456"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -79,13 +79,13 @@
     var info = {}; (window.ANV_DEMOS || []).forEach(function (d) { info[d.slug] = d; });
     if (rows && rows[0] && rows[0].display_name) $('tHello').textContent = 'Welcome, ' + rows[0].display_name;
     if (!rows) { $('gDemos').innerHTML = '<div class="card empty">We could not load your demos. Please check your connection and refresh the page.</div>'; return; }
-    if (!rows.length) { $('gDemos').innerHTML = '<div class="card empty">No demos are enabled for this account yet. Please write to subhash@anvaaya.co.in.</div>'; return; }
+    if (!rows.length) { $('gDemos').innerHTML = '<div class="card empty">No demos are enabled for this account yet. Please write to connect@anvaaya.co.in.</div>'; return; }
     var now = Date.now();
     $('gDemos').innerHTML = rows.map(function (r) {
       var end = new Date(r.expires_at), days = Math.ceil((end - now) / 86400000), d = info[r.slug] || {};
       var acc = days <= 0 ? '<span class="acc gone">Access ended on ' + fmt(end) + '</span>'
         : '<span class="acc' + (days <= 3 ? ' soon' : '') + '">Access until ' + fmt(end) + ' &middot; ' + days + (days === 1 ? ' day' : ' days') + ' left</span>';
-      var btn = days <= 0 ? '<a class="btn ghost" href="mailto:subhash@anvaaya.co.in?subject=Extend%20demo%20access">Ask to extend</a>'
+      var btn = days <= 0 ? '<a class="btn ghost" href="mailto:connect@anvaaya.co.in?subject=Extend%20demo%20access">Ask to extend</a>'
         : '<a class="btn" href="' + encodeURIComponent(r.slug) + '/">Open demo</a>';
       return '<article class="card demo"><h2>' + esc(r.name) + '</h2><p>' + esc(d.one_line || '') + '</p>' + acc + btn + '</article>';
     }).join('');
