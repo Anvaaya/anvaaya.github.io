@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:09.968
+A clinic front desk: bookings, the queue, bills and follow-ups, in one place.
+
+00:00:10.867 --> 00:00:17.732
+The dashboard counts everything from the records. Click any tile to open the list behind it.
+
+00:00:21.400 --> 00:00:29.507
+The day schedule: one column per doctor. Leave and off-hours are shaded; overlaps are marked in red.
+
+00:00:33.200 --> 00:00:39.920
+Try a slot that is already taken, and it is blocked, with the open slots listed.
+
+00:00:43.333 --> 00:00:50.061
+Pick an open slot and book. A confirmation is created, marked as a simulation.
+
+00:00:53.467 --> 00:00:59.673
+At the desk, each arrival is checked in with a token. Waiting time is live.
+
+00:01:01.400 --> 00:01:07.522
+Call next, start and complete. A doctor sees one patient at a time.
+
+00:01:08.600 --> 00:01:15.435
+Completing a visit opens the bill: consultation, procedure, tests and tax.
+
+00:01:17.733 --> 00:01:23.943
+A part payment by UPI. The balance and the receipt number are kept.
+
+00:01:26.733 --> 00:01:34.327
+Follow-ups due, with the reminder status. Reminders stop once the patient books or pays.
+
+00:01:35.400 --> 00:01:41.748
+Physio packages and dental plans: dropouts are flagged before the patient is lost.
+
+00:01:42.867 --> 00:01:51.387
+Consultation records are role-restricted, and administrative only: no diagnosis, no medicine advice.
+
+00:01:54.133 --> 00:02:02.087
+Data checks find double bookings, bills without a visit, duplicate patients and discounts over the limit.
+
+00:02:03.200 --> 00:02:12.158
+Twelve automation rules, each with trigger, conditions, action, last and next run. Edit or switch off.
+
+00:02:13.267 --> 00:02:20.596
+Every message is logged as a simulation. WhatsApp only with opt-in, otherwise SMS.
+
+00:02:21.667 --> 00:02:28.868
+Integrations show Demo Simulation or Not Configured. Tally read and write are kept separate.
+
+00:02:31.667 --> 00:02:36.971
+Eleven reports, each to Excel, CSV or print.
+
+00:02:40.667 --> 00:02:47.509
+The assistant answers from the records and shows the basis. It never invents a record.
+
+00:02:49.733 --> 00:02:59.820
+Now your own files: Excel, CSV, PDF or a WhatsApp chat. Columns are matched by your headings.
+
+00:03:00.733 --> 00:03:07.082
+What we read shows the mapping, the rows and the errors before anything is imported.
+
+00:03:10.733 --> 00:03:17.176
+Run the story: one patient, from enquiry to follow-up, step by step.
+
+00:03:19.733 --> 00:03:25.384
+Consent is recorded for every patient, as the DPDP Act needs.
+
+00:03:27.933 --> 00:03:31.666
+Sample data only. Team Anvaaya.
