@@ -1,0 +1,18 @@
+{
+  "id": "receivables-collections",
+  "name": "Receivables, Collections & Payment Reminders",
+  "folder": "Anvaaya Demo - Receivables, Collections & Payment Reminders",
+  "status": "live",
+  "category": "Finance · Collections",
+  "summary": "A collections desk for distributors and traders who bill in Tally. It reads the team's own Tally exports and registers and shows who owes what and how overdue it is. Reminders go out on each customer's own channel and stop by themselves once the bank shows the payment. Promises, executives and the MSME 45-day rule are tracked in one place.",
+  "solves": "Outstanding sits in Tally and in Excel sheets, and nobody knows which bills to chase today. Reminders go out late, or to customers who have already paid. Bank receipts are matched to bills by hand, and promises made on calls are forgotten. MSME supplier dues past 45 days quietly cost the tax deduction. This puts all of it on one screen and automates the routine follow-up.",
+  "features": [
+    "Reads your own Tally Bills Receivable, Day Book XML, registers, PDFs and scans (OCR), in any column layout, with a 'What we read' check before saving",
+    "Outstanding, ageing, DSO, credit limits and 18 data checks; editable invoices, credit and debit notes, part payments split across bills, reversals",
+    "Reminder ladder by due date on WhatsApp, SMS or email in English and Hindi, paused by promises and cancelled once paid (sending simulated)",
+    "Executive workspace with calls, commitments and missed promises; manager escalations",
+    "Bank statement matching by UTR, bill number, name and amount; ambiguous lines always wait for a person",
+    "MSME 45-day and 43B(h) watch, interest at 3x the bank rate, TDS 194Q credits; customer portal and statement of account",
+    "Automation Centre, answers calculated from your own data, honest integration states, roles, Demo Reset and a 12-step Run-the-story walkthrough"
+  ]
+}
