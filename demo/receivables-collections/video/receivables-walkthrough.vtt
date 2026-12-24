@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:10.790
+A distributor that bills in Tally: who owes what, how overdue it is, and who is chasing it.
+
+00:00:12.533 --> 00:00:18.421
+Run the story follows one customer from invoice to cash, in twelve steps.
+
+00:00:19.267 --> 00:00:26.972
+Three new invoices arrive as a CSV. What we read shows every column and row before saving.
+
+00:00:28.933 --> 00:00:36.041
+Saved: the customer now owes the three bills. The page shows the balance and the timeline.
+
+00:00:36.867 --> 00:00:44.180
+One bill is past its credit days; two are not due yet. Each sits in its ageing bucket.
+
+00:00:45.000 --> 00:00:54.721
+The due date sets the reminder ladder: before due, on the due date, then +3, +7, +15 and +30 days.
+
+00:00:55.533 --> 00:01:04.531
+Today's reminders go on the customer's own channel: WhatsApp, SMS or email. Here it is simulated.
+
+00:01:05.333 --> 00:01:12.609
+The executive calls and records a commitment: the two oldest bills, by a promised date.
+
+00:01:14.600 --> 00:01:22.754
+With a promise on record, follow-ups pause until the promised date. Escalations still run if it is broken.
+
+00:01:23.600 --> 00:01:31.385
+The payment reaches the bank. The narration carries both bill numbers, so it is an exact match.
+
+00:01:32.200 --> 00:01:38.977
+One receipt, split across two bills. The allocation shows how much went to each.
+
+00:01:39.800 --> 00:01:45.075
+Only the newest bill is still open, and the promise is marked kept.
+
+00:01:45.933 --> 00:01:52.916
+Future reminders for the paid bills are cancelled on their own. No one is chased after paying.
+
+00:01:59.333 --> 00:02:06.760
+Bank reconciliation: auto matches, suggestions, and lines that fit more than one customer.
+
+00:02:08.533 --> 00:02:15.882
+An ambiguous line is never confirmed automatically. A person chooses the customer and the bills.
+
+00:02:17.667 --> 00:02:26.044
+Each executive gets a workspace: today's calls, high-value bills, promises due and promises missed.
+
+00:02:27.133 --> 00:02:37.103
+Payables too: MSME suppliers must be paid within 45 days, or the cost is disallowed under 43B(h).
+
+00:02:37.933 --> 00:02:46.055
+And customers who deduct TDS under 194Q are tracked until the certificate arrives.
+
+00:02:48.000 --> 00:02:56.159
+The customer portal: a buyer sees their own bills and statement, and pays online. Simulated here.
+
+00:02:58.133 --> 00:03:06.277
+Ask your data: answers are worked out from the records, with the basis shown. Nothing is made up.
+
+00:03:08.267 --> 00:03:15.042
+The Automation Centre: what runs each day, its rules, and a log of every run.
+
+00:03:16.133 --> 00:03:23.634
+Integrations are shown honestly: Demo Simulation or Not Configured. Nothing live is claimed.
+
+00:03:24.733 --> 00:03:34.029
+Your own files work too: any column order, title rows, two-row headings, Tally XML and PDFs.
+
+00:03:34.267 --> 00:03:40.644
+Here a sales register with two-row headings is read, and every column it found is shown.
+
+00:03:42.467 --> 00:03:49.267
+Roles decide what each person sees. An executive sees only their own customers.
+
+00:03:49.533 --> 00:03:56.264
+Every figure is calculated from the records. Team Anvaaya · sample data only.
