@@ -519,7 +519,7 @@
     } catch (e) { showLogin(e.message); }
   }
 
-  // 23-Dec (Sughosh: "remove the authenticator from CRM completely"): sign-in is email + password only.
+  // 23-Dec (owner: "remove the authenticator from CRM completely"): sign-in is email + password only.
   // The database lets in any signed-in user with an active row in profiles (is_crm_user()); demo-client logins have none.
   let SB = null;
 
