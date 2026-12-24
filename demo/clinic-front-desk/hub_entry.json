@@ -1,0 +1,19 @@
+{
+  "id": "clinic-front-desk",
+  "name": "Clinic Front Desk: Appointments, Follow-ups & Billing",
+  "folder": "Anvaaya Demo - Clinic Front Desk",
+  "status": "live",
+  "category": "Healthcare · Front desk",
+  "summary": "Front desk for a multi-doctor clinic (physio, dental, general medicine, lab): registration, a day schedule that blocks overlaps and leave, a live token queue, bills with part payments and receipts, follow-ups and recalls with simulated WhatsApp / SMS reminders.",
+  "solves": "Clinics run on a paper register, a phone diary and a WhatsApp group: double bookings, patients who miss sessions and never return, visits that are not billed, and no one knows today's collection until night. One screen books, queues, bills and follows up, and checks the data every night.",
+  "features": [
+    "Patient registration with unique IDs, search by name, mobile or ID, duplicate-mobile warning and DPDP consent record",
+    "Day schedule per doctor: overlaps, leave, off days and past times blocked; reschedule, cancel, walk-in",
+    "Live queue with tokens, waiting time, call next, start, complete and mark absent",
+    "Bills with consultation, procedure, test and other lines, discount limit, tax, part payments by mode and receipts",
+    "Follow-ups, physio package dropouts and dental recalls, with reminder simulations that stop on booking or payment",
+    "Automation Centre (12 editable rules), message log, data checks, 11 reports, deterministic assistant and 'Run the story'",
+    "Reads the clinic's own Excel, CSV, PDF and WhatsApp exports by their headings, with errors shown before import"
+  ],
+  "tip": "Open \"Run the story\" and press Next step: one new patient goes from booking to follow-up in 14 steps. The sample files to try are in the \"Demo video & sample files\" tab."
+}
