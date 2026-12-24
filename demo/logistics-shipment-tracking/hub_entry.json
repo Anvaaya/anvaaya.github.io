@@ -1,0 +1,20 @@
+{
+  "id": "logistics-shipment-tracking",
+  "name": "Logistics Shipment Tracking & Freight Control",
+  "folder": "Anvaaya Demo - Logistics Shipment Tracking",
+  "status": "live",
+  "category": "Logistics · Transport",
+  "summary": "Shipment tracking and freight control for a courier, road transport, 3PL or fleet operator: booking with tracking numbers, a public tracking page, dispatch planning, delivery with POD, exceptions, fleet documents and freight billing.",
+  "solves": "Transport teams track shipments across WhatsApp groups, phone calls and spreadsheets, so delays, failed deliveries, overloaded vehicles, expiring documents and unpaid freight are found too late. One screen shows every shipment's status and timeline, blocks unsafe dispatch, raises exceptions on its own and bills on delivery.",
+  "features": [
+    "Bookings with freight from the rate card (volumetric weight, fuel, handling, GST) and a unique tracking number with a check digit",
+    "12-step shipment lifecycle with an event log and timeline, plus a public tracking page with masked mobile numbers",
+    "Dispatch planning for pickup runs, linehauls and delivery runs that blocks over-capacity, expired documents, busy vehicles and drivers on leave",
+    "Delivery with POD (name, time, OTP, photo), failed attempts with reasons, Delivery Failed and Returned",
+    "Exceptions board: delays, missing tracking updates, failed deliveries, address, e-way bill, capacity and vehicle problems, each with an action and owner",
+    "Vehicle and driver master with insurance, fitness, permit, PUC and licence expiry alerts and Indian registration checks; e-way bill validity at 1 day per 200 km",
+    "Freight invoices on delivery, payments, ageing and reminders that stop when paid",
+    "Automation Centre (10 rules), simulated WhatsApp / SMS / email log, AI assistant over the records, integrations shown as Demo Simulation or Not Configured",
+    "Reads your own Excel, CSV and PDF files by your headings with a What we read check before saving; 11 reports with CSV / Excel export; roles; Run the story; narrated demo video"
+  ]
+}
