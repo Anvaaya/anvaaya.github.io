@@ -1,0 +1,18 @@
+{
+  "id": "real-estate-enquiries-bookings",
+  "name": "Real Estate Enquiries, Site Visits & Bookings",
+  "folder": "Anvaaya Demo - Real Estate Enquiries & Bookings",
+  "status": "live",
+  "category": "Real estate · CRM",
+  "summary": "One CRM for builders and channel partners. Enquiries come in from portals, social ads, WhatsApp and the website. The demo then takes them through follow-ups, site visits, quotations, bookings, payment demands and partner commission.",
+  "solves": "Enquiries arrive from many sources and land in many sheets. Duplicates are missed and follow-ups slip. Units get double-booked and payment demands go out late. One CRM reads the team's own files, warns before anything goes wrong and keeps every stage on track.",
+  "features": [
+    "Reads your own Excel, CSV, PDF, WhatsApp exports and register photos, with an editable column map",
+    "Duplicate enquiries flagged and never merged silently; automatic or manual allocation to the sales team",
+    "Missed follow-ups shown first; site visits need feedback before they can be closed",
+    "Quotation versions with print, booking approval, double-booking block, and cancellation that releases the unit",
+    "Payment schedules with reminders and interest on overdue amounts; TDS 194-IA and GST worked out",
+    "Channel-partner commission with GST and TDS; RERA quarterly progress report summary",
+    "Automation Centre, AI questions answered from your own data, Run-the-story walkthrough and roles"
+  ]
+}
