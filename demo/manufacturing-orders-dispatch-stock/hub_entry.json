@@ -1,0 +1,21 @@
+{
+  "id": "manufacturing-orders-dispatch-stock",
+  "name": "Manufacturing Orders, Dispatch & Stock",
+  "folder": "Anvaaya Demo - Manufacturing Orders, Dispatch & Stock",
+  "status": "live",
+  "category": "Manufacturing · Operations",
+  "summary": "Order-to-dispatch for a small engineering manufacturer: 14-status sales orders, work orders against the bill of materials, QC, a stock ledger by godown and batch, purchase with approval and GRN, dispatch with challan and e-way bill checks, invoice and receivables simulation, OEE and OTIF.",
+  "solves": "Orders sit in Tally, production in an Excel sheet and dispatch on WhatsApp: nobody knows which order is late and why, what stock is really free, what to buy by when, or whether a load left without an e-way bill. One screen follows each order from enquiry to payment and checks the data every day.",
+  "features": [
+    "Orders with 14 statuses, quotations, GST split from state codes, timeline, archive and restore",
+    "Work orders: material check from the BOM, automatic requisitions on shortage, stage-wise production, rejects, partial production, hold",
+    "Quality control lots (pass, conditional, fail); rejected quantity never reaches finished goods",
+    "Stock ledger by godown and batch (FIFO), reserved vs free, low stock, ageing and dead stock",
+    "Purchase requisitions, POs with Finance approval, GRNs with tolerance and rejections, supplier on-time %",
+    "Dispatch with vehicle, LR, e-way bill and validity checks, delivery challan, partial and failed deliveries, OTIF",
+    "BOM shortage list with order-by dates, 16 data checks, 16 reports with CSV / Excel / print",
+    "Automation Centre (10 rules), simulated WhatsApp / SMS / email log, deterministic AI assistant, 14 integration cards, 6 roles",
+    "Reads the manufacturer's own Excel, CSV, Tally XML, PDF and scans by their headings, with bad rows shown before import"
+  ],
+  "tip": "Open \"Run the story\" and press Next step: one order for 500 Ball Valves goes from enquiry to payment in 14 steps. The sample files to try are in the \"Demo video & sample files\" tab."
+}
