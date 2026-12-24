@@ -1,0 +1,43 @@
+Website enquiry form - notification e-mails (copied)
+
+Name: Kunal Bhosale
+Mobile: 9331802074
+Email: kunal@example.com
+Service: Teeth cleaning
+Message: Need cleaning appointment on Saturday morning if possible.
+Submitted: 21-Dec-2026 09:12
+-----
+Name: Shalini Iyer
+Mobile: 9523725038
+Email: shalini@example.com
+Service: Physiotherapy - back pain
+Message: My mother needs back pain physio. Do you do home visits?
+Submitted: 21-Dec-2026 20:45
+-----
+Name: Rahim Shaikh
+Mobile: 9406542207
+Email: rahim@example.com
+Service: Blood test
+Message: Fasting blood test and thyroid test. What time does the lab open?
+Submitted: 22-Dec-2026 07:30
+-----
+Name: Neeta Kamath
+Mobile: 9265197093
+Email: neeta@example.com
+Service: Braces consultation
+Message: Want to know about braces for my daughter, age 13.
+Submitted: 22-Dec-2026 14:05
+-----
+Name: Arvind Pillai
+Mobile: 9400565825
+Email: arvind@example.com
+Service: General physician
+Message: Need a fitness certificate for my new job.
+Submitted: 23-Dec-2026 11:20
+-----
+Name: Megha Rane
+Mobile: 9867363943
+Email: megha@example.com
+Service: Knee rehab physio
+Message: Knee rehab sessions after ligament surgery. Evening slots please.
+Submitted: 23-Dec-2026 18:40

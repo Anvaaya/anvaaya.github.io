@@ -1,0 +1,209 @@
+Bill No,Bill Date,Patient,Mobile,Doctor,Service,Category,Amount (Rs),Discount (Rs),Net Amount,Received,Balance,Payment Mode
+SHC/26-27/2101,01/12/2026,Anil Khan,9812875188,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Bank transfer
+SHC/26-27/2102,01/12/2026,Asha Verma,9872657715,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2103,01/12/2026,Suresh Mishra,9991222625,Dr. Vikram Shetty,Teeth cleaning,Procedure,"1,500.00",0.00,"1,500.00","1,500.00",0.00,UPI
+SHC/26-27/2104,01/12/2026,Varun Iyer,9322504801,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2105,01/12/2026,Yash Kamath,9226549733,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2106,01/12/2026,Karan Reddy,9703605193,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,Cash
+SHC/26-27/2107,01/12/2026,Farhan Hegde,9276830888,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2108,01/12/2026,Aadhya Fernandes,9406038086,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,UPI
+SHC/26-27/2109,01/12/2026,Usha Menon,9264287698,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2110,01/12/2026,Simran Yadav,9533451128,Lab & X-ray desk,X-ray,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2111,01/12/2026,Gurpreet More,9193318700,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,Cash
+SHC/26-27/2112,02/12/2026,Farhan Hegde,9276830888,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2113,02/12/2026,Zoya Desai,9385050344,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2114,02/12/2026,Sneha Gupta,9290333560,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,Bank transfer
+SHC/26-27/2115,02/12/2026,Farhan Jain,9720675845,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Card
+SHC/26-27/2116,02/12/2026,Imran Iyer,9874571557,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2117,02/12/2026,Arjun Saxena,9957308214,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2118,03/12/2026,Naveen Bhat,9260485496,Dr. Neha Kulkarni,Tooth extraction,Procedure,"1,200.00",0.00,"1,200.00","1,200.00",0.00,Card
+SHC/26-27/2119,03/12/2026,Manoj Verma,9731286383,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2120,03/12/2026,Sanjay Menon,9947753468,Dr. Sameer Joshi,GP consultation,Consultation,500.00,50.00,450.00,450.00,0.00,Card
+SHC/26-27/2121,03/12/2026,Harpreet Shah,9248574106,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,UPI
+SHC/26-27/2122,03/12/2026,Geeta More,9013317495,Dr. Neha Kulkarni,Teeth cleaning,Procedure,"1,500.00",0.00,"1,500.00","1,500.00",0.00,UPI
+SHC/26-27/2123,03/12/2026,Asha Sharma,9302550799,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2124,03/12/2026,Ganesh Hegde,9306906546,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2125,03/12/2026,Kiara Bhosale,9160086961,Dr. Neha Kulkarni,Teeth cleaning,Procedure,"1,500.00",380.00,"1,120.00","1,120.00",0.00,UPI
+SHC/26-27/2126,03/12/2026,Ayesha Hegde,9282613490,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2127,03/12/2026,Sneha Gupta,9290333560,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2128,03/12/2026,Rohan Chavan,9171496699,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2129,04/12/2026,Diya Agarwal,9862617802,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,UPI
+SHC/26-27/2130,04/12/2026,Maria Saxena,9745477711,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,Cash
+SHC/26-27/2131,04/12/2026,Vinod Das,9554035379,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2132,04/12/2026,Anil Agarwal,9311983075,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,40.00,360.00,360.00,0.00,UPI
+SHC/26-27/2133,04/12/2026,Suresh Mishra,9991222625,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2134,04/12/2026,Aadhya Gupta,9576304893,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,UPI
+SHC/26-27/2135,04/12/2026,Sunita Das,9765585611,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,UPI
+SHC/26-27/2136,05/12/2026,Nandini Shah,9537028459,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2137,05/12/2026,Farhan Jain,9720675845,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Cash
+SHC/26-27/2138,05/12/2026,Geeta More,9013317495,Dr. Vikram Shetty,Root canal sitting,Procedure,"3,500.00",700.00,"2,800.00","2,800.00",0.00,Cash
+SHC/26-27/2139,05/12/2026,Jaya Kadam,9854173432,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2140,05/12/2026,Sneha Sharma,9085952409,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2141,05/12/2026,Sai Kadam,9741625047,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2142,05/12/2026,Aadhya Das,9435773716,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2143,05/12/2026,Anil Khan,9812875188,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2144,05/12/2026,Dev Bose,9960900077,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,Cash
+SHC/26-27/2145,05/12/2026,Anil Agarwal,9311983075,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,UPI
+SHC/26-27/2146,05/12/2026,Rupali Sen,9834586871,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Cash
+SHC/26-27/2147,05/12/2026,Meera Saxena,9931072776,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2148,05/12/2026,Naveen Shaikh,9789988218,Dr. Sameer Joshi,Fitness certificate,Other,400.00,20.00,380.00,380.00,0.00,UPI
+SHC/26-27/2149,05/12/2026,Rohan Iyer,9981539817,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,UPI
+SHC/26-27/2150,07/12/2026,Kavita D'Souza,9136970873,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,UPI
+SHC/26-27/2151,07/12/2026,Sneha Rane,9179416509,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,20.00,380.00,380.00,0.00,UPI
+SHC/26-27/2152,07/12/2026,Maria Saxena,9745477711,Dr. Neha Kulkarni,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00","1,800.00",0.00,Cash
+SHC/26-27/2153,07/12/2026,Nandini Pandey,9582080313,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2154,07/12/2026,Anil Agarwal,9311983075,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Card
+SHC/26-27/2155,07/12/2026,Sunil Gokhale,9007983148,Dr. Neha Kulkarni,Teeth cleaning,Procedure,"1,500.00",0.00,"1,500.00","1,500.00",0.00,UPI
+SHC/26-27/2156,07/12/2026,Tushar Deshpande,9227989025,Dr. Neha Kulkarni,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00","1,800.00",0.00,Cash
+SHC/26-27/2157,08/12/2026,Rekha Mishra,9253991712,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",0.00,"1,000.00","1,000.00",0.00,Card
+SHC/26-27/2158,08/12/2026,Gurpreet More,9193318700,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Bank transfer
+SHC/26-27/2159,08/12/2026,Aadhya Das,9435773716,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",200.00,800.00,800.00,0.00,UPI
+SHC/26-27/2160,08/12/2026,Naveen Shaikh,9789988218,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2161,08/12/2026,Farhan Jain,9720675845,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2162,08/12/2026,Myra Sen,9512079909,Lab & X-ray desk,X-ray,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2163,08/12/2026,Rupali Agarwal,9254751555,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",50.00,950.00,950.00,0.00,Cash
+SHC/26-27/2164,08/12/2026,Sanjay Menon,9947753468,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Card
+SHC/26-27/2165,08/12/2026,Diya Reddy,9978186252,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2166,08/12/2026,Anil Gokhale,9707516092,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,Card
+SHC/26-27/2167,08/12/2026,Vinod Gokhale,9464800064,Dr. Neha Kulkarni,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00",900.00,900.00,Cash
+SHC/26-27/2168,09/12/2026,Aadhya Fernandes,9406038086,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2169,09/12/2026,Farhan Gupta,9767667325,Dr. Arjun Mehta,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,UPI
+SHC/26-27/2170,09/12/2026,Mahesh Saxena,9613391972,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",350.00,"3,150.00","3,150.00",0.00,Cash
+SHC/26-27/2171,09/12/2026,Rekha Mishra,9253991712,Lab & X-ray desk,Lipid profile test,Diagnostic,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2172,09/12/2026,Sneha Sharma,9085952409,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,Bank transfer
+SHC/26-27/2173,09/12/2026,Mohan Ghosh,9458457144,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,Card
+SHC/26-27/2174,09/12/2026,Farhan Jain,9720675845,Lab & X-ray desk,X-ray,Diagnostic,600.00,60.00,540.00,540.00,0.00,UPI
+SHC/26-27/2175,09/12/2026,Sunita Das,9765585611,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2176,09/12/2026,Asha Verma,9872657715,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2177,10/12/2026,Joseph Rane,9243531476,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,UPI
+SHC/26-27/2178,10/12/2026,Sai Patil,9815667178,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,Cash
+SHC/26-27/2179,10/12/2026,Kavita Sharma,9729187324,Dr. Vikram Shetty,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,UPI
+SHC/26-27/2180,10/12/2026,Reyansh Patel,9830443771,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2181,10/12/2026,Anil Gokhale,9707516092,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Cash
+SHC/26-27/2182,10/12/2026,Pallavi Kadam,9173064015,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2183,10/12/2026,Geeta More,9013317495,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2184,10/12/2026,Karan Saxena,9239645356,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Bank transfer
+SHC/26-27/2185,10/12/2026,Leela Hegde,9821655551,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",0.00,"1,000.00","1,000.00",0.00,UPI
+SHC/26-27/2186,11/12/2026,Ishaan More,9715438026,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,30.00,270.00,270.00,0.00,UPI
+SHC/26-27/2187,11/12/2026,Manoj Mishra,9544957860,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2188,11/12/2026,Varun Iyer,9322504801,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,60.00,540.00,540.00,0.00,UPI
+SHC/26-27/2189,11/12/2026,Dev Pillai,9083110373,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,60.00,540.00,540.00,0.00,UPI
+SHC/26-27/2190,11/12/2026,Prakash Patil,9940765748,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2191,11/12/2026,Kiran Mishra,9568554717,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,UPI
+SHC/26-27/2192,11/12/2026,Kiara Thakur,9942704670,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2193,12/12/2026,Asha Sharma,9302550799,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,Bank transfer
+SHC/26-27/2194,12/12/2026,Vinod Patil,9254515439,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,UPI
+SHC/26-27/2195,12/12/2026,Dev Bose,9960900077,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2196,12/12/2026,Rekha Fernandes,9765887510,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,Card
+SHC/26-27/2197,12/12/2026,Gurpreet Naidu,9548601671,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Bank transfer
+SHC/26-27/2198,12/12/2026,Imran Bhat,9747888896,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,UPI
+SHC/26-27/2199,12/12/2026,Vijay Bose,9032041048,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2200,12/12/2026,Sai Kadam,9741625047,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2201,12/12/2026,Sai Patil,9815667178,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",0.00,"1,000.00","1,000.00",0.00,Cash
+SHC/26-27/2202,12/12/2026,Ramesh Nair,9385083864,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2203,12/12/2026,Usha Menon,9264287698,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,Cash
+SHC/26-27/2204,12/12/2026,Dev Rane,9929631567,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,Cash
+SHC/26-27/2205,14/12/2026,Jaya Kadam,9854173432,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2206,14/12/2026,Kiara Bhosale,9160086961,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2207,14/12/2026,Joseph Banerjee,9830820310,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,60.00,490.00,490.00,0.00,UPI
+SHC/26-27/2208,14/12/2026,Sunil Mishra,9086580209,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,UPI
+SHC/26-27/2209,14/12/2026,Tanvi Patil,9542849114,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2210,14/12/2026,Simran Shah,9696642592,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,Cash
+SHC/26-27/2211,14/12/2026,Mohan Ghosh,9458457144,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2212,14/12/2026,Manoj Mishra,9544957860,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2213,14/12/2026,Tara Chavan,9224899708,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,UPI
+SHC/26-27/2214,15/12/2026,Nandini Pandey,9582080313,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Card
+SHC/26-27/2215,15/12/2026,Ramesh Hegde,9561707948,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,Card
+SHC/26-27/2216,15/12/2026,Leela Nair,9718764989,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,Card
+SHC/26-27/2217,15/12/2026,Sneha Rane,9179416509,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2218,15/12/2026,Vijay Bose,9032041048,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,Card
+SHC/26-27/2219,15/12/2026,Kiara Thakur,9942704670,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2220,15/12/2026,Aadhya Fernandes,9406038086,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,Bank transfer
+SHC/26-27/2221,15/12/2026,Karan Saxena,9239645356,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2222,15/12/2026,Vinod Gokhale,9464800064,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Card
+SHC/26-27/2223,16/12/2026,Lakshmi Menon,9944823890,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,Card
+SHC/26-27/2224,16/12/2026,Aadhya Das,9435773716,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2225,16/12/2026,Farhan Nair,9018850837,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,UPI
+SHC/26-27/2226,16/12/2026,Kavita D'Souza,9136970873,Dr. Arjun Mehta,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,Card
+SHC/26-27/2227,16/12/2026,Sneha Sharma,9085952409,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2228,16/12/2026,Tushar Deshpande,9227989025,Dr. Kavya Rao,Physio assessment,Consultation,800.00,40.00,760.00,760.00,0.00,Cash
+SHC/26-27/2229,16/12/2026,Sunita Ghosh,9178079353,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2230,16/12/2026,Manoj Mishra,9544957860,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2231,16/12/2026,Dev Rane,9929631567,Dr. Neha Kulkarni,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00","1,800.00",0.00,Card
+SHC/26-27/2232,17/12/2026,Uma Kaur,9447590132,Lab & X-ray desk,Thyroid profile test,Diagnostic,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2233,17/12/2026,Shreya Bhat,9336079897,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2234,17/12/2026,Kavita D'Souza,9136970873,Lab & X-ray desk,X-ray,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2235,17/12/2026,Mahesh D'Souza,9082114969,Lab & X-ray desk,X-ray,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2236,17/12/2026,Lakshmi Sawant,9111735860,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2237,17/12/2026,Pallavi Singh,9992529110,Dr. Vikram Shetty,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00","1,800.00",0.00,UPI
+SHC/26-27/2238,17/12/2026,Aadhya Fernandes,9406038086,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2239,17/12/2026,Hema Desai,9026999194,Lab & X-ray desk,X-ray,Diagnostic,600.00,30.00,570.00,570.00,0.00,UPI
+SHC/26-27/2240,17/12/2026,Simran Naidu,9942291754,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,20.00,380.00,380.00,0.00,UPI
+SHC/26-27/2241,17/12/2026,Geeta Kaur,9814857064,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,Cash
+SHC/26-27/2242,17/12/2026,Dev Rane,9929631567,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2243,18/12/2026,Sanjay Menon,9947753468,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,Cash
+SHC/26-27/2244,18/12/2026,Ramesh Sharma,9101278012,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2245,18/12/2026,Karan Shah,9565692220,Dr. Neha Kulkarni,Tooth filling,Procedure,"1,800.00",180.00,"1,620.00","1,620.00",0.00,UPI
+SHC/26-27/2246,18/12/2026,Sunil Gokhale,9007983148,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2247,18/12/2026,Lakshmi Sawant,9111735860,Dr. Kavya Rao,Physio assessment,Consultation,800.00,80.00,720.00,720.00,0.00,UPI
+SHC/26-27/2248,18/12/2026,Fatima Nair,9430657552,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2249,18/12/2026,Asha Yadav,9408176138,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,Cash
+SHC/26-27/2250,18/12/2026,Ganesh Hegde,9306906546,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,UPI
+SHC/26-27/2251,19/12/2026,Tanvi Patil,9542849114,Lab & X-ray desk,X-ray,Diagnostic,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2252,19/12/2026,Lakshmi Sawant,9111735860,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2253,19/12/2026,Mahesh D'Souza,9082114969,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,UPI
+SHC/26-27/2254,19/12/2026,Asha Sharma,9302550799,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2255,19/12/2026,Prakash Patil,9940765748,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,40.00,360.00,360.00,0.00,UPI
+SHC/26-27/2256,19/12/2026,Dev Bose,9960900077,Dr. Vikram Shetty,Tooth filling,Procedure,"1,800.00",0.00,"1,800.00",900.00,900.00,UPI
+SHC/26-27/2257,19/12/2026,Naveen Das,9965297342,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2258,19/12/2026,Karan Saxena,9239645356,Dr. Kavya Rao,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2259,19/12/2026,Sunil Fernandes,9095303717,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,UPI
+SHC/26-27/2260,19/12/2026,Karan Shah,9565692220,Lab & X-ray desk,Lipid profile test,Diagnostic,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2261,21/12/2026,Reyansh Patel,9830443771,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2262,21/12/2026,Saanvi Saxena,9980789651,Lab & X-ray desk,ECG,Diagnostic,400.00,20.00,380.00,380.00,0.00,Cash
+SHC/26-27/2263,21/12/2026,Aadhya Sawant,9884689658,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2264,21/12/2026,Meera Ghosh,9590719206,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2265,21/12/2026,Yash Kaur,9076023047,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,Card
+SHC/26-27/2266,21/12/2026,Leela Nair,9718764989,Lab & X-ray desk,Lipid profile test,Diagnostic,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2267,21/12/2026,Saanvi Patel,9155403715,Dr. Vikram Shetty,Braces review,Procedure,"1,000.00",250.00,750.00,750.00,0.00,UPI
+SHC/26-27/2268,21/12/2026,Aditya Verma,9642489668,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2269,21/12/2026,Ramesh Nair,9385083864,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,UPI
+SHC/26-27/2270,21/12/2026,Rekha Mishra,9253991712,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2271,21/12/2026,Meera Saxena,9931072776,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,UPI
+SHC/26-27/2272,21/12/2026,Manoj Mishra,9544957860,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,UPI
+SHC/26-27/2273,21/12/2026,Leela Nair,9718764989,Dr. Kavya Rao,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2274,21/12/2026,Farhan Gupta,9767667325,Lab & X-ray desk,Blood test (CBC),Diagnostic,350.00,0.00,350.00,350.00,0.00,UPI
+SHC/26-27/2275,22/12/2026,Rupali Bhosale,9681623093,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,Cash
+SHC/26-27/2276,22/12/2026,Joseph Banerjee,9830820310,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,70.00,630.00,630.00,0.00,UPI
+SHC/26-27/2277,22/12/2026,Mahesh Fernandes,9141685907,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2278,22/12/2026,Tara Chavan,9224899708,Dr. Arjun Mehta,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2279,22/12/2026,Rupali Agarwal,9254751555,Dr. Neha Kulkarni,Teeth cleaning,Procedure,"1,500.00",80.00,"1,420.00","1,420.00",0.00,Bank transfer
+SHC/26-27/2280,22/12/2026,Sneha Sharma,9085952409,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2281,22/12/2026,Vijay Deshpande,9899983161,Dr. Vikram Shetty,Tooth extraction,Procedure,"1,200.00",0.00,"1,200.00","1,200.00",0.00,Cash
+SHC/26-27/2282,22/12/2026,Shreya Thakur,9075405434,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Cash
+SHC/26-27/2283,22/12/2026,Tushar Deshpande,9227989025,Dr. Neha Kulkarni,Teeth cleaning,Procedure,"1,500.00",0.00,"1,500.00","1,500.00",0.00,UPI
+SHC/26-27/2284,22/12/2026,Farhan Hegde,9276830888,Dr. Vikram Shetty,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2285,22/12/2026,Kiara Singh,9851850646,Dr. Kavya Rao,Post-surgery rehab session,Procedure,900.00,0.00,900.00,900.00,0.00,UPI
+SHC/26-27/2286,22/12/2026,Varun Pawar,9714632871,Dr. Neha Kulkarni,Tooth extraction,Procedure,"1,200.00",120.00,"1,080.00","1,080.00",0.00,UPI
+SHC/26-27/2287,22/12/2026,Vinod Das,9554035379,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,Cash
+SHC/26-27/2288,22/12/2026,Naveen Das,9965297342,Dr. Arjun Mehta,Back pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2289,22/12/2026,Simran Naidu,9942291754,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2290,22/12/2026,Sunil Gokhale,9007983148,Dr. Vikram Shetty,Teeth cleaning,Procedure,"1,500.00",0.00,"1,500.00","1,500.00",0.00,UPI
+SHC/26-27/2291,22/12/2026,Tara Chavan,9224899708,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",100.00,900.00,900.00,0.00,Cash
+SHC/26-27/2292,22/12/2026,Sai Patil,9815667178,Lab & X-ray desk,HbA1c test,Diagnostic,550.00,0.00,550.00,550.00,0.00,Cash
+SHC/26-27/2293,22/12/2026,Saanvi Patel,9155403715,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2294,22/12/2026,Rekha Mishra,9253991712,Dr. Arjun Mehta,Neck pain physio session,Procedure,700.00,0.00,700.00,700.00,0.00,UPI
+SHC/26-27/2295,22/12/2026,Kavita Menon,9268527861,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",350.00,"3,150.00","3,150.00",0.00,UPI
+SHC/26-27/2296,22/12/2026,Meera Ghosh,9590719206,Dr. Vikram Shetty,Tooth extraction,Procedure,"1,200.00",0.00,"1,200.00","1,200.00",0.00,Card
+SHC/26-27/2297,22/12/2026,Ishaan More,9715438026,Dr. Kavya Rao,Knee rehab physio session,Procedure,700.00,0.00,700.00,700.00,0.00,Card
+SHC/26-27/2298,22/12/2026,Vinod Das,9554035379,Dr. Neha Kulkarni,Root canal sitting,Procedure,"3,500.00",0.00,"3,500.00","3,500.00",0.00,Card
+SHC/26-27/2299,22/12/2026,Sneha Rane,9179416509,Dr. Arjun Mehta,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,UPI
+SHC/26-27/2300,23/12/2026,Sunita Das,9765585611,Dr. Neha Kulkarni,Tooth extraction,Procedure,"1,200.00",120.00,"1,080.00","1,080.00",0.00,Card
+SHC/26-27/2301,23/12/2026,Aadhya Gupta,9576304893,Dr. Neha Kulkarni,Braces review,Procedure,"1,000.00",0.00,"1,000.00",500.00,500.00,UPI
+SHC/26-27/2302,23/12/2026,Maria Saxena,9745477711,Dr. Sameer Joshi,GP follow-up visit,Consultation,300.00,0.00,300.00,300.00,0.00,UPI
+SHC/26-27/2303,23/12/2026,Ishaan Thakur,9584261758,Dr. Sameer Joshi,Fitness certificate,Other,400.00,0.00,400.00,400.00,0.00,Cash
+SHC/26-27/2304,23/12/2026,Ramesh Sharma,9101278012,Dr. Sameer Joshi,Health check-up consultation,Consultation,600.00,0.00,600.00,600.00,0.00,Cash
+SHC/26-27/2305,23/12/2026,Kiara Reddy,9587408727,Dr. Sameer Joshi,GP consultation,Consultation,500.00,0.00,500.00,500.00,0.00,UPI
+SHC/26-27/2306,23/12/2026,Rupali Bhosale,9681623093,Dr. Neha Kulkarni,Dental consultation,Consultation,400.00,0.00,400.00,400.00,0.00,UPI
+SHC/26-27/2307,23/12/2026,Dev Rane,9929631567,Lab & X-ray desk,ECG,Diagnostic,400.00,0.00,400.00,400.00,0.00,Card
+SHC/26-27/2308,24/12/2026,Kavita D'Souza,9136970873,Dr. Kavya Rao,Physio assessment,Consultation,800.00,0.00,800.00,800.00,0.00,Card
