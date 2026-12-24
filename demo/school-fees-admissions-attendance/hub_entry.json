@@ -1,0 +1,20 @@
+{
+  "id": "school-fees-admissions-attendance",
+  "name": "School & Coaching: Fees, Admissions & Attendance",
+  "folder": "Anvaaya Demo - School & Coaching Fees, Admissions & Attendance",
+  "status": "live",
+  "category": "Education · Fees & Admissions",
+  "summary": "One desk for a school and a coaching centre across three branches: enquiries to admission with a document checklist, students and batches, fee plans with instalments, scholarships and GST for coaching, part payments with printable receipts, reminders that stop on payment, daily attendance with the 75% rule and corrections, exams and report cards.",
+  "solves": "Schools and coaching centres track enquiries in a notebook, fees in Excel and attendance on paper: follow-ups are missed, parents are reminded after they have paid, part payments are mis-counted, nobody knows the overdue list or who is below 75% attendance until it is too late. One screen keeps every record, calculates every figure and runs the reminders.",
+  "features": [
+    "Enquiries with 9 statuses, counsellor assignment, follow-ups and duplicate check (same mobile and course)",
+    "Admissions with a document checklist, approval, cancellation and seat check; confirmed admissions create the student in a batch",
+    "Fee plans by heads and schedules (one-time, monthly, quarterly, half-yearly, annual or custom dates), scholarships, sibling discount, late fee and 18% GST for coaching",
+    "Collection with part payments by mode, receipts with amount in words and GST split, bounced cheques, forecast and dues ageing",
+    "Reminders before, on and 3 / 7 / 15 days after the due date, recalculated on part payment and stopped on full payment; DLT template checks",
+    "Daily attendance by batch, absentee alerts, the 75% rule, corrections with approval; exam marks, grades and report cards",
+    "Automation Centre (10 editable rules), 14 reports, data checks, AI assistant that shows its calculation, simulated integrations, 6 roles and 'Run the story'",
+    "Reads the institute's own Excel, CSV and PDF files by their headings, with every problem row shown before import and one-click undo"
+  ],
+  "tip": "Open \"Run the story\" and press the step button: one enquiry becomes a paid admission in 14 steps and the reminders stop. The sample files to try are in the \"Demo video & sample files\" tab."
+}
