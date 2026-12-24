@@ -1,0 +1,18 @@
+﻿Item Code,Item Name,Under,UOM,HSN/SAC,GST Rate,Sale Price,Std Cost,Re-order Level,MOQ,Lead Time (days),Remarks
+FG-FL050,Flange DN50 PN16 MS,Finished Goods,Nos,7307,18%,"680.00",449,30,0,0,
+FG-FL080,Flange DN80 PN16 MS,Finished Goods,Nos,7307,18%,"920.00",607,30,0,0,
+FG-GV050,Gate Valve 2in CI Flanged,Finished Goods,Nos,8481,18%,"4,850.00",3201,20,0,0,
+FG-BV025,Ball Valve 1in SS304,Finished Goods,Nos,8481,18%,"2,150.00",1419,30,0,0,
+FG-BV050,Ball Valve 2in SS304,Finished Goods,Nos,8481,18%,"4,600.00",3036,60,0,0,
+FG-IM150,Pump Impeller 150mm CI,Finished Goods,Nos,8413,18%,"3,200.00",2112,30,0,0,
+FG-SH025,Pump Shaft EN8 25mm,Finished Goods,Nos,8483,18%,"1,850.00",1221,30,0,0,
+FG-CP040,Pipe Coupling 40mm MS,Finished Goods,Nos,7307,18%,"210.00",139,20,0,0,
+RM-MSP10,MS Plate 10mm,Raw Material,Kg,7208,18%,,"68.00",1500,100,10,
+RM-MSP16,MS Plate 16mm,Raw Material,Kg,7208,18%,,"70.00",1500,500,5,
+RM-SS32,SS304 Round Bar 32mm,Raw Material,Kg,7208,18%,,"265.00",100,100,10,
+RM-EN8R30,EN8 Round Bar 30mm,Raw Material,Kg,7208,18%,,"82.00",1500,500,5,
+RM-CGV050,CI Body Casting 2in,Raw Material,Nos,7208,18%,,"1,180.00",1500,500,5,
+RM-BALL025,SS Ball 1in,Raw Material,Nos,7208,18%,,"210.00",100,500,5,
+RM-PTFE,PTFE Seat Ring 1in,Raw Material,Nos,7208,18%,,"38.00",500,100,15,
+PK-BOXL,Corrugated Box Large,Raw Material,Nos,7208,18%,,"62.00",1500,100,7,
+RM-HEXB16,Hex Bolt M16 x 70,Bought Out,Nos,7318,18%,,9.50,1500,1000,7,new item
