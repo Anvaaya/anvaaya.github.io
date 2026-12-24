@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:11.086
+A day at a courier and road transport company: 8 hubs, 400 shipments and a fleet of trucks.
+
+00:00:11.067 --> 00:00:18.999
+The dashboard counts from the records: in transit, delayed, failed, revenue and success rate.
+
+00:00:19.867 --> 00:00:28.337
+Daily volume, delays by reason, revenue and vehicle use. Every tile opens the records behind it.
+
+00:00:33.200 --> 00:00:41.184
+A new booking. Freight, fuel surcharge, GST and the expected date come from the rate card.
+
+00:00:41.133 --> 00:00:49.156
+Goods above ₹50,000 going inter-city need an e-way bill: one day per 200 km.
+
+00:00:51.200 --> 00:00:58.638
+A tracking number with a check digit is created, and the sender gets a confirmation, simulated.
+
+00:01:02.067 --> 00:01:07.819
+The receiver tracks it on your website. Mobile numbers are masked.
+
+00:01:10.400 --> 00:01:17.435
+Dispatch planning blocks an overloaded vehicle: 38 kg on a 25 kg two-wheeler.
+
+00:01:18.333 --> 00:01:24.253
+With a Tata Ace and a driver with a valid licence, the pickup run is ready.
+
+00:01:26.267 --> 00:01:35.555
+Pickup, origin hub, linehaul, destination hub. Each step logs the time, place, user and remarks.
+
+00:01:41.067 --> 00:01:48.081
+Delivered with proof of delivery: who received it, the time, the OTP and a photo.
+
+00:01:52.200 --> 00:01:58.176
+A failed attempt keeps its reason. The third attempt marks it Delivery Failed.
+
+00:02:01.600 --> 00:02:11.169
+The exceptions board: delays, missing updates, failed deliveries and vehicle problems, each with an action and an owner.
+
+00:02:13.733 --> 00:02:23.396
+Fleet: insurance, fitness, permit, PUC and licence expiry alerts. Registration numbers are checked.
+
+00:02:25.667 --> 00:02:34.583
+The invoice on delivery: freight, fuel surcharge, handling and GST. A payment stops the reminders.
+
+00:02:36.200 --> 00:02:44.663
+The Automation Centre: ten rules, each with its trigger, conditions, last and next run and history.
+
+00:02:45.733 --> 00:02:54.127
+Every WhatsApp, SMS and email is in the log, marked simulated. Nothing is sent from the demo.
+
+00:02:56.867 --> 00:03:03.643
+The assistant answers from the records and shows what is calculated and what is an estimate.
+
+00:03:05.267 --> 00:03:15.215
+Integrations: Tally, Zoho, WhatsApp, payments, GPS and more, shown as Demo Simulation or Not Configured.
+
+00:03:17.733 --> 00:03:25.119
+Now your own file: your headings, in any order. Title rows and totals are skipped.
+
+00:03:25.067 --> 00:03:30.074
+Rows with mistakes are shown with the reason before anything is saved.
+
+00:03:35.133 --> 00:03:41.984
+Saved. Every screen now shows your data, and the rows not saved can be downloaded.
+
+00:03:43.333 --> 00:03:49.676
+Bookings to payment, in one place. Team Anvaaya · sample data only.
