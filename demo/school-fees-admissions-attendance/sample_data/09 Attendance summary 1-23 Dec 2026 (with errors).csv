@@ -1,0 +1,520 @@
+Adm No,Student Name,Class/Batch,Month,Working Days,Days Present,Leave
+NC2001,Veer Naidu,Nursery-A,Dec-2026,19,19,0
+NC2002,Ritika Iyer,Nursery-A,Dec-2026,19,10,4
+NC2003,Sai Nair,Nursery-A,Dec-2026,19,18,0
+NC2004,Reyansh Saxena,Nursery-A,Dec-2026,19,17,1
+NC2005,Dev Patel,Nursery-A,Dec-2026,19,17,0
+NC2006,Pari Kapoor,Nursery-A,Dec-2026,19,18,0
+NC2007,Tara Joshi,Nursery-A,Dec-2026,19,19,0
+NC2008,Atharv Sethi,Nursery-A,Dec-2026,19,12,1
+NC2009,Arjun Srivastava,Nursery-A,Dec-2026,19,14,3
+NC2010,Lavanya Sharma,Nursery-A,Dec-2026,19,18,1
+NC2011,Arnav Fernandes,Nursery-A,Dec-2026,19,19,0
+NC2012,Bhavya Krishnan,Nursery-A,Dec-2026,19,19,0
+NC2013,Urvi Gill,Nursery-A,Dec-2026,19,16,1
+NC2014,Trisha Sinha,Nursery-A,Dec-2026,19,17,0
+NC2015,Ananya Nair,Nursery-A,Dec-2026,19,17,0
+NC2016,Om Thakur,LKG-A,Dec-2026,19,19,0
+NC2017,Aarav Krishnan,LKG-A,Dec-2026,19,19,0
+NC2018,Aadhya Iyer,LKG-A,Dec-2026,19,19,0
+NC2019,Kavya Menon,LKG-A,Dec-2026,19,17,0
+NC2020,Aayush Menon,LKG-A,Dec-2026,19,16,1
+NC2021,Varun Deshpande,LKG-A,Dec-2026,19,18,1
+NC2022,Aayush Kumar,LKG-A,Dec-2026,19,19,0
+NC2023,Ritika Kapoor,LKG-A,Dec-2026,19,17,1
+NC2024,Dhruv Sandhu,LKG-A,Dec-2026,19,18,0
+NC2025,Dhruv Sethi,LKG-A,Dec-2026,19,18,1
+NC2026,Krisha Chauhan,LKG-A,Dec-2026,19,12,2
+NC2027,Esha Tiwari,LKG-A,Dec-2026,19,18,1
+NC2028,Yash Pandey,LKG-A,Dec-2026,19,19,0
+NC2029,Harsh Bhatt,LKG-A,Dec-2026,19,9,2
+NC2030,Rishabh Agarwal,LKG-A,Dec-2026,19,15,0
+NC2031,Yash Gowda,LKG-A,Dec-2026,19,18,0
+NC2032,Harsh Malhotra,LKG-A,Dec-2026,19,17,1
+NC2033,Zoya Srivastava,LKG-A,Dec-2026,19,16,1
+NC2034,Jay Venkatesh,LKG-A,Dec-2026,19,19,0
+NC2035,Zoya Chatterjee,LKG-A,Dec-2026,19,19,0
+NC2036,Rishabh Mishra,UKG-A,Dec-2026,19,18,0
+NC2037,Tejas Hegde,UKG-A,Dec-2026,19,19,0
+NC2038,Siddharth Mukherjee,UKG-A,Dec-2026,19,18,0
+NC2039,Gauri Pandey,UKG-A,Dec-2026,19,19,0
+NC2040,Anvi Mishra,UKG-A,Dec-2026,19,19,0
+NC2041,Hiya Pandey,UKG-A,Dec-2026,19,13,2
+NC2042,Mitali Kulkarni,UKG-A,Dec-2026,19,18,0
+NC2043,Harsh Pinto,UKG-A,Dec-2026,19,19,0
+NC2044,Trisha Khanna,UKG-A,Dec-2026,19,17,0
+NC2045,Bhavya Pandey,UKG-A,Dec-2026,19,19,0
+NC2046,Tanmay Reddy,UKG-A,Dec-2026,19,19,0
+NC2047,Avni Sandhu,UKG-A,Dec-2026,19,17,0
+NC2048,Shreya Menon,UKG-A,Dec-2026,19,13,1
+NC2049,Kartik Mehta,UKG-A,Dec-2026,19,13,1
+NC2050,Khushi Nair,I-A,Dec-2026,19,10,1
+NC2051,Nikhil Pinto,I-A,Dec-2026,19,16,1
+NC2052,Reyansh Thakur,I-A,Dec-2026,19,16,2
+NC2053,Shaurya Malhotra,I-A,Dec-2026,19,14,2
+NC2054,Aarav Singh,I-A,Dec-2026,19,17,0
+NC2055,Kabir Bansal,I-A,Dec-2026,19,19,0
+NC2056,Veer Bhatt,I-A,Dec-2026,19,19,0
+NC2057,Vaishnavi Srivastava,I-A,Dec-2026,19,18,1
+NC2058,Aadhya Pillai,I-A,Dec-2026,19,17,1
+NC2059,Anika Bansal,I-A,Dec-2026,19,18,1
+NC2060,Ritvik Jain,I-A,Dec-2026,19,15,0
+NC2061,Ishita Iyer,I-A,Dec-2026,19,19,0
+NC2062,Juhi Kumar,I-A,Dec-2026,19,16,0
+NC2063,Ishaan Mukherjee,I-A,Dec-2026,19,17,0
+NC2064,Soham Fernandes,I-A,Dec-2026,19,16,0
+NC2065,Juhi Agarwal,I-A,Dec-2026,19,14,0
+NC2066,Veer Ghosh,I-A,Dec-2026,19,19,0
+NC2067,Ananya Thakur,I-A,Dec-2026,19,19,0
+NC2068,Arnav Gill,I-A,Dec-2026,19,19,0
+NC2069,Naina Rathore,I-A,Dec-2026,19,18,0
+NC2070,Pooja Mukherjee,I-A,Dec-2026,19,18,0
+NC2071,Arjun Pinto,II-A,Dec-2026,19,17,1
+NC2072,Anika Reddy,II-A,Dec-2026,19,18,0
+NC2073,Charvi Sethi,II-A,Dec-2026,19,18,0
+NC2074,Anvi Bhatt,II-A,Dec-2026,19,16,0
+NC2075,Neel Gill,II-A,Dec-2026,19,16,1
+NC2076,Nisha Sethi,II-A,Dec-2026,19,17,0
+NC2077,Aditi Jain,II-A,Dec-2026,19,19,0
+NC2078,Gauri Joshi,II-A,Dec-2026,19,19,0
+NC2079,Dev Saxena,II-A,Dec-2026,19,13,1
+NC2080,Esha Kulkarni,II-A,Dec-2026,19,14,0
+NC2081,Aayush Pinto,II-A,Dec-2026,19,18,0
+NC2082,Trisha Gupta,II-A,Dec-2026,19,18,0
+NC2083,Siya Krishnan,II-A,Dec-2026,19,19,0
+NC2084,Yash Naidu,II-A,Dec-2026,19,18,0
+NC2085,Anvi Singh,II-A,Dec-2026,19,13,0
+NC2086,Pari Joshi,II-A,Dec-2026,19,19,0
+NC2087,Hiya Verma,II-A,Dec-2026,19,19,0
+NC2089,Dev Rao,II-A,Dec-2026,19,19,0
+NC2090,Aniket Tiwari,II-A,Dec-2026,19,17,0
+NC2091,Aayush Das,II-A,Dec-2026,19,17,0
+NC2092,Rahul Kulkarni,II-A,Dec-2026,19,19,0
+NC2093,Siddharth Banerjee,III-A,Dec-2026,19,19,0
+NC2094,Siya Kapoor,III-A,Dec-2026,19,18,1
+NC2095,Ritvik Saxena,III-A,Dec-2026,19,19,0
+NC2096,Aditya Shah,III-A,Dec-2026,19,18,0
+NC2097,Sara Pinto,III-A,Dec-2026,19,19,0
+NC2098,Vihaan Kulkarni,III-A,Dec-2026,19,18,0
+NC2099,Veer Saxena,III-A,Dec-2026,19,19,0
+NC2100,Aditya Kumar,III-A,Dec-2026,19,18,0
+NC2101,Vanya Shah,III-A,Dec-2026,19,19,0
+NC2102,Saanvi Pillai,III-A,Dec-2026,19,19,0
+NC2103,Kartik Srivastava,III-A,Dec-2026,19,18,0
+NC2104,Mihir Sethi,III-A,Dec-2026,19,19,0
+NC2105,Vanya Kumar,III-A,Dec-2026,19,18,0
+NC2106,Mahi Gupta,III-A,Dec-2026,19,17,0
+NC2107,Anika Thakur,IV-A,Dec-2026,19,18,1
+NC2108,Aryan Khanna,IV-A,Dec-2026,19,11,4
+NC2109,Rahul Kamath,IV-A,Dec-2026,19,12,0
+NC2110,Om Naidu,IV-A,Dec-2026,19,19,0
+NC2111,Hiya Jain,IV-A,Dec-2026,19,19,0
+NC2112,Dhruv Bhatt,IV-A,Dec-2026,19,16,0
+NC2113,Atharv Shetty,IV-A,Dec-2026,19,13,2
+NC2114,Pranav Raman,IV-A,Dec-2026,19,15,1
+NC2115,Avni Kapoor,IV-A,Dec-2026,19,17,1
+NC2116,Kunal Chaudhary,IV-A,Dec-2026,19,13,0
+NC2117,Yash Shah,IV-A,Dec-2026,19,19,0
+NC2118,Jay Shah,IV-A,Dec-2026,19,10,2
+NC2119,Aditya Krishnan,IV-A,Dec-2026,19,19,0
+NC2120,Trisha Desai,IV-A,Dec-2026,19,19,0
+NC2121,Om Mukherjee,V-A,Dec-2026,19,17,0
+NC2122,Darsh Pandey,V-A,Dec-2026,19,14,1
+NC2123,Trisha Reddy,V-A,Dec-2026,19,17,1
+NC2124,Rishabh Pandey,V-A,Dec-2026,19,17,1
+NC2125,Aarohi Shah,V-A,Dec-2026,19,19,0
+NC2126,Veer Bhat,V-A,Dec-2026,19,19,0
+NC2127,Shlok Shah,V-A,Dec-2026,19,9,2
+NC2128,Saanvi Pandey,V-A,Dec-2026,19,11,1
+NC2129,Krishna Tiwari,V-A,Dec-2026,19,14,1
+NC2130,Naina Das,V-A,Dec-2026,19,17,0
+NC2131,Ishita Saxena,V-A,Dec-2026,19,18,0
+NC2132,Vaishnavi Gill,V-A,Dec-2026,19,19,0
+NC2133,Tara Bansal,V-A,Dec-2026,19,15,0
+NC2134,Hiya Chaudhary,V-A,Dec-2026,19,19,0
+NC2135,Arnav Singh,V-A,Dec-2026,19,17,1
+NC2136,Rohan Fernandes,V-A,Dec-2026,19,15,1
+NC2137,Diya Patel,VI-A,Dec-2026,19,12,1
+NC2138,Diya Gill,VI-A,Dec-2026,19,19,0
+NC2139,Samar Pinto,VI-A,Dec-2026,19,17,0
+NC2140,Sneha Das,VI-A,Dec-2026,19,17,0
+NC2141,Khushi Malhotra,VI-A,Dec-2026,19,17,1
+NC2142,Esha Gowda,VI-A,Dec-2026,19,17,0
+NC2143,Jay Mishra,VI-A,Dec-2026,19,18,0
+NC2144,Esha Kumar,VI-A,Dec-2026,19,19,0
+NC2145,Aryan Venkatesh,VI-A,Dec-2026,19,14,1
+NC2146,Anika Jain,VI-A,Dec-2026,19,18,1
+NC2147,Krisha Shah,VI-A,Dec-2026,19,19,0
+NC2148,Trisha Mehta,VI-A,Dec-2026,19,19,0
+NC2149,Janvi Kulkarni,VI-A,Dec-2026,19,19,0
+NC2150,Siddharth Deshpande,VI-A,Dec-2026,19,13,0
+NC2151,Sneha Menon,VI-A,Dec-2026,19,17,0
+NC2152,Nandini Kulkarni,VI-A,Dec-2026,19,13,1
+NC2153,Mitali Nair,VI-A,Dec-2026,19,16,0
+NC2154,Meera Mehta,VI-A,Dec-2026,19,16,1
+NC2155,Urvi Kumar,VI-A,Dec-2026,19,17,0
+NC2156,Aarohi Malhotra,VI-A,Dec-2026,19,14,0
+NC2157,Saanvi Gill,VI-A,Dec-2026,19,17,1
+NC2158,Jay Verma,VII-A,Dec-2026,19,19,0
+NC2159,Urvi Sethi,VII-A,Dec-2026,19,14,1
+NC2160,Janvi Gill,VII-A,Dec-2026,19,18,1
+NC2161,Parth Mukherjee,VII-A,Dec-2026,19,14,0
+NC2162,Juhi Verma,VII-A,Dec-2026,19,19,0
+NC2163,Siddharth Patel,VII-A,Dec-2026,19,9,2
+NC2164,Dhruv Yadav,VII-A,Dec-2026,19,18,1
+NC2165,Zoya Rao,VII-A,Dec-2026,19,19,0
+NC2166,Aryan Kulkarni,VII-A,Dec-2026,19,19,0
+NC2167,Krisha Chaudhary,VII-A,Dec-2026,19,19,0
+NC2168,Siddharth Jain,VII-A,Dec-2026,19,16,0
+NC2169,Pooja Hegde,VII-A,Dec-2026,19,14,0
+NC2170,Vedant Mehta,VII-A,Dec-2026,19,13,0
+NC2171,Siya Fernandes,VII-A,Dec-2026,19,14,2
+NC2172,Nisha Chauhan,VII-A,Dec-2026,19,18,0
+NC2173,Avni Nair,VII-A,Dec-2026,19,17,0
+NC2174,Aarav Arora,VII-A,Dec-2026,19,18,0
+NC2175,Rahul Krishnan,VII-A,Dec-2026,19,18,1
+NC2176,Samar Sandhu,VII-A,Dec-2026,19,16,2
+NC2177,Rahul Pinto,VII-A,Dec-2026,19,19,0
+NC2178,Saanvi Malhotra,VII-A,Dec-2026,19,16,1
+NC2179,Lavanya Kamath,VII-A,Dec-2026,19,14,1
+NC2180,Yash Verma,VII-A,Dec-2026,19,17,0
+NC2181,Myra Deshpande,VII-A,Dec-2026,19,19,0
+NC2182,Harsh Chauhan,VII-A,Dec-2026,19,19,0
+NC2183,Avni Deshpande,VII-A,Dec-2026,19,19,0
+NC2184,Isha Ghosh,VII-A,Dec-2026,19,19,0
+NC2185,Varun Pillai,VII-A,Dec-2026,19,11,1
+NC2186,Riya Desai,VII-A,Dec-2026,19,19,0
+NC2187,Samar Bansal,VII-A,Dec-2026,19,12,0
+NC2188,Pooja Saxena,VII-A,Dec-2026,19,19,0
+NC2189,Ananya Arora,VII-A,Dec-2026,19,19,0
+NC2190,Varun Mishra,VII-A,Dec-2026,19,19,0
+NC2191,Anika Sandhu,VII-A,Dec-2026,19,17,0
+NC2192,Myra Sethi,VII-A,Dec-2026,19,13,5
+NC2193,Khushi Joshi,VII-A,Dec-2026,19,18,1
+NC2194,Ira Pillai,VII-A,Dec-2026,19,17,1
+NC2195,Diya Jain,VII-A,Dec-2026,19,19,0
+NC2196,Darsh Bansal,VII-A,Dec-2026,19,19,0
+NC2197,Darsh Nair,VII-A,Dec-2026,19,18,0
+NC2198,Manav Fernandes,VII-A,Dec-2026,19,18,0
+NC2199,Vedant Kapoor,VII-A,Dec-2026,19,19,0
+NC2200,Ritika Verma,VIII-A,Dec-2026,19,19,0
+NC2201,Ananya Mishra,VIII-A,Dec-2026,19,12,1
+NC2202,Pooja Kulkarni,VIII-A,Dec-2026,19,19,0
+NC2203,Rudra Saxena,VIII-A,Dec-2026,19,18,0
+NC2204,Kavya Singh,VIII-A,Dec-2026,19,16,0
+NC2205,Kunal Krishnan,VIII-A,Dec-2026,19,19,0
+NC2206,Lekha Kumar,VIII-A,Dec-2026,19,18,0
+NC2207,Krisha Nair,VIII-A,Dec-2026,19,19,0
+NC2209,Charvi Pillai,VIII-A,Dec-2026,19,17,0
+NC2210,Rohan Sandhu,VIII-A,Dec-2026,19,14,0
+NC2211,Gauri Mukherjee,VIII-A,Dec-2026,19,14,1
+NC2212,Kavya Krishnan,VIII-A,Dec-2026,19,11,0
+NC2213,Tejas Gill,VIII-A,Dec-2026,19,15,0
+NC2214,Arjun Agarwal,VIII-A,Dec-2026,19,14,0
+NC2215,Kabir Gupta,VIII-A,Dec-2026,19,18,0
+NC2216,Bhavya Sharma,VIII-A,Dec-2026,19,11,0
+NC2217,Riya Menon,VIII-A,Dec-2026,19,16,1
+NC2218,Kunal Fernandes,VIII-A,Dec-2026,19,18,1
+NC2219,Aryan Kumar,VIII-A,Dec-2026,19,8,1
+NC2220,Sai Jain,VIII-A,Dec-2026,19,19,0
+NC2221,Samar Deshpande,IX-A,Dec-2026,19,18,0
+NC2222,Riya Nair,IX-A,Dec-2026,19,19,0
+NC2223,Aditi Deshpande,IX-A,Dec-2026,19,12,2
+NC2224,Manav Saxena,IX-A,Dec-2026,19,16,0
+NC2225,Aarav Pandey,IX-A,Dec-2026,19,17,0
+NC2226,Nisha Pinto,IX-A,Dec-2026,19,19,0
+NC2227,Lekha Sinha,IX-A,Dec-2026,19,19,0
+NC2228,Juhi Rao,IX-A,Dec-2026,19,19,0
+NC2229,Hiya Desai,IX-A,Dec-2026,19,18,0
+NC2230,Aayush Agarwal,IX-A,Dec-2026,19,17,1
+NC2231,Laksh Malhotra,IX-A,Dec-2026,19,19,0
+NC2232,Navya Gill,IX-A,Dec-2026,19,15,1
+NC2233,Krisha Menon,IX-A,Dec-2026,19,17,0
+NC2234,Reyansh Sharma,IX-A,Dec-2026,19,19,0
+NC2235,Sara Ghosh,IX-A,Dec-2026,19,16,2
+NC2236,Parth Saxena,IX-A,Dec-2026,19,19,0
+NC2237,Krisha Kamath,IX-A,Dec-2026,19,18,0
+NC2238,Aayush Khanna,X-A,Dec-2026,19,18,0
+NC2239,Esha Iyer,X-A,Dec-2026,19,16,0
+NC2240,Mahi Sethi,X-A,Dec-2026,19,18,0
+NC2241,Dev Sethi,X-A,Dec-2026,19,17,1
+NC2242,Lekha Chatterjee,X-A,Dec-2026,19,18,0
+NC2243,Nisha Malhotra,X-A,Dec-2026,19,16,2
+NC2244,Aarohi Srivastava,X-A,Dec-2026,19,18,0
+NC2245,Arjun Kapoor,X-A,Dec-2026,19,18,0
+NC2246,Rahul Tiwari,X-A,Dec-2026,19,19,0
+NC2247,Laksh Gupta,X-A,Dec-2026,19,14,1
+NC2248,Varun Khanna,X-A,Dec-2026,19,18,0
+NC2249,Nandini Rao,X-A,Dec-2026,19,15,1
+NC2250,Urvi Verma,X-A,Dec-2026,19,19,0
+NC2251,Lekha Srivastava,X-A,Dec-2026,19,13,0
+SC5001,Navya Yadav,Nursery-A,Dec-2026,19,18,0
+SC5002,Aarav Verma,Nursery-A,Dec-2026,19,18,0
+SC5003,Rohan Mishra,Nursery-A,Dec-2026,19,17,0
+SC5004,Urvi Chaudhary,Nursery-A,Dec-2026,19,19,0
+SC5005,Vedant Jain,Nursery-A,Dec-2026,19,16,2
+SC5006,Ira Kapoor,Nursery-A,Dec-2026,19,19,0
+SC5007,Myra Jain,Nursery-A,Dec-2026,19,13,0
+SC5008,Rishabh Sandhu,Nursery-A,Dec-2026,19,19,0
+SC5009,Veer Sinha,Nursery-A,Dec-2026,19,18,1
+SC5010,Laksh Kulkarni,Nursery-A,Dec-2026,19,19,0
+SC5011,Gauri Sharma,LKG-A,Dec-2026,19,16,1
+SC5012,Navya Chaudhary,LKG-A,Dec-2026,19,17,1
+SC5013,Rohan Kamath,LKG-A,Dec-2026,19,19,0
+SC5014,Ritvik Chatterjee,LKG-A,Dec-2026,19,17,0
+SC5015,Laksh Sharma,LKG-A,Dec-2026,19,18,0
+SC5016,Krishna Das,LKG-A,Dec-2026,19,16,0
+SC5017,Riya Mehta,LKG-A,Dec-2026,19,17,0
+SC5018,Juhi Kapoor,LKG-A,Dec-2026,19,7,4
+SC5019,Ira Thakur,LKG-A,Dec-2026,19,18,0
+SC5020,Laksh Bansal,LKG-A,Dec-2026,19,16,2
+SC5021,Riya Rao,LKG-A,Dec-2026,19,17,2
+SC5022,Harsh Mukherjee,LKG-A,Dec-2026,19,19,0
+SC5023,Yash Saxena,LKG-A,Dec-2026,19,14,1
+SC5024,Zoya Parikh,LKG-A,Dec-2026,19,18,0
+SC5025,Advik Patel,UKG-A,Dec-2026,19,16,1
+SC5026,Kartik Kulkarni,UKG-A,Dec-2026,19,15,0
+SC5027,Zoya Khanna,UKG-A,Dec-2026,19,19,0
+SC5028,Prisha Saxena,UKG-A,Dec-2026,19,13,2
+SC5029,Ritvik Murthy,UKG-A,Dec-2026,19,11,1
+SC5030,Arjun Murthy,UKG-A,Dec-2026,19,19,0
+SC5031,Lekha Chaudhary,UKG-A,Dec-2026,19,19,0
+SC5032,Veer Mukherjee,UKG-A,Dec-2026,19,15,0
+SC5033,Navya Singh,UKG-A,Dec-2026,19,19,0
+SC5034,Pooja Sandhu,UKG-A,Dec-2026,19,19,0
+SC5035,Soham Hegde,UKG-A,Dec-2026,19,19,0
+SC5036,Anvi Mukherjee,UKG-A,Dec-2026,19,17,0
+SC5037,Arnav Deshpande,I-A,Dec-2026,19,17,1
+SC5038,Arjun Sinha,I-A,Dec-2026,19,18,0
+SC5039,Aadhya Kamath,I-A,Dec-2026,19,18,0
+SC5040,Reyansh Kumar,I-A,Dec-2026,19,18,1
+SC5041,Juhi Saxena,I-A,Dec-2026,19,14,0
+SC5042,Shaurya Agarwal,I-A,Dec-2026,19,19,0
+SC5043,Aniket Bhat,I-A,Dec-2026,19,19,0
+SC5044,Lavanya Joshi,I-A,Dec-2026,19,11,4
+SC5045,Ayaan Sinha,I-A,Dec-2026,19,18,1
+SC5046,Meera Murthy,I-A,Dec-2026,19,16,2
+SC5047,Krisha Naidu,I-A,Dec-2026,19,18,0
+SC5048,Avni Pillai,I-A,Dec-2026,19,19,0
+SC5049,Aditi Rao,I-A,Dec-2026,19,18,0
+SC5050,Shreya Khanna,I-A,Dec-2026,19,15,0
+SC5051,Trisha Agarwal,I-A,Dec-2026,19,17,0
+SC5052,Prisha Menon,I-A,Dec-2026,19,11,2
+SC5053,Vivaan Chauhan,II-A,Dec-2026,19,19,0
+SC5054,Veer Khanna,II-A,Dec-2026,19,17,1
+SC5055,Charvi Kumar,II-A,Dec-2026,19,19,0
+SC5056,Laksh Shah,II-A,Dec-2026,19,19,0
+SC5057,Soham Patel,II-A,Dec-2026,19,18,0
+SC5058,Veer Sharma,II-A,Dec-2026,19,14,0
+SC5059,Yash Thakur,II-A,Dec-2026,19,19,0
+SC5060,Prisha Gupta,II-A,Dec-2026,19,19,0
+SC5061,Aarohi Deshpande,II-A,Dec-2026,19,17,0
+SC5062,Meera Verma,II-A,Dec-2026,19,18,0
+SC5063,Nikhil Naidu,II-A,Dec-2026,19,19,0
+SC5064,Aayush Chatterjee,III-A,Dec-2026,19,13,1
+SC5065,Naina Iyer,III-A,Dec-2026,19,18,0
+SC5066,Lavanya Chatterjee,III-A,Dec-2026,19,19,0
+SC5067,Sara Murthy,III-A,Dec-2026,19,18,0
+SC5068,Veer Reddy,III-A,Dec-2026,19,19,0
+SC5069,Manav Bhat,III-A,Dec-2026,19,14,0
+SC5070,Kabir Hegde,III-A,Dec-2026,19,13,1
+SC5071,Aadhya Reddy,III-A,Dec-2026,19,18,0
+SC5072,Varun Parikh,III-A,Dec-2026,19,15,2
+SC5073,Sara Raman,III-A,Dec-2026,19,19,0
+SC5074,Vedant Chauhan,III-A,Dec-2026,19,19,0
+SC5075,Kavya Tiwari,III-A,Dec-2026,19,19,0
+SC5076,Atharv Reddy,III-A,Dec-2026,19,16,1
+SC5077,Yash Chatterjee,IV-A,Dec-2026,19,16,1
+SC5078,Kunal Banerjee,IV-A,Dec-2026,19,19,0
+SC5079,Prisha Joshi,IV-A,Dec-2026,19,12,1
+SC5080,Yash Parikh,IV-A,Dec-2026,19,18,1
+SC5081,Juhi Rathore,IV-A,Dec-2026,19,18,0
+SC5082,Ira Gupta,IV-A,Dec-2026,19,17,1
+SC5083,Kartik Chauhan,IV-A,Dec-2026,19,18,0
+SC5084,Diya Reddy,IV-A,Dec-2026,19,17,0
+SC5085,Ishaan Mishra,IV-A,Dec-2026,19,19,0
+SC5087,Krishna Naidu,IV-A,Dec-2026,19,12,1
+SC5088,Shreya Chaudhary,IV-A,Dec-2026,19,19,0
+SC5089,Darsh Nair,V-A,Dec-2026,19,16,2
+SC5090,Pari Shah,V-A,Dec-2026,19,10,0
+SC5091,Aarohi Agarwal,V-A,Dec-2026,19,16,1
+SC5092,Aryan Jain,V-A,Dec-2026,19,17,1
+SC5093,Tanmay Bansal,V-A,Dec-2026,19,19,0
+SC5094,Juhi Sandhu,V-A,Dec-2026,19,19,0
+SC5095,Advik Ghosh,V-A,Dec-2026,19,18,0
+SC5096,Aniket Raman,V-A,Dec-2026,19,19,0
+SC5097,Nikhil Gupta,V-A,Dec-2026,19,15,1
+SC5098,Laksh Raman,V-A,Dec-2026,19,19,0
+SC5099,Ritvik Rathore,V-A,Dec-2026,19,18,0
+SC5100,Isha Mishra,V-A,Dec-2026,19,19,0
+SC5101,Esha Jain,V-A,Dec-2026,19,19,0
+SC5102,Ritika Raman,VI-A,Dec-2026,19,11,1
+SC5103,Neel Raman,VI-A,Dec-2026,19,19,0
+SC5104,Shaurya Pinto,VI-A,Dec-2026,19,17,2
+SC5105,Prisha Srivastava,VI-A,Dec-2026,19,18,0
+SC5106,Naina Singh,VI-A,Dec-2026,19,14,2
+SC5107,Anvi Sharma,VI-A,Dec-2026,19,14,1
+SC5108,Dhruv Parikh,VI-A,Dec-2026,19,19,0
+SC5109,Kiara Bhatt,VI-A,Dec-2026,19,19,0
+SC5110,Vaishnavi Bhatt,VI-A,Dec-2026,19,14,1
+SC5111,Zoya Pandey,VI-A,Dec-2026,19,18,0
+SC5112,Meera Nair,VI-A,Dec-2026,19,17,0
+SC5114,Aniket Rao,VI-A,Dec-2026,19,17,0
+SC5115,Mitali Agarwal,VI-A,Dec-2026,19,17,1
+SC5116,Kavya Sethi,VI-A,Dec-2026,19,19,0
+SC5117,Navya Verma,VI-A,Dec-2026,19,19,0
+SC5118,Dev Bhat,VII-A,Dec-2026,19,17,0
+SC5119,Ananya Kumar,VII-A,Dec-2026,19,13,0
+SC5120,Vaishnavi Agarwal,VII-A,Dec-2026,19,18,0
+SC5121,Lavanya Nair,VII-A,Dec-2026,19,13,0
+SC5122,Dev Pandey,VII-A,Dec-2026,19,16,1
+SC5123,Atharv Nair,VII-A,Dec-2026,19,19,0
+SC5124,Ritvik Thakur,VII-A,Dec-2026,19,18,0
+SC5125,Shreya Chauhan,VII-A,Dec-2026,19,17,0
+SC5126,Shreya Sharma,VII-A,Dec-2026,19,18,1
+SC5127,Isha Sinha,VII-A,Dec-2026,19,12,2
+SC5128,Vihaan Gupta,VII-A,Dec-2026,19,18,1
+SC5129,Harsh Pandey,VII-A,Dec-2026,19,15,2
+SC5130,Prisha Raman,VII-A,Dec-2026,19,14,2
+SC5131,Jay Jain,VIII-A,Dec-2026,19,19,0
+SC5132,Kavya Fernandes,VIII-A,Dec-2026,19,19,0
+SC5133,Laksh Shetty,VIII-A,Dec-2026,19,12,2
+SC5134,Trisha Mukherjee,VIII-A,Dec-2026,19,14,2
+SC5135,Krisha Kulkarni,VIII-A,Dec-2026,19,17,1
+SC5136,Kunal Malhotra,VIII-A,Dec-2026,19,12,2
+SC5137,Prisha Patel,VIII-A,Dec-2026,19,19,0
+SC5138,Urvi Patel,VIII-A,Dec-2026,19,19,0
+SC5139,Vaishnavi Bansal,VIII-A,Dec-2026,19,18,0
+SC5140,Dev Chatterjee,VIII-A,Dec-2026,19,11,0
+SC5141,Tanvi Saxena,VIII-A,Dec-2026,19,13,0
+SC5142,Krishna Sandhu,VIII-A,Dec-2026,19,19,0
+SC5143,Vivaan Banerjee,VIII-A,Dec-2026,19,17,1
+SC5144,Aniket Chatterjee,VIII-A,Dec-2026,19,18,1
+CC-26-001,Veer Srivastava,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-002,Urvi Venkatesh,JEE 2027 - Morning,Dec-2026,19,17,2
+CC-26-003,Anika Rao,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-004,Saanvi Bhatt,JEE 2027 - Morning,Dec-2026,19,17,0
+CC-26-005,Parth Shah,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-006,Dev Krishnan,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-007,Arnav Rathore,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-008,Tejas Reddy,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-009,Urvi Parikh,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-010,Ishaan Kulkarni,JEE 2027 - Morning,Dec-2026,19,16,0
+CC-26-011,Yash Deshpande,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-012,Nandini Banerjee,JEE 2027 - Morning,Dec-2026,19,17,0
+CC-26-013,Hiya Yadav,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-014,Aniket Sinha,JEE 2027 - Morning,Dec-2026,19,15,3
+CC-26-015,Lekha Banerjee,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-016,Esha Patel,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-017,Mitali Patel,JEE 2027 - Morning,Dec-2026,19,17,1
+CC-26-018,Vihaan Nair,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-019,Aditi Sharma,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-020,Tara Shetty,JEE 2027 - Morning,Dec-2026,19,19,0
+CC-26-021,Vivaan Yadav,JEE 2027 - Morning,Dec-2026,19,17,0
+CC-26-022,Ishaan Bhat,JEE 2027 - Morning,Dec-2026,19,14,0
+CC-26-023,Khushi Sinha,JEE 2027 - Morning,Dec-2026,19,13,0
+CC-26-024,Kartik Hegde,JEE 2027 - Morning,Dec-2026,19,11,2
+CC-26-025,Tara Gowda,JEE 2027 - Morning,Dec-2026,19,17,0
+CC-26-026,Vivaan Rathore,JEE 2027 - Morning,Dec-2026,19,18,0
+CC-26-027,Vaishnavi Mehta,JEE 2027 - Morning,Dec-2026,19,16,0
+CC-26-028,Vivaan Shetty,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-029,Shreya Malhotra,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-030,Kiara Gill,JEE 2028 - Evening,Dec-2026,19,18,0
+CC-26-031,Lavanya Desai,JEE 2028 - Evening,Dec-2026,19,18,0
+CC-26-032,Avni Malhotra,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-033,Arnav Tiwari,JEE 2028 - Evening,Dec-2026,19,15,0
+CC-26-034,Om Saxena,JEE 2028 - Evening,Dec-2026,19,12,3
+CC-26-035,Ritika Gill,JEE 2028 - Evening,Dec-2026,19,18,0
+CC-26-036,Naina Patel,JEE 2028 - Evening,Dec-2026,19,18,1
+CC-26-037,Kartik Rathore,JEE 2028 - Evening,Dec-2026,19,16,0
+CC-26-038,Arjun Thakur,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-039,Vihaan Gowda,JEE 2028 - Evening,Dec-2026,19,18,1
+CC-26-040,Ritika Srivastava,JEE 2028 - Evening,Dec-2026,19,17,0
+CC-26-041,Lekha Desai,JEE 2028 - Evening,Dec-2026,19,14,3
+CC-26-042,Aarohi Patel,JEE 2028 - Evening,Dec-2026,19,17,1
+CC-26-043,Janvi Pillai,JEE 2028 - Evening,Dec-2026,19,18,1
+CC-26-044,Arjun Khanna,JEE 2028 - Evening,Dec-2026,19,17,1
+CC-26-045,Hiya Mehta,JEE 2028 - Evening,Dec-2026,19,14,1
+CC-26-046,Aadhya Krishnan,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-047,Rohan Gowda,JEE 2028 - Evening,Dec-2026,19,18,1
+CC-26-048,Aarav Parikh,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-049,Anvi Sinha,JEE 2028 - Evening,Dec-2026,19,18,1
+CC-26-050,Ritika Naidu,JEE 2028 - Evening,Dec-2026,19,17,0
+CC-26-051,Vanya Bhat,JEE 2028 - Evening,Dec-2026,19,19,0
+CC-26-052,Nikhil Kapoor,NEET 2027 - Batch A,Dec-2026,19,18,0
+CC-26-053,Anika Fernandes,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-054,Aadhya Mukherjee,NEET 2027 - Batch A,Dec-2026,19,17,0
+CC-26-055,Om Bhat,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-056,Vanya Hegde,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-057,Lekha Bansal,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-058,Meera Sethi,NEET 2027 - Batch A,Dec-2026,19,16,0
+CC-26-059,Urvi Mishra,NEET 2027 - Batch A,Dec-2026,19,17,1
+CC-26-060,Kunal Joshi,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-061,Anirudh Thakur,NEET 2027 - Batch A,Dec-2026,19,15,1
+CC-26-062,Anirudh Shah,NEET 2027 - Batch A,Dec-2026,19,13,3
+CC-26-063,Gauri Murthy,NEET 2027 - Batch A,Dec-2026,19,7,3
+CC-26-064,Veer Chauhan,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-065,Urvi Saxena,NEET 2027 - Batch A,Dec-2026,19,16,1
+CC-26-066,Harsh Srivastava,NEET 2027 - Batch A,Dec-2026,19,18,1
+CC-26-067,Vihaan Rathore,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-068,Nisha Tiwari,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-069,Vivaan Khanna,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-070,Arnav Bhat,NEET 2027 - Batch A,Dec-2026,19,18,0
+CC-26-071,Sanya Deshpande,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-072,Siddharth Kamath,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-073,Khushi Hegde,NEET 2027 - Batch A,Dec-2026,19,14,1
+CC-26-074,Rohan Agarwal,NEET 2027 - Batch A,Dec-2026,19,18,0
+CC-26-075,Mihir Mehta,NEET 2027 - Batch A,Dec-2026,19,18,0
+CC-26-076,Trisha Krishnan,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-077,Arjun Gill,NEET 2027 - Batch A,Dec-2026,19,14,2
+CC-26-078,Meera Mishra,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-079,Avni Yadav,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-080,Aadhya Bhat,NEET 2027 - Batch A,Dec-2026,19,18,0
+CC-26-081,Kartik Gupta,NEET 2027 - Batch A,Dec-2026,19,19,0
+CC-26-082,Aditi Parikh,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-083,Rishabh Shah,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-084,Charvi Mukherjee,NEET 2028 - Batch B,Dec-2026,19,18,1
+CC-26-085,Soham Chauhan,NEET 2028 - Batch B,Dec-2026,19,14,1
+CC-26-086,Tejas Raman,NEET 2028 - Batch B,Dec-2026,19,13,0
+CC-26-087,Vivaan Murthy,NEET 2028 - Batch B,Dec-2026,19,17,0
+CC-26-088,Shaurya Sandhu,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-089,Advik Das,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-090,Tanmay Krishnan,NEET 2028 - Batch B,Dec-2026,19,15,1
+CC-26-091,Sara Parikh,NEET 2028 - Batch B,Dec-2026,19,16,0
+CC-26-092,Prisha Chatterjee,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-093,Parth Rathore,NEET 2028 - Batch B,Dec-2026,19,21,0
+CC-26-094,Vanya Chaudhary,NEET 2028 - Batch B,Dec-2026,19,17,1
+CC-26-095,Ayaan Rathore,NEET 2028 - Batch B,Dec-2026,19,17,1
+CC-26-096,Hiya Kumar,NEET 2028 - Batch B,Dec-2026,19,18,0
+CC-26-097,Pari Mukherjee,NEET 2028 - Batch B,Dec-2026,19,14,1
+CC-26-098,Atharv Chauhan,NEET 2028 - Batch B,Dec-2026,19,18,1
+CC-26-099,Sai Mishra,NEET 2028 - Batch B,Dec-2026,19,18,1
+CC-26-100,Riya Pandey,NEET 2028 - Batch B,Dec-2026,19,18,0
+CC-26-101,Ritika Kumar,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-102,Aryan Mehta,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-103,Anvi Iyer,NEET 2028 - Batch B,Dec-2026,19,19,0
+CC-26-104,Zoya Reddy,NEET 2028 - Batch B,Dec-2026,19,16,0
+CC-26-105,Varun Sethi,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-106,Darsh Rao,Foundation IX-X - Weekday,Dec-2026,19,17,0
+CC-26-107,Sara Banerjee,Foundation IX-X - Weekday,Dec-2026,19,16,3
+CC-26-108,Shaurya Fernandes,Foundation IX-X - Weekday,Dec-2026,19,17,0
+CC-26-109,Dev Yadav,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-110,Shreya Kumar,Foundation IX-X - Weekday,Dec-2026,19,17,1
+CC-26-111,Ishaan Raman,Foundation IX-X - Weekday,Dec-2026,19,15,0
+CC-26-112,Mihir Venkatesh,Foundation IX-X - Weekday,Dec-2026,19,18,0
+CC-26-113,Varun Venkatesh,Foundation IX-X - Weekday,Dec-2026,19,17,2
+CC-26-114,Anvi Patel,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-115,Siya Raman,Foundation IX-X - Weekday,Dec-2026,19,16,2
+CC-26-116,Kiara Singh,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-117,Siya Kumar,Foundation IX-X - Weekday,Dec-2026,19,18,0
+CC-26-118,Diya Ghosh,Foundation IX-X - Weekday,Dec-2026,19,16,1
+CC-26-119,Naina Verma,Foundation IX-X - Weekday,Dec-2026,19,21,0
+CC-26-120,Rudra Patel,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-121,Dev Chauhan,Foundation IX-X - Weekday,Dec-2026,19,17,0
+CC-26-122,Tejas Jain,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-123,Vihaan Desai,Foundation IX-X - Weekday,Dec-2026,19,18,1
+CC-26-124,Rohan Chauhan,Foundation IX-X - Weekday,Dec-2026,19,19,0
+CC-26-125,Ira Jain,Foundation IX-X - Weekday,Dec-2026,19,18,0
+CC-26-126,Navya Sethi,Foundation IX-X - Weekday,Dec-2026,19,14,0
+CC-26-127,Aryan Reddy,Foundation IX-X - Weekday,Dec-2026,19,17,1
+NC2999,Rehan Malik,VI-A,Dec-2026,19,15,0
