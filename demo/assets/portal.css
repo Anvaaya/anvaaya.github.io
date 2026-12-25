@@ -58,3 +58,17 @@ body.ld{display:grid;place-items:center;padding:20px}
 @media (max-width:820px){.auth{grid-template-columns:1fr}.auth .side{padding:28px 22px}.auth .side ul,.auth .side small{display:none}}
 
 input::-ms-reveal,input::-ms-clear{display:none}
+/* invitation link, reset link, forgot password, messages */
+.msgw{min-height:100vh;display:grid;place-items:center;padding:20px}
+.msgw .ld-card .btn{margin:8px 4px 0}
+.msgw .ld-card p{margin:0 0 10px}
+input[readonly]{background:#F3F5FB;color:var(--ink2)}
+.full{display:block;margin-top:6px;font-weight:500;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
+.auth .side h1,.wrap h1,.who,.ld-card h1,.ld-card p,.info,.lead,.demo h2{overflow-wrap:anywhere}
+.rules{list-style:none;margin:-4px 0 14px;padding:0;font-size:13px;color:var(--mute);display:grid;gap:3px}
+.rules li:before{content:"\2022";display:inline-block;width:18px;color:#9AA3C0}
+.rules li.ok{color:var(--ok)}.rules li.ok:before{content:"\2713";color:var(--ok)}
+.info{margin:0 0 16px;padding:10px 12px;border-radius:10px;background:var(--soft);color:var(--ink2);font-size:14px}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--brand-d);cursor:pointer;text-decoration:underline}
+p.fg{margin:12px 0 0;font-size:14px;text-align:center}
+@media (max-width:820px){.auth .side{gap:16px}.auth .side h1{margin-top:0}}

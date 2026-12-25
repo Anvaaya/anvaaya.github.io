@@ -34,10 +34,32 @@
     if (!r.ok) { var m = (j && (j.message || j.hint)) || ('Error ' + r.status); throw err(m, m); }
     return j;
   }
-  async function signIn(email, pw) { return token({ email: String(email).trim().toLowerCase(), password: pw }, 'password'); }
+  /* Calls made before sign-in (invitation and reset links). With the public key alone, Supabase lets these reach only the
+     five invite / reset functions; every table stays closed. */
+  async function pub(name, args) {
+    var r;
+    try {
+      r = await fetch(C.url + '/rest/v1/rpc/' + name, { method: 'POST',
+        headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+    } catch (e) { throw err('Network problem.', 'net'); }
+    var j = await r.json().catch(function () { return null; });
+    if (!r.ok || !j) throw err('Service problem.', 'net');
+    return j;
+  }
+  async function signIn(email, pw) {
+    var r = await token({ email: String(email).trim().toLowerCase(), password: pw }, 'password');
+    /* 24-Dec-2026: note each sign-in (time and device only) for the usage report. Never blocks or fails the sign-in.
+       keepalive: the page often moves straight on to the demo, and the note must still arrive. */
+    try { var w = window.innerWidth;
+      fetch(C.url + '/rest/v1/rpc/demo_note_signin', { method: 'POST', keepalive: true,
+        headers: { apikey: C.key, Authorization: 'Bearer ' + r.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_device: (w < 700 ? 'phone' : w < 1100 ? 'tablet' : 'desktop') + ' ' + ((navigator.userAgent.match(/(Edg|Chrome|Firefox|Safari)\/[\d]+/) || [''])[0]) }) }).catch(function () {});
+    } catch (e) {}
+    return r;
+  }
   async function signOut() {
     var s = load(); clear();
     if (s) { try { await fetch(C.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: C.key, Authorization: 'Bearer ' + s.access_token } }); } catch (e) {} }
   }
-  window.AnvDemo = { session: session, rpc: rpc, signIn: signIn, signOut: signOut, current: load };
+  window.AnvDemo = { session: session, rpc: rpc, pub: pub, signIn: signIn, signOut: signOut, current: load };
 })();
