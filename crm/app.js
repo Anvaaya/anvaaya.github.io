@@ -258,6 +258,8 @@
       async session() { return must(await sb.auth.getSession()).session; },
       async signIn(email, password) { must(await sb.auth.signInWithPassword({ email, password })); },
       async signOut() { await sb.auth.signOut(); },
+      // 24-Dec: only the two staff logins may edit (database function is_crm_admin()); everyone else is read-only
+      async isAdmin() { const r = await sb.rpc('is_crm_admin'); return !r.error && r.data === true; },
       async me() {
         const s = await api.session(); if (!s) return null;
         const rows = must(await sb.from('profiles').select('display_name,email,role').eq('id', s.user.id));
@@ -425,6 +427,7 @@
       },
       async deleteActivity(id) { D.activities = D.activities.filter(a => a.activity_id !== id); return delay(null); },
       async profiles() { return delay(D.profiles); },
+      async isAdmin() { return delay(true); },
       async partners() {
         return delay(D.partners.map(p => {
           const refs = D.leads.filter(l => l.referred_by === p.partner_name);
@@ -529,6 +532,14 @@
     ME = await API.me();
     if (!ME || ME.blocked) { await API.signOut(); return showLogin('This account is not enabled for the CRM. Ask the admin to add it.'); }
     REPS = (await API.profiles()).map(p => p.display_name);
+    if (window.AnvSchools) window.AnvSchools.init({ me: ME, mode: API.mode, rpc: (n, a) => SB.rpc(n, a), view, stale, toast, token: () => routeToken });   // Schools Software tab
+    // 24-Dec: read-only logins. The database refuses their edits; here the controls are hidden and saves answer plainly.
+    ME.admin = await API.isAdmin().catch(() => false);
+    document.body.classList.toggle('readonly', !ME.admin);
+    for (const k of ['updateLead', 'saveActivity', 'deleteActivity', 'savePartner', 'saveRevenue', 'deleteRevenue']) {
+      const real = API['_' + k] || (API['_' + k] = API[k]);
+      API[k] = ME.admin ? real : async () => { throw new Error('This login is read-only. Ask the admin to make the change.'); };
+    }
     $('#login').hidden = true; $('#app').hidden = false;
     $('#whoName').textContent = ME.display_name || ME.email;
     if (!location.hash || location.hash === '#' || location.hash === '#/') location.hash = '#/dashboard'; else route();
@@ -593,7 +604,7 @@
     $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'lead' ? 'leads' : r)));
     view().onclick = null;
     view().innerHTML = '<div class="loading">Loading...</div>';
-    const screens = { dashboard: Dashboard, analytics: Analytics, leads: Leads, lead: LeadDetail, pipeline: Pipeline, first100: First100, partners: Partners, demos: Demos, revenue: Revenue };
+    const screens = { dashboard: Dashboard, analytics: Analytics, leads: Leads, lead: LeadDetail, pipeline: Pipeline, first100: First100, partners: Partners, demos: Demos, revenue: Revenue, schools: t => (window.AnvSchools ? window.AnvSchools.screen(t) : Dashboard(t)) };
     try { await (screens[r] || Dashboard)(tok, parts, q); }
     catch (e) { if (tok === routeToken) view().innerHTML = `<div class="card empty">Could not load: ${esc(e.message)}</div>`; console.warn(e); }
   }

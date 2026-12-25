@@ -1,0 +1,49 @@
+/* Anvaaya CRM - "Schools Software" tab (24-Dec-2026). Only classes that start with sch-, plus the hidden nav link. */
+#nav a[hidden]{display:none}
+.sch-kpis{grid-template-columns:repeat(7,minmax(0,1fr))}
+.sch-kpi{text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.sch-kpi .l{overflow-wrap:anywhere}
+.sch-kpi:hover{border-color:var(--brand)}
+.sch-kpi.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset}
+.sch-kpi:focus-visible,.sch-table th:focus-visible,.sch-table tr:focus-visible,.sch-scroll:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sch-filters{display:grid;grid-template-columns:2fr repeat(7,minmax(0,1fr)) auto;gap:.5rem;margin-bottom:.6rem;align-items:end}
+.sch-filters label{display:block;min-width:0;margin:0}
+.sch-filters input,.sch-filters select{width:100%;min-width:0}
+.sch-lab{display:block;font-size:.74rem;color:var(--muted);margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-bar{display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.4rem;min-height:1.2rem}
+.sch-table td,.sch-modal td{overflow-wrap:anywhere}
+.sch-table .sch-inst{min-width:14rem}
+.sch-table td:nth-child(4),.sch-table td.num{overflow-wrap:normal}
+.sch-mail{overflow-wrap:anywhere}
+.sch-bad{color:var(--bad)}
+.sch-fail{color:var(--bad)}
+.sch-retry{margin-top:.7rem}
+.sch-modal .card{width:min(940px,100%)}
+.sch-mhead{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.sch-mhead>div{min-width:0;flex:1}
+.sch-mhead h2{margin:0;overflow-wrap:anywhere}
+.sch-mhead p{margin:.2rem 0 0}
+.sch-steps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:.8rem}
+.sch-steps .sch-v{font-size:.95rem;font-family:var(--sans);font-weight:600;overflow-wrap:anywhere}
+.sch-scroll{max-height:360px;overflow:auto}
+.sch-short{max-height:170px}
+.sch-when{white-space:nowrap}
+.sch-what{min-width:10rem}
+.sch-err td{color:var(--bad)}
+@media (max-width:1280px){
+  .sch-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sch-filters .sch-q{grid-column:1/-1}
+  .sch-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sch-table .hide-md{display:none}
+}
+@media (max-width:560px){
+  .sch-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sch-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sch-table .sch-inst{min-width:0}
+  .sch-when{white-space:normal}
+  .sch-what{min-width:0}
+  .sch-modal{padding:.4rem}
+  .sch-mhead{flex-wrap:wrap}
+}
+@media print{.sch-filters,.sch-kpis{display:none}}
+.sch-table td:nth-child(2){overflow-wrap:normal;min-width:6.5rem}
