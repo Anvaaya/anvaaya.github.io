@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/portal.css?v=202612241433">
+<link rel="stylesheet" href="assets/portal.css?v=202612251604">
 </head>
 <body>
 
@@ -17,27 +17,82 @@
     <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Anvaaya</span></a>
     <div>
       <h1>Your demo, ready to try</h1>
-      <p>Sign in with the email and password we sent you. You will see the demos prepared for you.</p>
+      <p>Sign in with your email and password. You will see the demos prepared for you.</p>
       <ul>
         <li>Works in your browser. Nothing to install.</li>
         <li>Each demo has a "How to use" button with simple steps.</li>
         <li>Try it with sample data first, then with your own.</li>
       </ul>
     </div>
-    <small>Access is personal and valid for 15 days from the date we send it.</small>
+    <small>Access is personal and valid for 15 days.</small>
   </div>
   <div class="main">
     <form id="fLogin" class="login card" autocomplete="on" novalidate>
       <h2>Sign in</h2>
       <p class="lead">Anvaaya client demos</p>
+      <p class="info" id="nLogin" hidden></p>
       <label>Email<input id="iEmail" type="email" required autocomplete="username" inputmode="email"></label>
-      <label>Password<span class="pw"><input id="iPass" type="password" required autocomplete="current-password"><button type="button" id="bShow" aria-label="Show password">Show</button></span></label>
+      <label>Password<span class="pw"><input id="iPass" type="password" required autocomplete="current-password" aria-describedby="eLogin"><button type="button" id="bShow" aria-label="Show password">Show</button></span></label>
       <button class="btn" type="submit" id="bLogin">Sign in</button>
       <p class="err" id="eLogin" role="alert"></p>
+      <p class="fg"><button type="button" class="lnk" id="aForgot">Forgot password?</button></p>
       <p class="help">Trouble signing in? Write to <b>connect@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
       <p class="help">So we can help you better, we note which demos you open, for how long, which buttons you use, and the names and column headings of files you load. Nothing you type is recorded, and the contents of your files never leave your browser.</p>
     </form>
   </div>
+</section>
+
+<section id="vSetup" class="auth" hidden>
+  <div class="side">
+    <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Anvaaya</span></a>
+    <div>
+      <h1 id="tSetupSide">Create your password to open the demo</h1>
+      <p>Your username is your email address. Choose a password that only you know.</p>
+      <ul>
+        <li id="liDays"><span>Your access is for <b id="tDays">15</b> days, starting today.</span></li>
+        <li>Works in your browser. Nothing to install.</li>
+        <li>Try it with the sample data first, then with your own files.</li>
+      </ul>
+    </div>
+    <small>We will never ask you for your password, by email or by phone.</small>
+  </div>
+  <div class="main">
+    <form id="fSetup" class="login card" autocomplete="on" novalidate>
+      <h2 id="tSetup">Create your password</h2>
+      <p class="lead" id="tSetupLead">Anvaaya client demos</p>
+      <label>Username (your email)<input id="sEmail" type="email" readonly autocomplete="username"><span class="full" id="sEmailFull" hidden></span></label>
+      <label>New password<span class="pw"><input id="sPass" type="password" required autocomplete="new-password" aria-describedby="uRules eSetup"><button type="button" aria-label="Show password">Show</button></span></label>
+      <label>Type the password again<span class="pw"><input id="sPass2" type="password" required autocomplete="new-password" aria-describedby="eSetup"><button type="button" aria-label="Show password">Show</button></span></label>
+      <ul class="rules" id="uRules" aria-label="Password rules">
+        <li data-r="len">At least 10 characters</li>
+        <li data-r="mix">At least one letter and one number</li>
+        <li data-r="same">The same password in both boxes</li>
+      </ul>
+      <button class="btn" type="submit" id="bSetup">Create password and open the demo</button>
+      <p class="err" id="eSetup" role="alert"></p>
+      <p class="help">Trouble? Write to <b>connect@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.</p>
+      <p class="help">So we can help you better, we note which demos you open, for how long, which buttons you use, and the names and column headings of files you load. Nothing you type is recorded, and the contents of your files never leave your browser.</p>
+    </form>
+  </div>
+</section>
+
+<section id="vForgot" class="msgw" hidden>
+  <form id="fForgot" class="login card" novalidate>
+    <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="34" height="34"><span>Anvaaya</span></a>
+    <h2 style="margin-top:18px">Forgot your password?</h2>
+    <p class="lead">Enter the email address you sign in with. We will email you a link to set a new password.</p>
+    <label>Email<input id="fEmail" type="email" required autocomplete="username" inputmode="email" aria-describedby="eForgot"></label>
+    <button class="btn" type="submit" id="bForgot">Send me a link</button>
+    <p class="err" id="eForgot" role="alert"></p>
+    <p class="fg"><button type="button" class="lnk" data-go="login">Back to sign in</button></p>
+  </form>
+</section>
+
+<section id="vMsg" class="msgw" hidden>
+  <main class="ld-card">
+    <a class="brand" href="https://anvaaya.co.in/"><img src="assets/logo.svg" alt="" width="34" height="34"><span>Anvaaya</span></a>
+    <h1 id="tMsg"></h1><p id="pMsg"></p><div class="spin" id="sMsg" aria-hidden="true" hidden></div><div id="aMsg"></div>
+  </main>
 </section>
 
 <section id="vList" hidden>
@@ -62,20 +117,26 @@
   </main>
 </section>
 
-<script src="assets/config.js?v=202612241433"></script>
-<script src="assets/portal.js?v=202612241433"></script>
+<script src="assets/config.js?v=202612251604"></script>
+<script src="assets/portal.js?v=202612251604"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var next = new URLSearchParams(location.search).get('next');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
-  function showLogin(msg) { $('vList').hidden = true; $('vLogin').hidden = false; $('eLogin').textContent = msg || ''; setTimeout(function () { $('iEmail').focus(); }, 50); }
+  function view(id) { ['vLogin', 'vList', 'vSetup', 'vForgot', 'vMsg'].forEach(function (v) { $(v).hidden = v !== id; }); }
+  function showLogin(msg, info, email) {
+    view('vLogin'); $('eLogin').textContent = msg || ''; $('nLogin').textContent = info || ''; $('nLogin').hidden = !info;
+    document.title = 'Anvaaya Demos – Sign in';
+    if (email) $('iEmail').value = email;
+    setTimeout(function () { $(email ? 'iPass' : 'iEmail').focus(); }, 50);
+  }
   async function showList() {
     var rows;
     try { rows = await AnvDemo.rpc('demo_my'); } catch (e) { if (e.code === 'signin') return showLogin(); rows = null; }
     var s = AnvDemo.current();
-    $('vLogin').hidden = true; $('vList').hidden = false;
+    view('vList');
     $('tWho').textContent = s ? s.email : '';
     var info = {}; (window.ANV_DEMOS || []).forEach(function (d) { info[d.slug] = d; });
     if (rows && rows[0] && rows[0].display_name) $('tHello').textContent = 'Welcome, ' + rows[0].display_name;
@@ -92,7 +153,9 @@
     }).join('');
     if (next && rows.some(function (r) { return r.slug === next && new Date(r.expires_at) > now; })) { location.replace(encodeURIComponent(next) + '/'); }
   }
-  $('bShow').onclick = function () { var i = $('iPass'), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; this.textContent = sh ? 'Hide' : 'Show'; this.setAttribute('aria-label', sh ? 'Hide password' : 'Show password'); };
+  [].forEach.call(document.querySelectorAll('.pw button'), function (b) {
+    b.onclick = function () { var i = b.parentNode.querySelector('input'), sh = i.type === 'password'; i.type = sh ? 'text' : 'password'; b.textContent = sh ? 'Hide' : 'Show'; b.setAttribute('aria-label', sh ? 'Hide password' : 'Show password'); };
+  });
   $('fLogin').onsubmit = async function (ev) {
     ev.preventDefault();
     var em = $('iEmail').value.trim(), pw = $('iPass').value.trim();
@@ -103,7 +166,126 @@
     finally { $('bLogin').disabled = false; $('bLogin').textContent = 'Sign in'; }
   };
   $('bOut').onclick = async function () { await AnvDemo.signOut(); showLogin(); };
-  AnvDemo.session().then(function (s) { s ? showList() : showLogin(); });
+  /* ---------- invitation link, reset link, forgot password (24-Dec-2026) ---------- */
+  var HELP = 'Write to <b>connect@anvaaya.co.in</b> or call <b>+91&nbsp;70970&nbsp;50533</b>.';
+  var B_LOGIN = '<button class="btn" type="button" data-go="login">Go to sign in</button>';
+  var WHY = { 'short': 'Please use at least 10 characters.', 'long': 'Please use a shorter password (72 characters at most).',
+    spaces: 'Please do not start or end the password with a space.', mix: 'Please include at least one letter and one number.',
+    email: 'Please do not use your email address inside the password.', common: 'This password is too easy to guess. Please choose another one.' };
+  var linkKind = '', linkTok = '';
+  function readLink() {
+    var hp = new URLSearchParams(location.hash.replace(/^#/, '')), qp = new URLSearchParams(location.search);
+    var k = (hp.get('invite') || qp.get('invite')) ? 'invite' : ((hp.get('reset') || qp.get('reset')) ? 'reset' : '');
+    if (!k) return false;
+    linkKind = k; linkTok = hp.get(k) || qp.get(k);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}   /* keep the link's code out of the address bar and history */
+    return true;
+  }
+  function showMsg(title, text, actions, busy) {
+    view('vMsg'); $('tMsg').textContent = title; $('pMsg').innerHTML = text || ''; $('aMsg').innerHTML = actions || ''; $('sMsg').hidden = !busy;
+  }
+  function linkProblem(state) {
+    var inv = linkKind === 'invite';
+    if (state === 'expired') return showMsg(inv ? 'This invitation link has expired' : 'This reset link has expired',
+      inv ? 'Invitation links work for 30 days. We will gladly send you a new one. ' + HELP
+          : 'Reset links work for 48 hours. Please ask for a new one.',
+      inv ? '<a class="btn" href="mailto:connect@anvaaya.co.in?subject=Please%20send%20a%20new%20demo%20link">Ask for a new link</a>'
+          : '<button class="btn" type="button" data-go="forgot">Ask for a new link</button>');
+    if (state === 'busy' || state === 'net') return showMsg('We could not check your link just now',
+      'Please check your internet connection and try again in a minute.', '<button class="btn" type="button" data-go="retry">Try again</button>');
+    return showMsg('This link is not valid',
+      'Please open the link straight from our email. If you copied it, check that the whole link was copied, with nothing missing at the end. If it still does not work: ' + HELP, B_LOGIN);
+  }
+  function usedLink(email) {
+    if (linkKind === 'invite') return showLogin('', 'Your password has already been created with this link. Please sign in below. If you have forgotten it, click "Forgot password?".', email);
+    return showMsg('This reset link has already been used', 'Please sign in with your new password. If you need another link, click "Forgot password?" on the sign-in page.', B_LOGIN);
+  }
+  async function checkLink() {
+    showMsg('Checking your link…', '', '', true);
+    var r;
+    try { r = await AnvDemo.pub(linkKind === 'invite' ? 'demo_invite_check' : 'demo_reset_check', { p_token: linkTok }); }
+    catch (e) { return linkProblem('net'); }
+    if (r.state === 'ok') return showSetup(r);
+    if (r.state === 'used') return usedLink(r.email);
+    linkProblem(r.state);
+  }
+  function showSetup(r) {
+    var inv = linkKind === 'invite';
+    view('vSetup');
+    $('sEmail').value = r.email || ''; $('sEmailFull').textContent = r.email || '';
+    $('sEmailFull').hidden = !($('sEmail').scrollWidth > $('sEmail').clientWidth + 1);   /* a long address is also shown in full, wrapped */
+    $('sPass').value = ''; $('sPass2').value = ''; $('eSetup').textContent = ''; rules();
+    $('tSetup').textContent = inv ? 'Create your password' : 'Set a new password';
+    $('tSetupSide').textContent = inv ? 'Create your password to open the demo' : 'Set a new password';
+    $('tSetupLead').textContent = inv ? (r.org || r.demo || 'Anvaaya client demos') : 'Anvaaya client demos';
+    $('bSetup').textContent = inv ? 'Create password and open the demo' : 'Save password and sign in';
+    $('liDays').hidden = !inv; if (r.days) $('tDays').textContent = r.days;
+    document.title = 'Anvaaya Demos – ' + (inv ? 'Create your password' : 'Set a new password');
+    setTimeout(function () { $('sPass').focus(); }, 50);
+  }
+  function pwProblem(pw, email) {
+    var em = String(email || '').toLowerCase(), loc = em.split('@')[0], low = pw.toLowerCase();
+    if (pw.length < 10) return 'short';
+    if (new TextEncoder().encode(pw).length > 72) return 'long';
+    if (pw !== pw.trim()) return 'spaces';
+    if (!/[0-9]/.test(pw) || !/[^0-9\s]/.test(pw)) return 'mix';
+    if ((em && low.indexOf(em) >= 0) || (loc.length >= 4 && low.indexOf(loc) >= 0)) return 'email';
+    return '';
+  }
+  function rules() {
+    var pw = $('sPass').value, pw2 = $('sPass2').value;
+    var ok = { len: pw.length >= 10, mix: /[0-9]/.test(pw) && /[^0-9\s]/.test(pw), same: pw.length > 0 && pw === pw2 };
+    [].forEach.call($('uRules').children, function (li) { li.className = ok[li.getAttribute('data-r')] ? 'ok' : ''; });
+  }
+  $('sPass').oninput = $('sPass2').oninput = function () { $('eSetup').textContent = ''; rules(); };
+  $('fSetup').onsubmit = async function (ev) {
+    ev.preventDefault();
+    var inv = linkKind === 'invite', pw = $('sPass').value, em = $('sEmail').value, why = pwProblem(pw, em), label = $('bSetup').textContent;
+    if (why) { $('eSetup').textContent = WHY[why]; $('sPass').focus(); return; }
+    if (pw !== $('sPass2').value) { $('eSetup').textContent = 'The two passwords are not the same. Please type them again.'; $('sPass2').focus(); return; }
+    $('bSetup').disabled = true; $('bSetup').textContent = 'Saving…'; $('eSetup').textContent = '';
+    try {
+      var r = await AnvDemo.pub(inv ? 'demo_invite_activate' : 'demo_reset_password', { p_token: linkTok, p_password: pw });
+      if (r.state === 'done') {
+        $('sPass').value = ''; $('sPass2').value = '';
+        try { await AnvDemo.signOut(); await AnvDemo.signIn(r.email, pw); }
+        catch (e) { return showLogin('', 'Your password is saved. Please sign in with it below.', r.email); }
+        if (inv && r.slug) { showMsg('Your password is created', 'Opening your demo…', '', true); location.replace(encodeURIComponent(r.slug) + '/'); return; }
+        return showList();
+      }
+      if (r.state === 'weak') { $('eSetup').textContent = WHY[r.why] || 'Please choose a stronger password.'; return; }
+      if (r.state === 'exists') return showLogin('', 'A login already exists for this email, so no new password was created. Please sign in with your existing password, or click "Forgot password?".', r.email);
+      if (r.state === 'error') { $('eSetup').textContent = 'We could not create your login just now. Nothing was saved. Please try again, or write to connect@anvaaya.co.in.'; return; }
+      if (r.state === 'used') return usedLink(r.email);
+      linkProblem(r.state);
+    } catch (e) { $('eSetup').textContent = 'Could not reach the service. Please check your connection and try again.'; }
+    finally { $('bSetup').disabled = false; $('bSetup').textContent = label; }
+  };
+  function showForgot(email) {
+    view('vForgot'); $('eForgot').textContent = ''; if (email) $('fEmail').value = email;
+    document.title = 'Anvaaya Demos – Forgot password'; setTimeout(function () { $('fEmail').focus(); }, 50);
+  }
+  $('aForgot').onclick = function () { showForgot($('iEmail').value.trim()); };
+  $('fForgot').onsubmit = async function (ev) {
+    ev.preventDefault();
+    var em = $('fEmail').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $('eForgot').textContent = 'Please enter your full email address.'; return; }
+    $('bForgot').disabled = true; $('eForgot').textContent = '';
+    try {
+      await AnvDemo.pub('demo_reset_request', { p_email: em });
+      showMsg('Thank you', 'If this email has demo access, we will email you a link to set a new password, usually within one working day. Please look in your spam folder too. For quicker help: ' + HELP, B_LOGIN);
+    } catch (e) { $('eForgot').textContent = 'Could not send your request. Please check your connection and try again.'; }
+    finally { $('bForgot').disabled = false; }
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-go]'); if (!b) return;
+    var go = b.getAttribute('data-go');
+    if (go === 'login') showLogin(); else if (go === 'retry') checkLink(); else if (go === 'forgot') showForgot();
+  });
+  window.addEventListener('hashchange', function () { if (readLink()) checkLink(); else if (location.hash === '#forgot') showForgot(); });
+  if (readLink()) checkLink();
+  else if (location.hash === '#forgot') showForgot();
+  else AnvDemo.session().then(function (s) { s ? showList() : showLogin(); });
 })();
 </script>
 </body>
