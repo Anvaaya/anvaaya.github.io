@@ -5,35 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>Anvaaya CRM</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233D5AFE'/%3E%3Cpath d='M19 22 10 32 19 42M45 22 54 32 45 42' stroke='%23fff' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M25 43 32 20 39 43' stroke='%239FE9FF' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/anvaaya-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226-member">
+<link rel="stylesheet" href="styles.css?v=20261226-r2">
 <link rel="stylesheet" href="schools.css?v=20261224-schools">
+<link rel="stylesheet" href="ds.css?v=20261226-r2">
 </head>
 <body>
-<div id="mockbar" class="mockbar" hidden>Preview mode: anonymised sample data, with simulated email history for the charts. Nothing is saved to a server.</div>
+<div id="mockbar" class="mockbar" hidden>Preview: a masked copy of the CRM data. Names, addresses and notes are replaced; nothing you do here is saved.</div>
 
 <section id="login" class="login" hidden>
   <form id="loginForm" class="login-card" autocomplete="on">
-    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></div>
-    <p class="muted">Sign in with the account you were given.</p>
+    <div class="brand big"><img src="assets/anvaaya-mark.svg" width="40" height="40" alt="">Anvaaya <b>CRM</b></div>
+    <h1 class="login-h">Sign in</h1>
+    <p class="muted">Use the account you were given.</p>
     <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
     <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
     <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
     <p id="loginErr" class="err" role="alert"></p>
-    <p id="loginHint" class="muted small" hidden>Preview: any email and password will do.</p>
+    <p id="loginHint" class="muted small" hidden>Preview: any password. Sign in as <b>admin@example.com</b>, <b>member@example.com</b> (team member) or <b>readonly@example.com</b>.</p>
   </form>
 </section>
 
 <section id="setpw" class="login" hidden>
   <form id="setpwForm" class="login-card" autocomplete="on">
-    <div class="brand big"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></div>
-    <p class="muted">Welcome. Choose your password to finish setting up your account.</p>
+    <div class="brand big"><img src="assets/anvaaya-mark.svg" width="40" height="40" alt="">Anvaaya <b>CRM</b></div>
+    <h1 class="login-h">Choose your password</h1>
+    <p class="muted">Welcome. Choose your password to finish setting up your account. Use at least 12 characters with a small letter, a capital letter, a number and a symbol.</p>
     <label>New password<input id="setpw1" type="password" required minlength="12" autocomplete="new-password"></label>
     <label>Repeat password<input id="setpw2" type="password" required minlength="12" autocomplete="new-password"></label>
     <button class="btn primary" type="submit" id="setpwBtn">Save password</button>
@@ -41,29 +45,53 @@
   </form>
 </section>
 
-<div id="app" hidden>
-  <header class="top">
-    <a class="brand" href="#/dashboard"><span class="mark" aria-hidden="true"></span>Anvaaya <b>CRM</b></a>
-    <nav id="nav" class="nav" aria-label="Main">
-      <a href="#/dashboard" data-r="dashboard">Dashboard</a>
-      <a href="#/analytics" data-r="analytics">Analytics</a>
-      <a href="#/leads" data-r="leads">Leads</a>
-      <a href="#/pipeline" data-r="pipeline">Pipeline</a>
-      <a href="#/first100" data-r="first100">First 100</a>
-      <a href="#/partners" data-r="partners">Partnerships</a>
-      <a href="#/demos" data-r="demos">Demos</a>
-      <a href="#/schools" data-r="schools" hidden>Schools Software</a>
-      <a href="#/revenue" data-r="revenue">Revenue</a>
-      <a href="../billing/">Billing</a>
+<div id="app" class="shell" hidden>
+  <aside id="side" class="side" aria-label="Navigation">
+    <a class="brand" href="#/dashboard"><img src="assets/anvaaya-mark.svg" width="28" height="28" alt="">Anvaaya <b>CRM</b></a>
+    <nav id="nav" class="snav" aria-label="Main">
+      <div class="sgroup" data-g="overview"><button type="button" class="sgh" aria-expanded="true">Overview <i data-ic="down" data-s="14"></i></button><div class="sgl">
+        <a href="#/dashboard" data-r="dashboard"><i data-ic="home"></i><span>Dashboard</span></a>
+        <a href="#/analytics" data-r="analytics"><i data-ic="chart"></i><span>Analytics</span></a></div></div>
+      <div class="sgroup" data-g="sales"><button type="button" class="sgh" aria-expanded="true">Sales <i data-ic="down" data-s="14"></i></button><div class="sgl">
+        <a href="#/leads" data-r="leads"><i data-ic="users"></i><span>Leads</span></a>
+        <a href="#/pipeline" data-r="pipeline"><i data-ic="board"></i><span>Pipeline</span></a></div></div>
+      <div class="sgroup" data-g="growth"><button type="button" class="sgh" aria-expanded="true">Growth <i data-ic="down" data-s="14"></i></button><div class="sgl">
+        <a href="#/partners" data-r="partners"><i data-ic="link"></i><span>Partnerships</span></a>
+        <a href="#/demos" data-r="demos"><i data-ic="play"></i><span>Demos</span></a>
+        <a href="#/schools" data-r="schools" hidden><i data-ic="school"></i><span>Schools Software</span></a>
+        <a href="#/lp" data-r="lp" id="navLp" hidden><i data-ic="rocket"></i><span>Launch + Partners</span></a></div></div>
+      <div class="sgroup" data-g="finance" data-admin><button type="button" class="sgh" aria-expanded="true">Finance <i data-ic="down" data-s="14"></i></button><div class="sgl">
+        <a href="#/revenue" data-r="revenue"><i data-ic="rupee"></i><span>Revenue</span></a>
+        <a href="../billing/"><i data-ic="doc"></i><span>Billing</span></a></div></div>
+      <div class="sgroup" data-g="system" data-admin><button type="button" class="sgh" aria-expanded="true">System <i data-ic="down" data-s="14"></i></button><div class="sgl">
+        <a href="#/status" data-r="status"><i data-ic="pulse"></i><span>Automation status</span></a></div></div>
     </nav>
-    <div class="who"><span id="whoName" class="small muted"></span><button id="themeBtn" class="btn ghost sm" type="button" aria-label="Switch light / dark theme" title="Light / dark theme"><span aria-hidden="true">&#9680;</span></button><button id="signOut" class="btn ghost sm" type="button">Sign out</button></div>
-  </header>
-  <main id="view" class="view" tabindex="-1"></main>
+    <button type="button" class="btn ghost sm railbtn" id="railBtn"><i data-ic="rail"></i><span>Icons only</span></button>
+  </aside>
+  <div id="sideBg" class="side-bg"></div>
+  <div class="main">
+    <header class="topbar">
+      <button id="sideBtn" class="btn ghost sm menu" type="button" aria-label="Open the menu"><i data-ic="menu"></i></button>
+      <nav id="crumbs" class="crumbs" aria-label="Where you are"></nav>
+      <div class="gs" role="search"><i data-ic="search" data-s="16"></i><input id="gsearch" type="search" placeholder="Search leads, partners, demos, screens" aria-label="Search leads, partners, demos and screens" autocomplete="off"><kbd>/</kbd>
+        <div id="gsResults" class="gs-res" hidden></div></div>
+      <div class="user"><button type="button" class="ubtn" id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span id="userIni"></span></button>
+        <div class="umenu" id="userMenu" hidden><div class="uh"><b id="whoName"></b><span id="whoMail" class="small muted"></span><span class="badge st" id="whoRole"></span></div>
+          <a href="#/status" data-admin><i data-ic="pulse" data-s="15"></i> Automation status</a><button id="signOut" type="button"><i data-ic="out" data-s="15"></i> Sign out</button></div></div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js?v=20261223-nomfa"></script>
+<script src="x-metrics.js?v=20261226-r2"></script>
+<script src="x-core.js?v=20261226-r2"></script>
+<script src="x-pages.js?v=20261226-r2"></script>
+<script src="x-lead.js?v=20261226-r2"></script>
+<!-- Launch + Partners console: add <script src="lp-admin.js"></script> here when it is released. It fills #navLp and the screen #/lp. -->
+<!-- Fuller Automation status panel: a script here may set window.CRM_STATUS_EXT = (box, ctx) => ... -->
 <script src="schools.js?v=20261224-schools"></script>
-<script src="app.js?v=20261226-member"></script>
+<script src="app.js?v=20261226-r2"></script>
 </body>
 </html>
