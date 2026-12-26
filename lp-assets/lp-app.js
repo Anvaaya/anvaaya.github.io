@@ -109,10 +109,14 @@
       reset: {
         request: async email => { try { await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/account/' }); } catch (e) { /* never reveals anything */ } return {}; },
         check: async () => { if (/error_code=otp_expired|error=access_denied/.test(HASH0)) return { state: 'expired' };
+          // the email carries #reset=<one-time code>. Mail systems open links by themselves to scan them, so nothing is used up here: only the button (open) does that
+          if (/^#reset=[A-Za-z0-9_-]{20,200}$/.test(HASH0)) return { state: 'confirm', code: HASH0.slice(7) }; if (/^#reset=/.test(HASH0)) return { state: 'expired' };
           if (!/[#&]type=recovery(&|$)/.test(HASH0)) return { state: 'none' };
           // the library is told never to read a session from an address (see createClient below), so the one-time codes of a reset link are handed over here.
           // They go to a second connection that lives only in this page's memory: opening the link does not sign this browser in, and the session of the link is ended in finish()
           const q = new URLSearchParams(HASH0.slice(1)), r = await (rs = second()).auth.setSession({ access_token: q.get('access_token') || '', refresh_token: q.get('refresh_token') || '' }), u = !r.error && r.data && r.data.session && r.data.session.user; return u ? { state: 'ok', email: u.email } : { state: 'expired' }; },
+        open: async code => { const r = await (rs = second()).auth.verifyOtp({ token_hash: code, type: 'recovery' }), u = !r.error && r.data && r.data.session && r.data.user;
+          if (u) return { state: 'ok', email: u.email }; if (r.error && !(r.error.status >= 400 && r.error.status < 500 && r.error.status !== 429)) throw r.error; if (r.error && r.error.status === 429) throw new Error('Too many tries just now. Please wait a minute and press the button again.'); return { state: 'expired' }; },
         finish: async pw => { const r = await rs.auth.updateUser({ password: pw }); if (r.error) throw new Error(/different from the old/i.test(r.error.message) ? 'Please choose a password you have not used here before.'
           : r.error.code === 'weak_password' || /weak|at least|characters/i.test(r.error.message) ? ((r.error.reasons || []).includes('pwned') || /known to be weak|leaked|pwned/i.test(r.error.message) ? 'This password was refused because it appears in known lists of stolen passwords. Please choose another.' : 'This password was refused. Use at least 12 characters with a small letter, a capital letter, a number and a symbol such as ! ? @ #.')
           : /current password|reauthent/i.test(r.error.message) ? 'This page was opened without a valid reset link. Please ask for a new one.' : /session|expired|jwt/i.test(r.error.message) ? 'This reset link has expired. Please ask for a new one.' : 'We could not save the new password just now. Please try again.'); 
@@ -436,6 +440,12 @@
         <div class="acts"><button class="btn" type="button" id="again">Send a new link</button><a class="btn ghost" href="/account/">Go to sign in</a></div>`;
       $('#again').addEventListener('click', () => forgotView());
     };
+    const resetConfirm = code => { document.title = 'Reset your password | Anvaaya';
+      box.innerHTML = `<p class="eyebrow">Reset your password</p><h1>Choose a new password</h1><p class="sub">Press the button to continue. The link in your email works once.</p>
+        <div class="msg" id="rcErr" role="alert" tabindex="-1"></div><div class="acts"><button class="btn" type="button" id="rcBtn">Continue</button></div>`;
+      $('#rcBtn').addEventListener('click', async () => { const btn = $('#rcBtn'); if (btn.disabled) return; err('#rcErr'); busy(btn, true, 'Checking...');
+        try { const r = await API.reset.open(code); return r.state === 'ok' ? newPwView(r.email) : resetStop(); } catch (ex) { busy(btn, false); err('#rcErr', friendly(ex)); } });
+      $('#rcBtn').focus(); };
     const resetDone = all => { document.title = 'Your password was changed | Anvaaya';
       box.innerHTML = '<p class="eyebrow">Reset your password</p><h1>Your password was changed</h1><p class="sub">' + (all ? 'You have been signed out on every device. Please sign in with the new password.' : 'Please sign in with the new password. We could not sign you out on your other devices just now: please sign out there yourself.') + '</p><div class="acts"><a class="btn" href="/account/">Go to sign in</a></div>'; };
     const newPwView = (email, ctx) => {
@@ -463,7 +473,7 @@
     };
     if (API.reset) {
       let rs = { state: 'none' }; try { rs = await API.reset.check(HASH0); } catch (e) { rs = { state: 'none' }; }
-      if (rs.state !== 'none') { try { history.replaceState(null, '', location.pathname); } catch (e) { /* keep going */ } SS.del('lpInvite'); return rs.state === 'ok' ? newPwView(rs.email, rs.ctx) : resetStop(); }
+      if (rs.state !== 'none') { try { history.replaceState(null, '', location.pathname); } catch (e) { /* keep going */ } SS.del('lpInvite'); return rs.state === 'confirm' ? resetConfirm(rs.code) : rs.state === 'ok' ? newPwView(rs.email, rs.ctx) : resetStop(); }
     }
     if (!token) { const s = await API.session(); if (s) return go(await afterSignIn()); return signInView(); }
     // invitation link: the token is checked only against the database, and is removed from the address bar straight away
