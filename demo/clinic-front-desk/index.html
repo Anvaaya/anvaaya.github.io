@@ -3,17 +3,17 @@
 <meta name="robots" content="noindex,nofollow"><title>Anvaaya Demo – Clinic Front Desk: Appointments, Follow-ups &amp; Billing</title>
 <link rel="icon" href="../assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/portal.css?v=202612251604"></head>
+<link rel="stylesheet" href="../assets/portal.css?v=202612260738"></head>
 <body class="ld"><main class="ld-card"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="34" height="34"><span>Anvaaya</span></a>
 <h1>Clinic Front Desk: Appointments, Follow-ups &amp; Billing</h1><p id="msg">Opening your demo&hellip;</p><div class="spin" id="spin" aria-hidden="true"></div><div id="act"></div></main>
-<script src="../assets/config.js?v=202612251604"></script><script src="../assets/portal.js?v=202612251604"></script>
+<script src="../assets/config.js?v=202612260738"></script><script src="../assets/portal.js?v=202612260738"></script>
 <script>
 (async function(){
  var slug="clinic-front-desk";
  function show(m,a){document.getElementById('spin').remove();document.getElementById('msg').innerHTML=m;document.getElementById('act').innerHTML=a||'';}
  try{
   var k=await AnvDemo.rpc('demo_key',{p_slug:slug});
-  var r=await fetch('app.enc?v=202612251604');if(!r.ok)throw new Error('file');
+  var r=await fetch('app.enc?v=202612260738');if(!r.ok)throw new Error('file');
   var b=new Uint8Array(await r.arrayBuffer());
   var raw=Uint8Array.from(atob(k),function(c){return c.charCodeAt(0)});
   var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
