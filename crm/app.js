@@ -260,6 +260,8 @@
       async signOut() { await sb.auth.signOut(); },
       // 24-Dec: only the two staff logins may edit (database function is_crm_admin()); everyone else is read-only
       async isAdmin() { const r = await sb.rpc('is_crm_admin'); return !r.error && r.data === true; },
+      // 26-Dec: team member = may move a lead's stage, add to its notes and record calls (database function is_crm_member())
+      async isMember() { const r = await sb.rpc('is_crm_member'); return !r.error && r.data === true; },
       async me() {
         const s = await api.session(); if (!s) return null;
         const rows = must(await sb.from('profiles').select('display_name,email,role').eq('id', s.user.id));
@@ -360,7 +362,7 @@
     const api = {
       mode: 'mock',
       async session() { return signedIn ? { user: { email: me.email } } : null; },
-      async signIn(email, pw) { if (!email || !pw) throw new Error('Enter email and password'); signedIn = true; SS.setItem('anv-crm-mock', '1'); },
+      async signIn(email, pw) { if (!email || !pw) throw new Error('Enter email and password'); signedIn = true; SS.setItem('anv-crm-mock', '1'); SS.setItem('anv-crm-mock-as', /^member@/i.test(email) ? 'member' : /^readonly@/i.test(email) ? 'readonly' : 'admin'); },
       async signOut() { signedIn = false; SS.removeItem('anv-crm-mock'); },
       async me() { return signedIn ? me : null; },
       async kpi() {
@@ -427,7 +429,8 @@
       },
       async deleteActivity(id) { D.activities = D.activities.filter(a => a.activity_id !== id); return delay(null); },
       async profiles() { return delay(D.profiles); },
-      async isAdmin() { return delay(true); },
+      async isAdmin() { return delay(!['member', 'readonly'].includes(SS.getItem('anv-crm-mock-as'))); },
+      async isMember() { return delay(SS.getItem('anv-crm-mock-as') === 'member'); },
       async partners() {
         return delay(D.partners.map(p => {
           const refs = D.leads.filter(l => l.referred_by === p.partner_name);
@@ -535,10 +538,11 @@
     if (window.AnvSchools) window.AnvSchools.init({ me: ME, mode: API.mode, rpc: (n, a) => SB.rpc(n, a), view, stale, toast, token: () => routeToken });   // Schools Software tab
     // 24-Dec: read-only logins. The database refuses their edits; here the controls are hidden and saves answer plainly.
     ME.admin = await API.isAdmin().catch(() => false);
-    document.body.classList.toggle('readonly', !ME.admin);
+    ME.member = !ME.admin && !!API.isMember && await API.isMember().catch(() => false);
+    document.body.classList.toggle('readonly', !ME.admin && !ME.member); document.body.classList.toggle('member', ME.member);
     for (const k of ['updateLead', 'saveActivity', 'deleteActivity', 'savePartner', 'saveRevenue', 'deleteRevenue']) {
       const real = API['_' + k] || (API['_' + k] = API[k]);
-      API[k] = ME.admin ? real : async () => { throw new Error('This login is read-only. Ask the admin to make the change.'); };
+      API[k] = (ME.admin || (ME.member && (k === 'updateLead' || k === 'saveActivity'))) ? real : async () => { throw new Error('This login is read-only. Ask the admin to make the change.'); };
     }
     $('#login').hidden = true; $('#app').hidden = false;
     $('#whoName').textContent = ME.display_name || ME.email;
@@ -553,7 +557,7 @@
       e.preventDefault();
       const a = $('#setpw1').value, b = $('#setpw2').value, err = $('#setpwErr');
       err.textContent = '';
-      if (a.length < 10) { err.textContent = 'Use at least 10 characters.'; return; }
+      if (a.length < 12 || !/[a-z]/.test(a) || !/[A-Z]/.test(a) || !/[0-9]/.test(a) || !/[^A-Za-z0-9]/.test(a)) { err.textContent = 'Use at least 12 characters with a small letter, a capital letter, a number and a symbol.'; return; }
       if (a !== b) { err.textContent = 'The two passwords do not match.'; return; }
       const btn = $('#setpwBtn'); btn.disabled = true;
       try {
@@ -1150,13 +1154,14 @@
       $('#scTotal').textContent = scoreOf(tmp); $('#scPr').innerHTML = prBadge(priorityOf(tmp));
     };
     SCORES.forEach(([k]) => form.elements[k].addEventListener('change', liveTotal));
+    if (ME.member) { $$('input,select,textarea', form).forEach(el => { if (!['notes', 'next_followup'].includes(el.name)) el.disabled = true; }); $('#saveLead').textContent = 'Save notes and follow-up'; }
     if ($('#useP1')) $('#useP1').onclick = () => { SCORES.forEach(([k], i) => { form.elements[k].value = l.p1_scores[i]; }); liveTotal(); toast('Research scores copied - press Save'); };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const patch = {};
-      for (const k of ['industry', 'sub_industry', 'state', 'lead_source', 'website', 'phone', 'linkedin_url', 'contact_url', 'referred_by',
-        'assigned_to', 'next_followup', 'tags', 'requirement', 'solution', 'notes']) { const v = form.elements[k].value.trim(); patch[k] = v === '' ? null : v; }
-      SCORES.forEach(([k]) => { const v = form.elements[k].value; patch[k] = v === '' ? null : +v; });
+      for (const k of (ME.member ? ['next_followup', 'notes'] : ['industry', 'sub_industry', 'state', 'lead_source', 'website', 'phone', 'linkedin_url', 'contact_url', 'referred_by',
+        'assigned_to', 'next_followup', 'tags', 'requirement', 'solution', 'notes'])) { const v = form.elements[k].value.trim(); patch[k] = v === '' ? null : v; }
+      if (!ME.member) SCORES.forEach(([k]) => { const v = form.elements[k].value; patch[k] = v === '' ? null : +v; });
       const btn = $('#saveLead'); btn.disabled = true;
       try { await API.updateLead(l.lead_id, patch); toast('Saved'); DIMS = null; route(); }
       catch (err) { fail(err); } finally { btn.disabled = false; }
@@ -1178,10 +1183,10 @@
     };
     let ACTS = acts; renderActs(ACTS);
     const actForm = a => {
-      a = a || { activity_date: todayIST(), channel: 'Email', assigned_to: ME.display_name };
+      a = a || { activity_date: todayIST(), channel: ME.member ? 'Phone' : 'Email', assigned_to: ME.display_name };
       $('#actFormHost').innerHTML = `<form class="actform card" id="actForm">
         <label>Date<input name="activity_date" type="date" required value="${esc(a.activity_date || '')}"></label>
-        <label>Channel<select name="channel">${opt(CHANNELS, a.channel)}</select></label>
+        <label>Channel<select name="channel">${opt(ME.member ? ['Phone'] : CHANNELS, a.channel)}</select></label>
         <label class="full">What was done<input name="summary" required value="${esc(a.summary || '')}"></label>
         <label class="full">Their response<input name="response" value="${esc(a.response || '')}"></label>
         <label>Next action<input name="next_action" value="${esc(a.next_action || '')}"></label>

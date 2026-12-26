@@ -359,3 +359,9 @@ body.readonly #actList button[data-act], body.readonly .modal [data-del], body.r
 body.readonly #billCard, body.readonly #nav a[data-r="revenue"], body.readonly #nav a[href="../billing/"]{display:none !important}
 body.readonly #stageSel{pointer-events:none;opacity:.75}
 body.readonly .cardl[draggable]{cursor:default}
+
+/* 26-Dec: team member (stage, notes, calls only) - everything else stays hidden as for a read-only login */
+body.member #actList button[data-act], body.member #addP, body.member #addR, body.member .modal [data-del],
+body.member .modal:not(.confirm) button[type=submit], body.member #billCard, body.member #nav a[data-r="revenue"],
+body.member #nav a[href="../billing/"]{display:none !important}
+body.member #leadForm :disabled{opacity:.7;cursor:not-allowed}
