@@ -16,7 +16,7 @@
     if (H.stale(tok)) return;
     if (!l) {       // an old bookmark: say what happened and offer the search, never a dead end
       v.innerHTML = `<div class="card empty"><h1>This lead is no longer here</h1><p>The record ${esc(id)} does not exist any more. It may have been joined with another record of the same company.</p><p><a class="btn primary" href="#/leads">Open the Leads list</a></p></div>`; return; }
-    const partners = await API.partners().then(P => P.map(p => p.partner_name)).catch(() => []); if (H.stale(tok)) return;
+    const PL = await API.partners().catch(() => []), partners = PL.map(p => p.partner_name), deal = await X.dealReady(); if (H.stale(tok)) return;
     X.crumbs('lead', l.company || l.lead_id); document.title = (l.company || l.lead_id) + ' - Anvaaya CRM';
     let ACTS = acts0, filter = 'all';
     const $ = s => v.querySelector(s), gone = () => H.stale(tok) || !$('#leadPage');
@@ -70,16 +70,18 @@
     // next follow-up date: changed on the spot by an admin or the team member. A half-typed date survives a redraw of this card.
     const fuView = () => { const open = $('#fuDate'); return open ? `<input type="date" id="fuDate" aria-label="Next follow-up date" value="${esc(open.value)}"> <button class="btn sm primary" id="fuSave" type="button">Save</button> <button class="btn sm ghost" id="fuCancel" type="button">Cancel</button>`
       : (H.fuCell(l.next_followup) || '<span class="muted">No date set</span>') + (ME.canWork ? ` <button class="btn sm ghost" id="fuEdit" type="button">${l.next_followup ? 'Change' : 'Set a date'}</button>` : ''); };
+    // expected deal value: rupees, optional. Admins change it here; everybody else reads it. A half-typed amount survives a redraw.
+    const dvView = () => { const open = $('#dvIn'); return open ? `<span class="dvin"><span>₹</span><input type="text" inputmode="decimal" id="dvIn" aria-label="Expected deal value in rupees" maxlength="16" value="${esc(open.value)}"></span> <button class="btn sm primary" id="dvSave" type="button">Save</button> <button class="btn sm ghost" id="dvCancel" type="button">Cancel</button><span class="err small" id="dvErr" role="alert"></span>`
+      : (l.deal_value != null ? `<b>${H.inr(l.deal_value)}</b>` : '<span class="muted">Not entered</span>') + (ME.admin ? ` <button class="btn sm ghost" id="dvEdit" type="button">${l.deal_value != null ? 'Change' : 'Enter a value'}</button>` : ''); };
     const drawSales = () => { const s = $('#salesCard'); if (!s) return; const nx = ACTS.filter(a => a.next_action || a.followup_date)[0];
-      s.innerHTML = `<h2>Sales information</h2><dl class="kv">${kv('Stage', H.stageBadge(l.stage))}${kv('Next follow-up', '<span id="fuBox">' + fuView() + '</span>')}${kv('Next step', nx ? esc(nx.next_action || '') + (nx.followup_date ? ` <span class="muted small">(${H.fmtD(nx.followup_date)})</span>` : '') : '')}${kv('Owner', esc(l.assigned_to || 'Nobody yet'))}${kv('Priority', H.prBadge(l.priority) + (l.qualification_score != null && l.priority ? ` <span class="small muted">research score ${esc(l.qualification_score)} / 10</span>` : ''))}${kv('Referred by', esc(l.referred_by))}${kv('Likely need', esc(l.requirement))}${kv('Proposed solution', esc(l.solution))}${kv('Tags', esc(l.tags))}
-        <dt>Deal value</dt><dd class="muted">Not recorded on leads</dd></dl>`; };
+      s.innerHTML = `<h2>Sales information</h2><dl class="kv">${kv('Stage', H.stageBadge(l.stage))}${kv('Next follow-up', '<span id="fuBox">' + fuView() + '</span>')}${kv('Next step', nx ? esc(nx.next_action || '') + (nx.followup_date ? ` <span class="muted small">(${H.fmtD(nx.followup_date)})</span>` : '') : '')}${kv('Owner', esc(l.assigned_to || 'Nobody yet'))}${kv('Priority', H.prBadge(l.priority) + (l.qualification_score != null && l.priority ? ` <span class="small muted">research score ${esc(l.qualification_score)} / 10</span>` : ''))}${kv('Referred by', l.referred_by ? `<a href="#/partners/${encodeURIComponent((PL.find(p => p.partner_name === l.referred_by) || {}).partner_id || '')}">${esc(l.referred_by)}</a>` : '')}${kv('Likely need', esc(l.requirement))}${kv('Proposed solution', esc(l.solution))}${kv('Tags', esc(l.tags))}${deal ? '<dt>Expected deal value</dt><dd><span id="dvBox">' + dvView() + '</span></dd>' : ''}</dl>`; };
     const drawNotes = () => { const n = $('#noteText'); if (n) n.innerHTML = l.notes ? esc(l.notes) : '<span class="muted">No notes yet.</span>'; };
     const drawTl = () => { const t = $('#tl'); if (!t) return;
       const done = ev.filter(e => ['sent', 'bounced', 'received'].includes(e.status)), plan = ev.filter(e => !['sent', 'bounced', 'received'].includes(e.status) && !['skip', 'hold'].includes(e.status)), held = ev.filter(e => ['skip', 'hold'].includes(e.status));
       const T = [];
       if (filter !== 'act') done.forEach(e => { const g = e.kind === 'reply' || e.kind === 'auto_reply' ? 'reply' : 'email'; if (filter !== 'all' && filter !== g) return;
         T.push({ at: e.sent_at || X.isoDay(e.event_date) + 'T18:29:00Z', d: String(e.event_date || '').slice(0, 10), ic: g === 'reply' ? 'in' : 'mail', cls: e.kind === 'reply' ? 'good' : e.kind === 'bounce' ? 'bad' : '', t: e.kind === 'reply' ? 'Reply received' : e.kind === 'auto_reply' ? 'Automatic reply received' : e.kind === 'bounce' ? 'Bounce notice received' : (X.KIND[e.kind] || e.kind) + ' sent', b: e.status === 'bounced' ? '<span class="badge lost">bounced</span>' : '', m: [e.sent_at ? H.fmtDT(e.sent_at) : H.fmtD(e.event_date), e.mailbox].filter(Boolean).join(' · '), x: esc(e.detail || '') }); });
-      if (filter === 'all' || filter === 'act') ACTS.forEach(a => T.push({ at: a.activity_date + 'T18:29:30Z', d: a.activity_date, ic: a.channel === 'Phone' ? 'phone' : a.channel === 'Meeting' ? 'cal' : 'note', cls: 'acti', id: a.activity_id, t: a.channel === 'Phone' ? 'Call' : a.channel === 'Other' ? (/^Stage moved/.test(a.summary || '') ? 'Stage change' : 'Activity') : a.channel, m: [H.fmtD(a.activity_date), a.assigned_to].filter(Boolean).join(' · '),
+      if (filter === 'all' || filter === 'act') ACTS.forEach(a => T.push({ at: a.activity_date + 'T18:29:30Z', d: a.activity_date, ic: a.channel === 'Phone' ? 'phone' : a.channel === 'Meeting' ? 'cal' : 'note', cls: 'acti', id: a.created_by === 'automatic email' ? null : a.activity_id,      /* the database refuses to change or delete a recorded automatic email */ t: a.channel === 'Phone' ? 'Call' : a.channel === 'Other' ? (/^Stage moved/.test(a.summary || '') ? 'Stage change' : a.created_by === 'automatic email' ? 'Automatic email' : 'Activity') : a.channel, m: [H.fmtD(a.activity_date), a.assigned_to].filter(Boolean).join(' · '),
         x: `${esc(a.summary)}${a.response ? `<br><b>Their response:</b> ${esc(a.response)}` : ''}${a.next_action || a.followup_date ? `<br><span class="muted">Next: ${esc(a.next_action || '')} ${a.followup_date ? '(' + H.fmtD(a.followup_date) + ')' : ''}</span>` : ''}` }));
       if (filter === 'all' && l.created_at) T.push({ at: l.created_at, d: X.isoDay(l.created_at), ic: 'users', t: 'Added to the CRM', m: H.fmtDT(l.created_at), x: '' });
       T.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : Date.parse(b.at) - Date.parse(a.at)));
@@ -94,6 +96,15 @@
       catch (err) { H.fail(err); } if (gone()) return; drawStage(); drawSales(); drawTl(); });
     $('#stageBar').addEventListener('click', e => { const b = e.target.closest('#stageAuto'); if (!b) return; X.busy(b, async () => { Object.assign(l, await API.updateLead(l.lead_id, { stage_manual: false, stage: l.system_stage })); if (gone()) return; H.toast('Stage is automatic again'); drawStage(); drawSales(); }).catch(H.fail); });
     $('#tlSeg').onclick = e => { const b = e.target.closest('button[data-tl]'); if (!b) return; filter = b.dataset.tl; v.querySelectorAll('#tlSeg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); drawTl(); };
+
+    // ---- expected deal value (admin)
+    if (ME.admin && deal) { const dvSave = b => { const box = $('#dvBox'), raw = $('#dvIn').value.replace(/[₹,\s]/g, ''), n = raw === '' ? null : Number(raw), er = $('#dvErr');
+        if (n !== null && !(n > 0 && n < 1e12)) { er.textContent = n === 0 ? 'Leave it empty when the value is not known.' : 'Enter an amount in rupees, for example 150000.'; return; }
+        X.busy(b, async () => { const saved = await API.updateLead(l.lead_id, { deal_value: n === null ? null : Math.round(n * 100) / 100 }); if (gone()) return; Object.assign(l, saved); box.innerHTML = ''; drawSales(); H.toast(n === null ? 'Deal value removed' : 'Deal value saved: ' + H.inr(n)); }).catch(H.fail); };
+      $('#salesCard').addEventListener('click', e => { const b = e.target.closest('button'), box = $('#dvBox'); if (!b || !box) return;
+        if (b.id === 'dvEdit') { box.innerHTML = '<input id="dvIn">'; $('#dvIn').value = l.deal_value == null ? '' : l.deal_value; box.innerHTML = dvView(); $('#dvIn').focus(); }
+        if (b.id === 'dvCancel') { box.innerHTML = ''; box.innerHTML = dvView(); } if (b.id === 'dvSave') dvSave(b); });
+      $('#salesCard').addEventListener('keydown', e => { if (e.target.id !== 'dvIn') return; if (e.key === 'Enter') { e.preventDefault(); dvSave($('#dvSave')); } if (e.key === 'Escape') { $('#dvBox').innerHTML = ''; $('#dvBox').innerHTML = dvView(); } }); }
 
     // ---- next follow-up date
     if (ME.canWork) $('#salesCard').addEventListener('click', e => { const b = e.target.closest('button'), box = $('#fuBox'); if (!b || !box) return;
@@ -162,7 +173,10 @@
     if (l.email) or.push([['email', 'ilike', wild(l.email)]]);
     if (l.company && l.company.trim().length > 2) or.push([['company', 'ilike', wild(l.company.trim())]]);
     if (dom) or.push([['email', 'ilike', '%@' + wild(dom)]]);
-    if (or.length) X.query('leads', [['lead_id', 'neq', l.lead_id]], { or, size: 20, order: ['emails_sent', false] }).then(r => {
+    const nk = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), words = String(l.company || '').split(/[^A-Za-z0-9]+/).filter(Boolean);      // "ABC Pvt. Ltd." and "ABC Pvt Ltd" are one name
+    const loose = nk(l.company).length > 3 ? X.query('leads', [['lead_id', 'neq', l.lead_id], ['company', 'ilike', words.join('%') + '%']], { size: 200 }).then(r => r.rows.filter(x => nk(x.company) === nk(l.company))).catch(() => []) : Promise.resolve([]);
+    if (or.length) Promise.all([X.query('leads', [['lead_id', 'neq', l.lead_id]], { or, size: 20, order: ['emails_sent', false] }), loose]).then(([r, more]) => {
+      if (r.count <= r.rows.length) { const has = new Set(r.rows.map(x => x.lead_id)), add = more.filter(x => !has.has(x.lead_id)); r = { count: r.count + add.length, rows: r.rows.concat(add).slice(0, 20) }; }
       if (gone() || !r.count) return; const low = s => String(s || '').trim().toLowerCase();
       const same = r.rows.filter(x => (l.email && low(x.email) === low(l.email)) || (l.phone && x.phone && String(x.phone).replace(/\D/g, '').slice(-10) === String(l.phone).replace(/\D/g, '').slice(-10) && low(x.company) === low(l.company)));
       $('#dupMark').innerHTML = same.length ? '<span class="badge lost">possible duplicate</span>' : `<span class="badge st">${H.fmtN(r.count)} more at this company</span>`;
@@ -172,9 +186,9 @@
       $('#sameHost').onclick = e => { const tr = e.target.closest('tr[data-lead]'); if (tr && !e.target.closest('a')) location.hash = '#/lead/' + encodeURIComponent(tr.dataset.lead); };
     }).catch(e => console.warn(e));
     // ---- demo logins and invoices of this lead
-    API.demoActivity().then(R => { R = (R || []).filter(r => r.lead_id === l.lead_id); if (gone() || !R.length) return; $('#demoCard').hidden = false;
-      $('#demoList').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Demo</th><th>Access until</th><th class="num">Visits</th><th class="num">Time</th></tr></thead><tbody>${R.map((r, i) => `<tr class="click" data-i="${i}"><td><b>${esc(r.demo)}</b><span class="sub">${esc(r.display_name || r.email)}${r.first_open ? ' · last opened ' + H.fmtDT(r.last_seen || r.first_open) : ' · not opened yet'}</span></td><td>${H.demoUntil(r)}</td><td class="num">${H.fmtN(r.visits)}</td><td class="num">${H.fmtMins(r.active_seconds)}</td></tr>`).join('')}</tbody></table></div>`;
-      $('#demoList').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) H.demoDetail(R[+tr.dataset.i]); }; }).catch(() => {});
+    X.local('demos').then(R => { R = (R || []).filter(r => r.lead_id === l.lead_id); if (gone() || !R.length) return; $('#demoCard').hidden = false;
+      $('#demoList').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Demo</th><th>Access until</th><th class="num">Visits</th><th class="num">Time</th></tr></thead><tbody>${R.map((r, i) => `<tr class="click" data-i="${i}"><td><b>${esc(r.demo)}</b><span class="sub">${esc(r.display_name || r.email)}${r.first_open ? ' · last opened ' + H.fmtDT(r.last_seen || r.first_open) : ' · not opened yet'}</span></td><td>${X.demoUntil(r)}</td><td class="num">${H.fmtN(r.visits)}</td><td class="num">${X.mins(r.active_seconds)}</td></tr>`).join('')}</tbody></table></div>`;
+      $('#demoList').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) X.demoPanel(R[+tr.dataset.i]); }; }).catch(() => {});
     if ($('#billList')) API.billingDocs(id).then(B => { if (gone()) return; $('#billList').innerHTML = B.length ? `<div class="tablewrap"><table><thead><tr><th>No.</th><th>Type</th><th>Date</th><th class="num">Total incl. GST</th><th>Status</th></tr></thead><tbody>${B.map(d => `<tr><td>${esc(d.doc_no || '')}</td><td>${d.doc_type === 'inv' ? 'Invoice' : 'Quotation'}</td><td>${H.fmtD(d.doc_date)}</td><td class="num">${H.inr(d.amount)}</td><td><span class="badge">${esc(d.status || '')}</span></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No invoices or quotations for this lead yet.</div>'; }).catch(e => { if (!gone()) $('#billList').innerHTML = `<div class="empty">Could not load: ${esc(e.message)}</div>`; });
   };
 })();

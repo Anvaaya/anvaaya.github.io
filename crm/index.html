@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261226-r2">
+<link rel="stylesheet" href="styles.css?v=20261226-r5">
 <link rel="stylesheet" href="schools.css?v=20261224-schools">
-<link rel="stylesheet" href="ds.css?v=20261226-r2">
+<link rel="stylesheet" href="ds.css?v=20261226-r5">
 </head>
 <body>
 <div id="mockbar" class="mockbar" hidden>Preview: a masked copy of the CRM data. Names, addresses and notes are replaced; nothing you do here is saved.</div>
@@ -29,7 +29,7 @@
     <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
     <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
     <p id="loginErr" class="err" role="alert"></p>
-    <p id="loginHint" class="muted small" hidden>Preview: any password. Sign in as <b>admin@example.com</b>, <b>member@example.com</b> (team member) or <b>readonly@example.com</b>.</p>
+    <p id="loginHint" class="muted small" hidden>Preview: any password. Sign in as <b>admin@example.com</b>, <b>member@example.com</b> (team member) or <b>readonly@example.com</b>. <b>sample@example.com</b> adds made-up partners, projects, invoices and deal values, because the live CRM has none yet.</p>
   </form>
 </section>
 
@@ -62,7 +62,7 @@
         <a href="#/lp" data-r="lp" id="navLp" hidden><i data-ic="rocket"></i><span>Launch + Partners</span></a></div></div>
       <div class="sgroup" data-g="finance" data-admin><button type="button" class="sgh" aria-expanded="true">Finance <i data-ic="down" data-s="14"></i></button><div class="sgl">
         <a href="#/revenue" data-r="revenue"><i data-ic="rupee"></i><span>Revenue</span></a>
-        <a href="../billing/"><i data-ic="doc"></i><span>Billing</span></a></div></div>
+        <a href="#/billing" data-r="billing"><i data-ic="doc"></i><span>Billing</span></a></div></div>
       <div class="sgroup" data-g="system" data-admin><button type="button" class="sgh" aria-expanded="true">System <i data-ic="down" data-s="14"></i></button><div class="sgl">
         <a href="#/status" data-r="status"><i data-ic="pulse"></i><span>Automation status</span></a></div></div>
     </nav>
@@ -85,13 +85,15 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js?v=20261223-nomfa"></script>
-<script src="x-metrics.js?v=20261226-r2"></script>
-<script src="x-core.js?v=20261226-r2"></script>
-<script src="x-pages.js?v=20261226-r2"></script>
-<script src="x-lead.js?v=20261226-r2"></script>
+<script src="x-metrics.js?v=20261226-r5"></script>
+<script src="x-core.js?v=20261226-r5"></script>
+<script src="x-pages.js?v=20261226-r5"></script>
+<script src="x-lead.js?v=20261226-r5"></script>
+<script src="x-ops.js?v=20261226-r5"></script>
+<script src="x-status.js?v=20261226-r5"></script>
 <!-- Launch + Partners console: add <script src="lp-admin.js"></script> here when it is released. It fills #navLp and the screen #/lp. -->
 <!-- Fuller Automation status panel: a script here may set window.CRM_STATUS_EXT = (box, ctx) => ... -->
-<script src="schools.js?v=20261224-schools"></script>
-<script src="app.js?v=20261226-r2"></script>
+<script src="schools.js?v=20261226-r5"></script>
+<script src="app.js?v=20261226-r5"></script>
 </body>
 </html>

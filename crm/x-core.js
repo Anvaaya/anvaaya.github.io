@@ -1,5 +1,5 @@
 /* Anvaaya CRM - redesign 2026-12: shell (sidebar, top bar, global search), one query layer, the records drawer
-   and the Automation status page. The screens themselves are in x-pages.js and x-lead.js.
+   The screens themselves are in x-pages.js, x-lead.js, x-ops.js and x-status.js.
    Works on the context app.js hands over after sign-in (window.CRMX.init). No data rules live here: every number
    comes from a definition in x-metrics.js. */
 (function () {
@@ -24,7 +24,7 @@
   X.icon = icon;
 
   // ------------------------------------------------------------------ one query layer (live = Supabase, preview = the snapshot)
-  const val = v => (v === '$today' ? H.todayIST() : v);
+  const val = v => { const m = typeof v === 'string' && /^\$today([+-]\d+)?$/.exec(v); return m ? (m[1] ? H.addDays(H.todayIST(), +m[1]) : H.todayIST()) : v; };      // $today, $today+60, $today-7
   const SEARCH_COLS = { leads: ['company', 'email', 'contact_person', 'lead_id', 'phone', 'city', 'website'] };
   const clean = s => String(s || '').replace(/[%,()*\\"']/g, ' ').trim();
   const orStr = g => { const one = ([c, op, v]) => (op === 'null' ? `${c}.is.null` : op === 'notnull' ? `${c}.not.is.null` : op === 'in' ? `${c}.in.(${v.map(x => '"' + x + '"').join(',')})` : `${c}.${op}.${val(v)}`); return g.map(x => x.length === 1 ? one(x[0]) : 'and(' + x.map(one).join(',') + ')').join(','); };
@@ -52,17 +52,32 @@
     leads: 'lead_id,company,contact_person,email,phone,city,region,industry,lead_source,stage,stage_manual,status,emails_sent,replies,bounces,next_followup,assigned_to,priority,qualification_score,mailbox,reply_at,created_at,updated_at',
     email_events: 'event_id,lead_id,kind,status,event_date,sent_at,mailbox,detail,leads(company,region,industry,lead_source)',
     activities: 'activity_id,lead_id,activity_date,channel,summary,response,next_action,created_by,leads(company)',
-    revenue: 'revenue_id,lead_id,project,mrr,total_billed,amount_received,outstanding,payment_status,invoice_date,renewal_date,leads(company)'
+    revenue: 'revenue_id,lead_id,project,mrr,total_billed,amount_received,outstanding,payment_status,invoice_date,renewal_date,leads(company)',
+    sync_changes: 'change_id,run_id,at,area,kind,is_new,record_id,lead_id,company,label,changes'
   };
-  const ORDER = { leads: ['updated_at', false], email_events: ['event_date', false], activities: ['activity_date', false], revenue: ['invoice_date', false] };
-  const PK = { leads: 'lead_id', email_events: 'event_id', activities: 'activity_id', revenue: 'revenue_id' };
+  const ORDER = { leads: ['updated_at', false], email_events: ['event_date', false], activities: ['activity_date', false], revenue: ['invoice_date', false], sync_changes: ['change_id', true] };
+  const PK = { leads: 'lead_id', email_events: 'event_id', activities: 'activity_id', revenue: 'revenue_id', sync_changes: 'change_id' };
+  /* LOCAL: small tables read in one go (partners, projects, demo logins, invoices). They are filtered, sorted and counted here with the
+     very same conditions; each loader (x-ops.js) returns plain rows, "leads" = the lead the row belongs to. */
+  const LOCAL = X.LOCAL = {}, LMEM = new Map();
+  X.local = t => { const c = LMEM.get(t); if (c && Date.now() - c.at < 60000) return c.p; const p = Promise.resolve().then(() => LOCAL[t].load()); LMEM.set(t, { at: Date.now(), p }); p.catch(() => { if (LMEM.get(t) && LMEM.get(t).p === p) LMEM.delete(t); }); return p; };
+  const pick = (R, o, k, SC, ord, size, page) => {                // search, order and page a list held in memory
+    if (SC) R = R.filter(SC);
+    const count = R.length; if (o.head) return { rows: [], count };
+    const [oc, asc] = ord, key = r => (typeof oc === 'function' ? oc(r) : oc.startsWith('leads.') ? (r.leads || {})[oc.slice(6)] : r[oc]);
+    return { count, rows: R.slice().sort((a, b) => { const x = key(a), y = key(b); if (x == null || y == null) return (x == null ? 1 : 0) - (y == null ? 1 : 0) || (a[k] < b[k] ? -1 : 1); const c = x < y ? -1 : x > y ? 1 : 0; return (asc ? c : -c) || (a[k] < b[k] ? -1 : 1); }).slice(page * size, page * size + size) }; };
   const LEAD_SEARCH = ['company', 'email', 'lead_id'];           // searching a list of emails / activities / projects looks at the lead they belong to
+  X.defLocal = (t, d) => { LOCAL[t] = d; ORDER[t] = d.order; PK[t] = d.pk; };
   let LEADMAP = null;
   const leadMap = D => LEADMAP || (LEADMAP = new Map(D.leads.map(l => [l.lead_id, l])));
   /* query(table, conditions, {cols, search, or, via, order:[col, asc], page, size, head}) -> {rows, count}
      or  = at least one of these groups of conditions; via = {t, f}: the lead has a row in t that meets f */
   async function query(t, f, o = {}) {
     const size = o.size || 50, page = o.page || 0, ord = o.order || ORDER[t], s = o.search ? clean(o.search) : '';
+    if (LOCAL[t]) {
+      let R = (await X.local(t)).filter(pred(f)); if (o.or) { const G = o.or.map(pred); R = R.filter(r => G.some(g => g(r))); }
+      const n = s.toLowerCase(); return pick(R, o, LOCAL[t].pk, s ? r => LOCAL[t].search.some(c => { const x = c.startsWith('leads.') ? (r.leads || {})[c.slice(6)] : r[c]; return x != null && String(x).toLowerCase().includes(n); }) : null, ord, size, page);
+    }
     if (H.API.mode !== 'live') {
       const D = H.API.raw, emb = t !== 'leads' && (s || f.some(c => c[0].startsWith('leads.')));
       let R = (emb ? D[t].map(r => ({ ...r, leads: leadMap(D).get(r.lead_id) || null })).filter(r => r.leads) : D[t]).filter(pred(f));
@@ -76,7 +91,7 @@
       if (t !== 'leads') R = R.map(r => ({ ...r, leads: leadMap(D).get(r.lead_id) || null }));
       return new Promise(ok => setTimeout(() => ok({ rows: R, count }), 30));
     }
-    let cols = o.cols || COLS[t];
+    let cols = o.cols || (t === 'leads' && X.hasDeal ? COLS.leads + ',deal_value' : COLS[t]);
     if (t !== 'leads' && (s || f.some(c => c[0].startsWith('leads.')))) cols = cols.replace('leads(', 'leads!inner(');      // a condition on the lead: only rows that have a lead
     if (o.via) cols += `,${o.via.t}!inner(${PK[o.via.t]})`;
     let q = H.SB.from(t).select(cols, { count: 'exact', head: !!o.head });
@@ -106,7 +121,7 @@
     const p = run.catch(e => { CACHE.delete(key); if (m.t !== 'leads') return null; throw e; });   // null = this login may not read that table
     CACHE.set(key, { at: Date.now(), p }); return p;
   }
-  Object.assign(X, { query, count, fetchAll, metric, parts, MET, pred, clearCache: () => CACHE.clear() });
+  Object.assign(X, { query, count, fetchAll, metric, parts, MET, pred, clearCache: () => { CACHE.clear(); LMEM.clear(); } });
 
   // ------------------------------------------------------------------ small UI helpers
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -114,7 +129,8 @@
   async function busy(btn, fn) { if (btn.disabled) return; btn.disabled = true; btn.classList.add('busy');
     try { return await fn(); } finally { btn.disabled = false; btn.classList.remove('busy'); } }
   document.addEventListener('input', e => { const f = e.target.closest && e.target.closest('.qform'), er = f && f.querySelector('.err'); if (er && er.textContent) er.textContent = ''; });      // a message goes away once the person types
-  const fmtV = (v, id) => (v == null ? '<span class="na" title="Not available for this login">n/a</span>' : id && MET[id] && MET[id].money ? H.inr(v) : H.fmtN(v));
+  const fmtV = (v, id) => (v == null ? '<span class="na" title="Not available for this login">n/a</span>' : id && MET[id] && MET[id].money ? H.inr(v) : id && MET[id] && MET[id].mins ? X.mins(v) : H.fmtN(v));
+  X.mins = sec => { sec = Number(sec) || 0; if (!sec) return '0 min'; const m = Math.round(sec / 60); return m < 1 ? '<1 min' : m < 60 ? m + ' min' : H.fmtN(Math.floor(m / 60)) + ' h ' + (m % 60) + ' min'; };
   function csv(name, head, rows) {
     const q = v => { v = v == null ? '' : String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     const blob = new Blob(['\ufeff' + [head.map(q).join(','), ...rows.map(r => r.map(q).join(','))].join('\r\n')], { type: 'text/csv' });
@@ -127,7 +143,7 @@
 
   // ------------------------------------------------------------------ records drawer: the list behind any number
   const coCell = r => H.esc((r.leads && r.leads.company) || r.lead_id || 'No lead linked');
-  const VIEW = {      // head: [heading, column to sort by or null, number?]; filters: [column, label, values]
+  const VIEW = X.VIEW = {      // head: [heading, column to sort by or null, number?]; filters: [column, label, values]
     leads: { head: [['Lead', 'company'], ['Stage', null], ['Status', 'status'], ['Region', 'region'], ['Industry', 'industry'], ['Emails', 'emails_sent', 1], ['Replies', 'replies', 1], ['Follow-up', 'next_followup']],
       filters: () => [['stage', 'Stage', H.STAGES], ['region', 'Region', M.regions], ['priority', 'Priority', ['High', 'Medium', 'Low']]],
       row: r => `<tr class="click" data-lead="${H.esc(r.lead_id)}"><td><a class="rowlink" href="#/lead/${encodeURIComponent(r.lead_id)}"><b>${H.esc(r.company || '(no name)')}</b></a><span class="sub">${H.esc(r.lead_id)}${r.contact_person ? ' · ' + H.esc(r.contact_person) : ''}</span></td><td>${H.stageBadge(r.stage)}</td><td>${H.esc(r.status || '')}</td><td>${H.esc(r.region || '')}</td><td>${H.esc(r.industry || '')}</td><td class="num">${H.fmtN(r.emails_sent)}</td><td class="num">${H.fmtN(r.replies)}</td><td>${H.fuCell(r.next_followup)}</td></tr>`,
@@ -142,20 +158,25 @@
       row: r => `<tr class="click" data-lead="${H.esc(r.lead_id)}"><td class="nw">${H.fmtD(r.activity_date)}</td><td>${H.esc(r.channel)}</td><td><a class="rowlink" href="#/lead/${encodeURIComponent(r.lead_id)}"><b>${coCell(r)}</b></a><span class="sub">${H.esc(r.lead_id)}</span></td><td class="wrap">${H.esc(r.summary || '')}</td><td class="wrap">${H.esc(r.response || '')}</td></tr>`,
       csv: [['Date', 'Channel', 'Lead ID', 'Company', 'Summary', 'Response'], r => [r.activity_date, r.channel, r.lead_id, r.leads && r.leads.company, r.summary, r.response]] },
     revenue: { head: [['Customer', null], ['Project', 'project'], ['MRR', 'mrr', 1], ['Billed', 'total_billed', 1], ['Outstanding', 'outstanding', 1], ['Payment', 'payment_status'], ['Renewal', 'renewal_date']],
-      filters: () => [],
-      row: r => `<tr class="click" data-lead="${H.esc(r.lead_id)}"><td><a class="rowlink" href="#/lead/${encodeURIComponent(r.lead_id)}"><b>${coCell(r)}</b></a></td><td>${H.esc(r.project)}</td><td class="num">${H.inr(r.mrr)}</td><td class="num">${H.inr(r.total_billed)}</td><td class="num">${H.inr(r.outstanding)}</td><td>${H.esc(r.payment_status || '')}</td><td>${H.fmtD(r.renewal_date)}</td></tr>`,
+      filters: () => [['payment_status', 'Payment', H.PAY_STATUS]],
+      row: r => `<tr class="click" data-open="revenue" data-id="${H.esc(r.revenue_id)}"><td><b>${coCell(r)}</b><span class="sub">${H.esc(r.lead_id)}</span></td><td>${H.esc(r.project)}</td><td class="num">${H.inr(r.mrr)}</td><td class="num">${H.inr(r.total_billed)}</td><td class="num">${H.inr(r.outstanding)}</td><td>${H.esc(r.payment_status || '')}</td><td>${H.fmtD(r.renewal_date)}</td></tr>`,
       csv: [['Lead ID', 'Company', 'Project', 'MRR', 'Billed', 'Received', 'Outstanding', 'Payment', 'Invoice date', 'Renewal date'], r => [r.lead_id, r.leads && r.leads.company, r.project, r.mrr, r.total_billed, r.amount_received, r.outstanding, r.payment_status, r.invoice_date, r.renewal_date]] }
   };
+  X.coCell = coCell;
+  VIEW.deals = { ...VIEW.leads, head: [['Lead', 'company'], ['Stage', null], ['Deal value', 'deal_value', 1], ['Region', 'region'], ['Industry', 'industry'], ['Follow-up', 'next_followup']],
+    row: r => `<tr class="click" data-lead="${H.esc(r.lead_id)}"><td><a class="rowlink" href="#/lead/${encodeURIComponent(r.lead_id)}"><b>${H.esc(r.company || '(no name)')}</b></a><span class="sub">${H.esc(r.lead_id)}${r.contact_person ? ' · ' + H.esc(r.contact_person) : ''}</span></td><td>${H.stageBadge(r.stage)}</td><td class="num"><b>${H.inr(r.deal_value)}</b></td><td>${H.esc(r.region || '')}</td><td>${H.esc(r.industry || '')}</td><td>${H.fuCell(r.next_followup)}</td></tr>`,
+    csv: [VIEW.leads.csv[0].concat('Expected deal value'), r => VIEW.leads.csv[1](r).concat(r.deal_value)] };
   const KIND = { E1: 'Email 1', E2: 'Email 2', E3: 'Email 3', personal: 'Personal email', reply: 'Reply', auto_reply: 'Automatic reply', bounce: 'Bounce notice' };
   X.KIND = KIND; X.MAILBOXES = [];
   let drawerSeq = 0, drawerBack = null;
   /* openRecords({title, def, t, f, or, via, expect, money}): expect = the number that was clicked; the drawer shows its own count beside it */
   function openRecords(o) {
+    if (o.deal) o = { ...o, t0: 'deals' };
     closeDrawer(); drawerBack = document.activeElement;
-    const my = ++drawerSeq, V = VIEW[o.t], st = { page: 0, search: '', order: null, flt: {} }, F = V.filters().filter(([c, , vals]) => vals.length > 1 && !o.f.some(x => x[0] === c && x[1] === 'eq') && !(c === 'status' && o.t === 'email_events' && o.f.some(x => x[0] === 'kind' && x[1] === 'eq' && /reply/.test(x[2]))));
+    const my = ++drawerSeq, V = VIEW[o.t0 || o.t], st = { page: 0, search: '', order: null, flt: {} }, F = V.filters().filter(([c, , vals]) => vals.length > 1 && !o.f.some(x => x[0] === c && x[1] === 'eq') && !(c === 'status' && o.t === 'email_events' && o.f.some(x => x[0] === 'kind' && x[1] === 'eq' && /reply/.test(x[2]))));
     const d = el(`<div class="drawer-wrap" id="drawer"><div class="drawer-bg" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${H.esc(o.title)}">
       <header><div><h2>${H.esc(o.title)} <span class="dcount" id="drTotal"></span></h2><p class="muted small">${H.esc(o.def || '')}</p></div><button class="btn ghost sm" type="button" data-close aria-label="Close">${icon('x')}</button></header>
-      <div class="drawer-tools"><input type="search" id="drQ" placeholder="${o.t === 'leads' ? 'Search this list' : 'Search by company, address or Lead ID'}" aria-label="Search in this list">
+      <div class="drawer-tools"><input type="search" id="drQ" placeholder="${o.t === 'leads' || LOCAL[o.t] ? 'Search this list' : 'Search by company, address or Lead ID'}" aria-label="Search in this list">
         ${F.map(([c, l, vals]) => `<select data-flt="${c}" aria-label="${l}">${H.opt(vals, '', l + ': all')}</select>`).join('')}
         <span id="drCount" class="small muted" aria-live="polite"></span><span class="grow"></span>${H.ME.admin ? `<button class="btn sm" type="button" id="drCsv">${icon('dl', 15)} Export</button>` : ''}</div>
       <div class="tablewrap drawer-body"><table><thead><tr id="drHead"></tr></thead><tbody id="drBody"><tr><td colspan="${V.head.length}" class="loading">Loading...</td></tr></tbody></table></div>
@@ -168,37 +189,50 @@
     const load = async () => {
       const tk = st.tk = (st.tk || 0) + 1; heads();
       try {
-        const r = await query(o.t, conds(), { or: o.or, via: o.via, search: st.search, page: st.page, size: 50, order: st.order || undefined });
+        const r = await query(o.t, conds(), { or: o.or, via: o.via, search: st.search || o.search, page: st.page, size: 50, order: st.order || undefined });
+        if (o.sum && st.sum == null) { const a = await fetchAll(o.t, o.f, { or: o.or, via: o.via, search: o.search }); st.sum = a.rows.reduce((n, x) => n + (+x[o.sum] || 0), 0); $('#drTotal').dataset.drsum = st.sum; }      // the list adds itself up; it does not repeat the figure that was clicked
         if (my !== drawerSeq || tk !== st.tk) return;
         $('#drBody').innerHTML = r.rows.length ? r.rows.map(V.row).join('') : `<tr><td colspan="${V.head.length}" class="empty">${filtered() ? 'Nothing in this list matches the search or filter.' : 'No records.'}</td></tr>`;
         const pages = Math.max(1, Math.ceil(r.count / 50));
         if (!filtered()) { $('#drTotal').textContent = H.fmtN(r.count); $('#drTotal').dataset.drcount = r.count; }
-        $('#drCount').innerHTML = filtered() ? `<b>${H.fmtN(r.count)}</b> matching` : !o.money && o.expect != null && o.expect !== r.count ? `<span class="warn">The figure you clicked was ${H.fmtN(o.expect)}; the data has changed since.</span>` : o.money && o.expect != null ? `Total ${H.inr(o.expect)}` : '';
+        $('#drCount').innerHTML = filtered() ? `<b>${H.fmtN(r.count)}</b> matching` : !o.money && o.expect != null && o.expect !== r.count ? `<span class="warn">The figure you clicked was ${H.fmtN(o.expect)}; the data has changed since.</span>` : o.money && st.sum != null ? `Total <b>${fmtV(st.sum, o.mid)}</b>${Math.abs(st.sum - o.expect) > .5 ? ` <span class="warn">The figure you clicked was ${fmtV(o.expect, o.mid)}; the data has changed since.</span>` : ''}` : '';
         $('#drPage').textContent = `Page ${st.page + 1} of ${H.fmtN(pages)}`; $('#drPrev').disabled = st.page === 0; $('#drNext').disabled = st.page >= pages - 1;
       } catch (e) { if (my === drawerSeq) $('#drBody').innerHTML = `<tr><td colspan="${V.head.length}" class="empty">Could not load this list: ${H.esc(e.message)}</td></tr>`; }
     };
-    const sortBy = e => { const h = e.target.closest('th[data-sort]'); if (!h || (e.type === 'keydown' && e.key !== 'Enter')) return false; const cur = st.order || ORDER[o.t], c = h.dataset.sort; st.order = [c, cur[0] === c ? !cur[1] : !/(_date|sent|replies|mrr|billed|outstanding)$/.test(c)]; st.page = 0; load(); return true; };
+    const sortBy = e => { const h = e.target.closest('th[data-sort]'); if (!h || (e.type === 'keydown' && e.key !== 'Enter')) return false; const cur = st.order || ORDER[o.t], c = h.dataset.sort; st.order = [c, cur[0] === c ? !cur[1] : !/(_date|sent|replies|mrr|billed|outstanding|value|amount|visits|seconds|days_left|received|_seen)$/.test(c)]; st.page = 0; load(); return true; };
     d.addEventListener('click', e => {
       if (e.target.closest('[data-close]')) return closeDrawer();
       if (sortBy(e) || e.target.closest('a')) return;
+      const op = e.target.closest('tr[data-open]'); if (op) return X.openRow(op.dataset.open, op.dataset.id); const hr = e.target.closest('tr[data-href]'); if (hr) { location.hash = hr.dataset.href; return; }
       const tr = e.target.closest('tr[data-lead]'); if (tr && tr.dataset.lead) location.hash = '#/lead/' + encodeURIComponent(tr.dataset.lead);
     });
     $('#drQ').addEventListener('input', H.debounce(e => { st.search = e.target.value; st.page = 0; load(); }, 250));
     d.addEventListener('change', e => { const s = e.target.closest('select[data-flt]'); if (s) { st.flt[s.dataset.flt] = s.value; st.page = 0; load(); } });
     $('#drPrev').onclick = () => { st.page--; load(); }; $('#drNext').onclick = () => { st.page++; load(); };
     if ($('#drCsv')) $('#drCsv').onclick = e => busy(e.currentTarget, async () => {
-      const r = await fetchAll(o.t, conds(), { or: o.or, via: o.via, search: st.search, order: st.order || undefined, maxPages: 60 });
+      const r = await fetchAll(o.t, conds(), { or: o.or, via: o.via, search: st.search || o.search, order: st.order || undefined, maxPages: 60 });
       csv(o.title.replace(/[^\w]+/g, '_') + '.csv', V.csv[0], r.rows.map(V.csv[1]));
       H.toast(r.rows.length < r.count ? `Exported the first ${H.fmtN(r.rows.length)} of ${H.fmtN(r.count)}` : `Exported ${H.fmtN(r.rows.length)} rows`);
     }).catch(H.fail);
     d.addEventListener('keydown', e => { if (e.key === 'Escape') return closeDrawer(); sortBy(e);
-      if (e.key === 'Tab') { const L = Array.from(d.querySelectorAll('button,input,select,a[href],[tabindex="0"]')).filter(x => !x.disabled && x.offsetParent); if (!L.length) return; if (e.shiftKey && document.activeElement === L[0]) { e.preventDefault(); L[L.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === L[L.length - 1]) { e.preventDefault(); L[0].focus(); } } });
+      trap(d, e); });
     $('#drQ').focus({ preventScroll: true });
     return load();
   }
   function closeDrawer() { drawerSeq++; const d = document.getElementById('drawer'); if (!d) return; d.remove(); document.body.classList.remove('drawer-open'); if (drawerBack && drawerBack.isConnected) drawerBack.focus({ preventScroll: true }); drawerBack = null; }
-  const openMetric = (id, extra, expect, titleExtra, viaExtra) => { const m = MET[id]; return openRecords({ title: m.label + (titleExtra ? ' - ' + titleExtra : ''), def: m.def, ...parts(id, extra, viaExtra), expect, money: !!m.money }); };
-  Object.assign(X, { openRecords, openMetric, closeDrawer });
+  const openMetric = (id, extra, expect, titleExtra, viaExtra) => { const m = MET[id]; return openRecords({ title: m.label + (titleExtra ? ' - ' + titleExtra : ''), def: m.def, ...parts(id, extra, viaExtra), expect, money: !!m.sum, deal: !!m.deal, sum: m.sum, mid: id }); };
+  /* openPanel: one record in full, in the same side panel the lists use */
+  function openPanel({ title, sub, body, actions, tag }) {
+    closeDrawer(); drawerBack = document.activeElement;
+    const d = el(`<div class="drawer-wrap" id="drawer"><div class="drawer-bg" data-close></div><aside class="drawer panel" role="dialog" aria-modal="true" aria-label="${H.esc(title)}"><header><div><h2>${H.esc(title)} ${tag || ''}</h2><p class="muted small">${sub || ''}</p></div><div class="phx">${actions || ''}<button class="btn ghost sm" type="button" data-close aria-label="Close">${icon('x')}</button></div></header><div class="panel-body">${body}</div></aside></div>`);
+    document.body.appendChild(d); document.body.classList.add('drawer-open');
+    d.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); trap(d, e); });
+    d.querySelector('button[data-close]').focus({ preventScroll: true }); return d;
+  }
+  const trap = (d, e) => { if (e.key !== 'Tab') return; const L = Array.from(d.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]')).filter(x => !x.disabled && x.offsetParent); if (!L.length) return; if (e.shiftKey && document.activeElement === L[0]) { e.preventDefault(); L[L.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === L[L.length - 1]) { e.preventDefault(); L[0].focus(); } };
+  X.openRow = (t, id) => LOCAL[t].open(id);                       // each table says how one of its records opens (x-ops.js)
+  Object.assign(X, { openRecords, openMetric, openPanel, closeDrawer });
   /* One listener for the whole page area (added once, never per screen): anything with data-m opens the list behind it.
      data-x = extra conditions, data-vx = extra conditions on the linked emails, data-n = the number shown, data-t = words for the title. */
   function metricClicks(root) {
@@ -210,14 +244,14 @@
   }
 
   // ------------------------------------------------------------------ shell: sidebar, top bar, global search
-  const TITLES = { dashboard: 'Dashboard', analytics: 'Analytics', leads: 'Leads', lead: 'Lead', pipeline: 'Pipeline', partners: 'Partnerships', demos: 'Demos', schools: 'Schools Software', revenue: 'Revenue', status: 'Automation status', lp: 'Launch + Partners' };
-  const GROUPS = { dashboard: 'Overview', analytics: 'Overview', leads: 'Sales', lead: 'Sales', pipeline: 'Sales', partners: 'Growth', demos: 'Growth', schools: 'Growth', lp: 'Growth', revenue: 'Finance', status: 'System' };
+  const TITLES = { dashboard: 'Dashboard', analytics: 'Analytics', leads: 'Leads', lead: 'Lead', pipeline: 'Pipeline', partners: 'Partnerships', demos: 'Demos', schools: 'Schools Software', revenue: 'Revenue', billing: 'Billing', status: 'Automation status', lp: 'Launch + Partners' };
+  const GROUPS = { dashboard: 'Overview', analytics: 'Overview', leads: 'Sales', lead: 'Sales', pipeline: 'Sales', partners: 'Growth', demos: 'Growth', schools: 'Growth', lp: 'Growth', revenue: 'Finance', billing: 'Finance', status: 'System' };
   function crumbs(r, last) {                                  // Sales > Leads > the lead's name
     const c = document.getElementById('crumbs'); if (!c) return;
-    c.innerHTML = `<span class="cg">${H.esc(GROUPS[r] || '')}</span>` + (r === 'lead' ? `<a href="${H.esc(X.lastLeads || '#/leads')}">Leads</a><b>${H.esc(last || '')}</b>` : `<b>${H.esc(TITLES[r] || '')}</b>`);
+    c.innerHTML = `<span class="cg">${H.esc(GROUPS[r] || '')}</span>` + (r === 'lead' ? `<a href="${H.esc(X.lastLeads || '#/leads')}">Leads</a><b>${H.esc(last || '')}</b>` : last ? `<a href="#/${r}">${H.esc(TITLES[r])}</a><b>${H.esc(last)}</b>` : `<b>${H.esc(TITLES[r] || '')}</b>`);
   }
   X.crumbs = crumbs;
-  X.gate = r => ((r === 'revenue' && !H.ME.admin) ? 'Revenue is not available for this login.' : r === 'status' && !H.ME.admin ? 'Automation status is not available for this login.' : null);
+  X.gate = r => (((r === 'revenue' || r === 'billing') && !H.ME.admin) ? TITLES[r] + ' is not available for this login.' : r === 'status' && !H.ME.admin ? 'Automation status is not available for this login.' : null);
   let navArea = '';
   X.onRoute = r => {
     if (navArea !== r) { window.scrollTo(0, 0); navArea = r; }
@@ -258,8 +292,8 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !um.hidden) { menu(false); ub.focus(); } });
     metricClicks(H.view());
     // global search: leads by name, address, contact, phone, city, website, ID; screens; partners and demo logins
-    let OTHER = null; const others = () => OTHER || (OTHER = Promise.all([H.API.partners().catch(() => []), H.API.demoActivity().catch(() => [])]).then(([P, D]) => [
-      ...P.map(p => ({ k: 'Partner', n: p.partner_name, s: [p.partner_id, p.organisation, p.status].filter(Boolean).join(' · '), h: '#/partners' })), ...D.map(d => ({ k: 'Demo', n: d.demo, s: [d.display_name, d.company, d.email].filter(Boolean).join(' · '), h: '#/demos' }))]));
+    let OTHER = null; const others = () => OTHER || (OTHER = Promise.all([H.API.partners().catch(() => []), X.local('demos').catch(() => [])]).then(([P, D]) => [
+      ...P.map(p => ({ k: 'Partner', n: p.partner_name, s: [p.partner_id, p.organisation, p.status].filter(Boolean).join(' · '), h: '#/partners/' + encodeURIComponent(p.partner_id) })), ...D.map(d => ({ k: 'Demo', n: d.demo, s: [d.display_name, d.company, d.email].filter(Boolean).join(' · '), h: '#/demos' }))]));
     X.resetSearch = () => { OTHER = null; };
     const inp = document.getElementById('gsearch'), box = document.getElementById('gsResults'); let seq = 0, cur = -1;
     const items = () => Array.from(box.querySelectorAll('a'));
@@ -312,34 +346,30 @@
   }
   Object.assign(X, { lastTouch, moveStage });
 
-  // ------------------------------------------------------------------ Automation status (mount point for a fuller panel later)
-  X.pages.status = async tok => {
-    const v = H.view();
-    let runs = [];
-    try { runs = H.API.mode === 'live' ? ((await H.SB.from('sync_runs').select('run_id,started_at,finished_at,ok,message,counts').order('run_id', { ascending: false }).limit(20)).data || []) : (H.API.raw.sync_runs || []).slice(0, 20); } catch (e) { runs = []; }
-    if (H.stale(tok)) return;
-    const last = runs[0], mins = last ? Math.round((Date.now() - new Date(last.finished_at || last.started_at)) / 60000) : null;
-    v.innerHTML = `<div class="phead"><div><h1>Automation status</h1><p class="muted">What keeps the CRM up to date, and when it last ran.</p></div></div>
-      <div class="tiles"><div class="tile ${last ? (last.ok && mins < 90 ? 'good' : 'alert') : ''}"><div class="tl">CRM sync</div><div class="tv">${last ? (last.ok ? (mins < 90 ? 'Running' : 'Late') : 'Failed') : 'n/a'}</div><div class="ts">${last ? 'Last run ' + H.fmtDT(last.finished_at || last.started_at) + (mins != null ? ` (${mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' h'} ago)` : '') : 'The run history is not available for this login.'}</div></div></div>
-      <section class="card"><h2>Recent sync runs</h2>${runs.length ? `<div class="tablewrap"><table><thead><tr><th>Started</th><th>Result</th><th class="num">Leads changed</th><th class="num">Emails changed</th><th class="num">Seconds</th></tr></thead><tbody>${runs.map(r => { const c = r.counts || {};
-        return `<tr><td class="nw">${H.fmtDT(r.started_at)}</td><td>${r.ok ? '<span class="badge won">ok</span>' : '<span class="badge lost">failed</span>'} ${H.esc(r.ok ? '' : r.message || '')}</td><td class="num">${H.fmtN(c.leads_changed)}</td><td class="num">${H.fmtN(c.events_sent)}</td><td class="num">${H.fmtN(c.seconds)}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="empty">No run history to show.</div>'}</section>
-      <div id="statusExt"></div>`;
-    if (window.CRM_STATUS_EXT) Promise.resolve(window.CRM_STATUS_EXT(document.getElementById('statusExt'), { sb: H.SB, me: H.ME, mock: H.API.mode !== 'live', esc: H.esc, fmtDT: H.fmtDT, fmtN: H.fmtN })).catch(e => console.warn(e));   // mount point for a fuller panel
-  };
   // shown for a moment while the Launch + Partners console loads, or when it is not installed
-  let extDone = false;
-  X.pages.lp = async () => { H.view().innerHTML = extDone ? '<div class="card empty">Launch + Partners is not available for this login.</div>' : '<div class="loading">Loading...</div>'; };
+  let extDone = false, extKeys = [], extRun = null;
+  const noConsole = X.pages.lp = async () => { H.view().innerHTML = extDone ? '<div class="card empty">Launch + Partners is not available for this login.</div>' : '<div class="loading">Loading...</div>'; };
+
+  // ------------------------------------------------------------------ is the deal-value column there yet?
+  /* The column is added to the database separately. Until then every screen works without it and nothing about value is shown. */
+  let dealAsk = null;
+  X.dealReady = () => dealAsk || (dealAsk = (async () => {
+    if (H.API.mode !== 'live') return (X.hasDeal = 'deal_value' in (H.API.raw.leads[0] || {}));
+    const r = await H.SB.from('leads').select('deal_value').limit(1); if (r.error && r.error.code !== '42703') dealAsk = null;      // any other fault: ask again on the next screen
+    return (X.hasDeal = !r.error); })().catch(() => { dealAsk = null; return false; }));
 
   // ------------------------------------------------------------------ start
   X.init = ctx => {
-    H = X.H = ctx; CACHE.clear(); LEADMAP = null;
+    H = X.H = ctx; X.clearCache(); LEADMAP = null; X.hasDeal = false; dealAsk = null;
     shell(); if (X.resetSearch) X.resetSearch();
     H.API.dims().then(D => { X.MAILBOXES = D.filter(d => d.dim === 'mailbox' && d.value !== '(blank)').map(d => d.value).sort(); }).catch(() => {});
     // any saved change makes the remembered numbers out of date, whichever screen saved it
-    for (const k of ['updateLead', 'saveActivity', 'deleteActivity', 'saveRevenue', 'deleteRevenue']) { const f = H.API[k]; H.API[k] = async (...a) => { const r = await f(...a); CACHE.clear(); if (X.dropAnalytics) X.dropAnalytics(); return r; }; }
+    for (const k of ['updateLead', 'saveActivity', 'deleteActivity', 'saveRevenue', 'deleteRevenue', 'savePartner']) { const f = H.API[k]; H.API[k] = async (...a) => { if (k === 'updateLead' && !H.ME.admin && Object.keys(a[1] || {}).some(c => !['stage', 'stage_manual', 'notes', 'next_followup'].includes(c))) throw new Error('This login may change only the stage, the notes and the follow-up date.');      // the database refuses it as well
+      const r = await f(...a); X.clearCache(); if (X.resetSearch) X.resetSearch(); if (X.dropAnalytics) X.dropAnalytics(); return r; }; }
     // Launch + Partners console (lp-admin.js) and any later extension: same contract as before, screens are added to X.pages
-    extDone = !window.CRM_EXT_INIT;
+    extDone = !window.CRM_EXT_INIT; const mine = extRun = {};
+    extKeys.forEach(k => delete X.pages[k]); extKeys = []; X.pages.lp = noConsole; { const n = document.getElementById('navLp'); if (n) n.hidden = true; }      // the next person on this page starts without the last person's console
     if (window.CRM_EXT_INIT) Promise.resolve(window.CRM_EXT_INIT({ sb: H.SB, mock: H.API.mode !== 'live', me: H.ME, route: H.route, $: H.$, $$: H.$$, esc: H.esc, toast: H.toast, fail: H.fail, modal: H.modal, askConfirm: H.askConfirm, view: H.view, stale: H.stale, fmtD: H.fmtD, fmtDT: H.fmtDT, fmtN: H.fmtN, opt: H.opt }))
-      .then(x => { extDone = true; if (x && x.screens) Object.assign(X.pages, x.screens); if (/^#\/lp/.test(location.hash)) H.route(); }).catch(e => console.warn(e));
+      .then(x => { if (mine !== extRun) return; extDone = true; if (x && x.screens) { Object.assign(X.pages, x.screens); extKeys = Object.keys(x.screens); } if (/^#\/lp/.test(location.hash)) H.route(); }).catch(e => console.warn(e));
   };
 })();

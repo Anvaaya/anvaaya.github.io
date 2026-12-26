@@ -112,7 +112,8 @@
     const part = R.slice((ST.page - 1) * PAGE, ST.page * PAGE), c = k => R.filter(reached[k]).length;
     const K = [['', 'Institutions', R.length], ['sent', 'Emails sent', c('sent')], ['link', 'Link opened', c('link')], ['password', 'Password created', c('password')],
       ['demo', 'Demo opened', c('demo')], ['own', 'Own file loaded', c('own')], ['replied', 'Replied', c('replied')]];
-    $('#schKpis', v).innerHTML = K.map(([k, l, n]) => `<button type="button" class="kpi sch-kpi${ST.step === k && k ? ' on' : ''}" data-step="${k}" aria-pressed="${ST.step === k && !!k}"><div class="v">${fmtN(n)}</div><div class="l">${l}</div></button>`).join('');
+    const T0 = R.length, pctOf = (a, b) => (100 * a / b).toFixed(a && a / b < 0.0995 ? 1 : 0) + '%';
+    $('#schKpis', v).innerHTML = K.map(([k, l, n]) => `<button type="button" class="tile sch-kpi${ST.step === k && k ? ' on' : ''}" data-step="${k}" aria-pressed="${ST.step === k && !!k}"><span class="tl">${l}</span><span class="tv">${fmtN(n)}</span><span class="ts">${k ? (T0 ? pctOf(n, T0) + ' of the list' : '') : 'in the list below'}</span></button>`).join('');
     $('#schHead', v).innerHTML = COLS.map(([k, l, n]) => `<th class="sort ${n ? 'num ' : ''}${HIDE[k] || ''}" data-k="${k}" tabindex="0" role="columnheader" aria-sort="${ST.sort === k ? (ST.dir === 'desc' ? 'descending' : 'ascending') : 'none'}">${l}${ST.sort === k ? (ST.dir === 'desc' ? ' ▼' : ' ▲') : ''}</th>`).join('');
     $('#schBody', v).innerHTML = part.map(rowHtml).join('') || `<tr><td class="empty" colspan="${COLS.length}">${ROWS.length ? 'No institution matches these filters.' : 'No institutions have been loaded yet.'}</td></tr>`;
     $('#schCount', v).textContent = R.length === ROWS.length ? `${fmtN(R.length)} institutions` : `${fmtN(R.length)} of ${fmtN(ROWS.length)} institutions`;
@@ -135,9 +136,9 @@
   function shell() {
     const u = k => Array.from(new Set(ROWS.map(r => r[k]).filter(Boolean))).sort((a, b) => String(a).localeCompare(String(b)));
     B.view().innerHTML = `
-      <div class="head"><div><h1>${NAME}</h1><p class="muted small">Schools and colleges in the School demo campaign: who was written to, who opened the link and created a password, and what each one did in the demo. Kept apart from Leads; nothing here is counted on the other tabs.</p></div>
-        <div class="rowbtns"><button class="btn" id="schReload" type="button">Refresh</button><button class="btn primary" id="schCsv" type="button">Export CSV</button></div></div>
-      <div class="kpis sch-kpis" id="schKpis" aria-label="Counts for the rows shown; choose one to filter"></div>
+      <div class="phead"><div><h1>${NAME}</h1><p class="muted">Schools and colleges in the School demo campaign: who was written to, who opened the link and created a password, and what each one did in the demo. Kept apart from Leads; nothing here is counted on the other tabs.</p></div>
+        <div class="pact"><button class="btn" id="schReload" type="button">Refresh</button><button class="btn" id="schCsv" type="button">Export</button></div></div>
+      <div class="tiles t7" id="schKpis" aria-label="Counts for the rows shown; choose one to filter"></div>
       <div class="sch-filters" role="search">
         <label class="sch-q"><span class="sch-lab">Search</span><input id="schQ" type="search" placeholder="Name, city, principal or email" value="${esc(ST.q)}" autocomplete="off"></label>
         <label><span class="sch-lab">Type</span><select id="schType">${opt(u('inst_type'), ST.type, 'All types')}</select></label>
@@ -178,14 +179,14 @@
     return esc(j.f || '') + (j.kb != null ? ` <span class="muted">(${fmtN(j.kb)} KB)</span>` : '') + (j.rej ? ` <span class="badge lost">Not read: ${esc(j.rej)}</span>` : '');
   }
   async function detail(r, from) {
-    const m = document.createElement('div'); m.className = 'modal sch-modal'; const d = daysLeft(r);
-    const step = (l, v) => `<div class="kpi"><div class="v sch-v">${v || '-'}</div><div class="l">${l}</div></div>`;
+    const m = document.createElement('div'); m.className = 'modal sch-modal sidep'; const d = daysLeft(r);
+    const step = (l, v) => `<div><span class="ok">${l}</span><span class="ov-v">${v || '-'}</span></div>`;
     m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-labelledby="schT">
       <div class="sch-mhead"><div><h2 id="schT">${esc(r.institution)}</h2>
         <p class="small muted">${esc([r.category || r.inst_type, r.board_university, [r.city, r.state].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</p>
         <p class="small muted sch-mail">${esc((r.contact_name || 'Principal') + (r.contact_title && r.contact_name ? ', ' + r.contact_title : ''))} · ${esc(r.email)}${r.website && /^https?:\/\//i.test(r.website) ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer">website</a>` : ''}</p></div>
-        <button class="btn" type="button" data-close>Close</button></div>
-      <div class="kpis sch-steps">${step('Status', `<span class="badge ${STEP_CLASS[r._step]}">${esc(STEP_LABEL[r._step])}</span>`)}${step('Email sent', fmtDT(r.sent_at) || (r.e1_planned ? 'Booked ' + fmtD(r.e1_planned) : ''))}
+        <button class="btn ghost sm" type="button" data-close aria-label="Close">Close</button></div>
+      <div class="ov ov3 sch-steps">${step('Status', `<span class="badge ${STEP_CLASS[r._step]}">${esc(STEP_LABEL[r._step])}</span>`)}${step('Email sent', fmtDT(r.sent_at) || (r.e1_planned ? 'Booked ' + fmtD(r.e1_planned) : ''))}
         ${step('Link opened', r.link_opened_at ? fmtDT(r.link_opened_at) + (num(r.link_opens) > 1 ? ` (${fmtN(r.link_opens)}x)` : '') : '')}${step('Password created', fmtDT(r.password_created_at))}
         ${step('Demo first opened', fmtDT(r.demo_opened_at))}${step('Last seen', fmtDT(r.last_seen))}${step('Access left', d == null ? '' : d <= 0 ? 'Ended' : d + (d === 1 ? ' day' : ' days'))}
         ${step('Sign-ins', fmtN(r.signins))}${step('Visits', fmtN(r.visits))}${step('Time in demo', fmtMins(r.active_seconds))}${step('Actions', fmtN(r.actions))}
@@ -207,9 +208,9 @@
       const sig = (A.signins || []).map(s => `<tr><td>${fmtDT(s.at)}</td><td>${esc(s.device || '')}</td></tr>`).join('');
       const ses = (A.visits || []).map(s => `<tr><td class="num">${vn[s.id]}</td><td>${fmtDT(s.started)}</td><td>${fmtDT(s.last)}</td><td class="num">${fmtMins(s.active_seconds)}</td><td class="num">${fmtN(s.events)}</td><td class="hide-sm">${esc(s.device || '')}</td></tr>`).join('');
       const evs = (A.events || []).map(e => `<tr${e.kind === 'error' ? ' class="sch-err"' : ''}><td class="sch-when">${fmtD(e.at)} ${fmtT(e.at)}</td><td class="num hide-sm">${vn[e.visit] || ''}</td><td>${esc(KIND[e.kind] || e.kind)}</td><td class="sch-what">${describe(e)}</td></tr>`).join('');
-      box.innerHTML = `<h3 class="sub3">Sign-ins <span class="small muted">${fmtN((A.signins || []).length)}</span></h3>${sig ? `<div class="tablewrap sch-scroll sch-short"><table><thead><tr><th>When</th><th>Device</th></tr></thead><tbody>${sig}</tbody></table></div>` : `<div class="empty">${r.password_created_at ? 'No sign-in recorded after the password was created.' : 'No password created yet.'}</div>`}
-        <h3 class="sub3">Visits to the demo <span class="small muted">${fmtN((A.visits || []).length)}</span></h3>${ses ? `<div class="tablewrap sch-scroll sch-short"><table><thead><tr><th class="num">Visit</th><th>Started</th><th>Last activity</th><th class="num">Active time</th><th class="num">Steps</th><th class="hide-sm">Device</th></tr></thead><tbody>${ses}</tbody></table></div>` : '<div class="empty">The demo has not been opened yet.</div>'}
-        <h3 class="sub3">Everything they did <span class="small muted">${fmtN((A.events || []).length)} steps${(A.events || []).length >= 2000 ? ' (latest 2,000)' : ''}</span></h3>
+      box.innerHTML = `<h3 class="ph3">Sign-ins <span class="small muted">${fmtN((A.signins || []).length)}</span></h3>${sig ? `<div class="tablewrap sch-scroll sch-short"><table><thead><tr><th>When</th><th>Device</th></tr></thead><tbody>${sig}</tbody></table></div>` : `<div class="empty">${r.password_created_at ? 'No sign-in recorded after the password was created.' : 'No password created yet.'}</div>`}
+        <h3 class="ph3">Visits to the demo <span class="small muted">${fmtN((A.visits || []).length)}</span></h3>${ses ? `<div class="tablewrap sch-scroll sch-short"><table><thead><tr><th class="num">Visit</th><th>Started</th><th>Last activity</th><th class="num">Active time</th><th class="num">Steps</th><th class="hide-sm">Device</th></tr></thead><tbody>${ses}</tbody></table></div>` : '<div class="empty">The demo has not been opened yet.</div>'}
+        <h3 class="ph3">Everything they did <span class="small muted">${fmtN((A.events || []).length)} steps${(A.events || []).length >= 2000 ? ' (latest 2,000)' : ''}</span></h3>
         ${evs ? `<div class="tablewrap sch-scroll" tabindex="0" role="region" aria-label="Activity timeline"><table><thead><tr><th>When</th><th class="num hide-sm">Visit</th><th>Step</th><th>Screen, button or file</th></tr></thead><tbody>${evs}</tbody></table></div>` : '<div class="empty">Nothing recorded yet.</div>'}`;
     } catch (ex) { box.innerHTML = `<div class="empty sch-fail" role="alert">Could not load the activity: ${esc(ex.message || ex)}</div>`; }
   }

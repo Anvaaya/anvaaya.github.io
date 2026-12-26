@@ -227,9 +227,9 @@
     const api = {
       mode: 'mock',
       async session() { return signedIn ? { user: { email: me.email } } : null; },
-      async signIn(email, pw) { if (!email || !pw) throw new Error('Enter email and password'); signedIn = true; SS.setItem('anv-crm-mock', '1'); SS.setItem('anv-crm-mock-as', /^member@/i.test(email) ? 'member' : /^readonly@/i.test(email) ? 'readonly' : 'admin'); },
+      async signIn(email, pw) { if (!email || !pw) throw new Error('Enter email and password'); signedIn = true; SS.setItem('anv-crm-mock', '1'); SS.setItem('anv-crm-mock-as', /^member@/i.test(email) ? 'member' : /^readonly@/i.test(email) ? 'readonly' : /^sample@/i.test(email) ? 'sample' : 'admin'); },
       async signOut() { signedIn = false; SS.removeItem('anv-crm-mock'); },
-      async me() { const as = SS.getItem('anv-crm-mock-as'); return !signedIn ? null : as === 'member' ? { display_name: 'Team member', email: 'member@example.com', role: 'rep' }
+      async me() { const as = SS.getItem('anv-crm-mock-as'); if (D.sample) D.sample(as === 'sample'); return !signedIn ? null : as === 'member' ? { display_name: 'Team member', email: 'member@example.com', role: 'rep' }
         : as === 'readonly' ? { display_name: 'Read-only login', email: 'readonly@example.com', role: 'rep' } : me; },
       async kpi() {
         const L = D.leads, t = todayIST(), open = l => !['Won', 'Lost'].includes(l.stage);
@@ -321,6 +321,7 @@
           customers: new Set(R.map(r => r.lead_id)).size });
       },
       async saveRevenue(r) {
+        if (r.revenue_id) r = { ...D.revenue.find(z => z.revenue_id === r.revenue_id), ...r };      // a part update, as the database does it
         if (!r.lead_id || !lead(r.lead_id)) throw new Error('Pick a lead (Lead ID) that exists');
         if (!r.project) throw new Error('Project is required');
         const { leads: _l, ...row } = r;
@@ -394,7 +395,7 @@
   // The database lets in any signed-in user with an active row in profiles (is_crm_user()); demo-client logins have none.
   let SB = null;
 
-  const CTX = () => ({ get API() { return API; }, get REPS() { return REPS; }, ME, SB, CFG, STAGES, FUNNEL, STATUSES, CHANNELS, INDUSTRIES, SOURCES, SCORES, scoreOf, priorityOf, demoDetail, demoUntil, fmtMins, PAGE, LIST_COLS, $, $$, esc, num, fmtN, inr, pct,
+  const CTX = () => ({ get API() { return API; }, get REPS() { return REPS; }, ME, SB, CFG, STAGES, FUNNEL, STATUSES, CHANNELS, INDUSTRIES, SOURCES, SCORES, scoreOf, priorityOf, PARTNER_TYPES, PARTNER_STATUS, PAY_STATUS, PAGE, LIST_COLS, $, $$, esc, num, fmtN, inr, pct,
     todayIST, addDays, fmtD, fmtDT, opt, stageBadge, prBadge, fuCell, debounce, LS, SS, askConfirm, toast, fail, parseHash, qsOf, view, stale, modal,
     // a screen that is still loading may only rewrite its own address: if the person has already clicked another screen, that click wins
     setUrl: h => { const k = x => String(x).replace(/^#\/?/, '').split(/[/?]/)[0]; if (k(location.hash) === k(h)) setUrl(h); },
@@ -479,17 +480,17 @@
     const { parts, q } = parseHash();
     const X = window.CRMX || {};
     if (parts[0] === 'first100') { location.hash = '#/leads'; return; }
-    const known = ['partners', 'demos', 'revenue', 'schools'].concat(Object.keys(X.pages || {}));
+    const known = ['schools'].concat(Object.keys(X.pages || {}));
     const r = known.includes(parts[0]) ? parts[0] : 'dashboard', tok = ++routeToken;
     if (r !== parts[0]) setUrl('#/dashboard');
     if (X.onRoute) X.onRoute(r, parts, q);
     $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'lead' ? 'leads' : r)));
     view().onclick = null;
     view().innerHTML = '<div class="loading">Loading...</div>';
-    const screens = { partners: Partners, demos: Demos, revenue: Revenue, schools: t => (window.AnvSchools ? window.AnvSchools.screen(t) : X.pages.dashboard(t)) };
+    const screens = { schools: t => (window.AnvSchools ? window.AnvSchools.screen(t) : X.pages.dashboard(t)) };
     const no = X.gate && X.gate(r); if (no) { view().innerHTML = `<div class="card empty">${esc(no)}</div>`; return; }
     try { await ((X.pages && X.pages[r]) || screens[r])(tok, parts, q); }
-    catch (e) { if (tok === routeToken) view().innerHTML = `<div class="card empty">Could not load: ${esc(e.message)}</div>`; console.warn(e); }
+    catch (e) { if (tok === routeToken) { view().innerHTML = `<div class="card empty" role="alert"><p>${/statement timeout/i.test(e.message) ? 'The database took too long to answer.' : 'Could not load: ' + esc(e.message)}</p><p><button class="btn primary" id="tryAgain" type="button">Try again</button></p></div>`; $('#tryAgain').onclick = () => { if (X.clearCache) X.clearCache(); route(); }; } console.warn(e); }
   }
   const stale = tok => tok !== routeToken;
 
@@ -539,157 +540,5 @@
     const first = f.querySelector('input:not([readonly]),select,textarea'); if (first) first.focus();
     return f;
   }
-  const vals = (f, keys, numeric = []) => Object.fromEntries(keys.map(k => { const v = f.elements[k].value.trim(); return [k, v === '' ? (numeric.includes(k) ? 0 : null) : numeric.includes(k) ? Number(v) : v]; }));
-
-  // ------------------------------------------------------------------ Partnerships
-  async function Partners(tok) {
-    const P = await API.partners(); if (stale(tok)) return;
-    PARTNER_NAMES = P.map(p => p.partner_name);
-    view().innerHTML = `
-      <div class="head"><div><h1>Partnerships</h1><p class="muted small">Referral partners. "Referred" counts leads whose Referred-by is the partner.</p></div>
-        <button class="btn primary" id="addP" type="button">Add partner</button></div>
-      <div class="kpis"><div class="kpi"><div class="v">${P.length}</div><div class="l">Partners</div></div>
-        <div class="kpi"><div class="v">${P.filter(p => p.status === 'Active').length}</div><div class="l">Active</div></div>
-        <div class="kpi"><div class="v">${fmtN(P.reduce((a, p) => a + num(p.referred), 0))}</div><div class="l">Leads referred</div></div>
-        <div class="kpi"><div class="v">${inr(P.reduce((a, p) => a + num(p.revenue), 0))}</div><div class="l">Revenue from referrals</div></div></div>
-      <div class="tablewrap"><table><thead><tr><th>ID</th><th>Partner</th><th class="hide-sm">Type</th><th class="hide-sm">Owner</th><th class="hide-sm">Terms</th><th class="num">Referred</th><th class="num">Won</th><th class="num">Revenue</th><th>Status</th></tr></thead>
-      <tbody id="pbody">${P.map(p => `<tr class="click" data-id="${esc(p.partner_id)}"><td>${esc(p.partner_id)}</td><td>${esc(p.partner_name)}<span class="sub">${esc(p.organisation || '')}</span></td>
-        <td class="hide-sm">${esc(p.partner_type || '')}</td><td class="hide-sm">${esc(p.relationship_owner || '')}</td><td class="hide-sm">${esc(p.referral_terms || '')}</td>
-        <td class="num">${fmtN(p.referred)}</td><td class="num">${fmtN(p.won)}</td><td class="num">${inr(p.revenue)}</td><td><span class="badge">${esc(p.status)}</span></td></tr>`).join('') ||
-        '<tr><td class="empty" colspan="9">No partners yet.</td></tr>'}</tbody></table></div>`;
-    const edit = p => {
-      const isNew = !p;
-      p = p || { partner_id: 'P-' + String(P.length + 1).padStart(3, '0'), status: 'Prospect' };
-      modal(isNew ? 'Add partner' : 'Edit partner', `<div class="fields">
-        <label>Partner ID<input name="partner_id" required value="${esc(p.partner_id)}" ${isNew ? '' : 'readonly'}></label>
-        <label>Partner name<input name="partner_name" required value="${esc(p.partner_name || '')}"></label>
-        <label>Organisation<input name="organisation" value="${esc(p.organisation || '')}"></label>
-        <label>Type<select name="partner_type">${opt(PARTNER_TYPES, p.partner_type, '-')}</select></label>
-        <label>Contact<input name="contact" value="${esc(p.contact || '')}"></label>
-        <label>Relationship owner<select name="relationship_owner">${opt([...new Set([...REPS, p.relationship_owner].filter(Boolean))], p.relationship_owner, '-')}</select></label>
-        <label class="full">Referral terms<input name="referral_terms" value="${esc(p.referral_terms || '')}"></label>
-        <label>Status<select name="status">${opt(PARTNER_STATUS, p.status)}</select></label>
-        <label class="full">Notes<textarea name="notes">${esc(p.notes || '')}</textarea></label></div>`,
-      async f => { await API.savePartner(vals(f, ['partner_id', 'partner_name', 'organisation', 'partner_type', 'contact', 'relationship_owner', 'referral_terms', 'status', 'notes']), isNew); toast('Partner saved'); PARTNER_NAMES = null; route(); });
-    };
-    $('#addP').onclick = () => edit();
-    $('#pbody').onclick = e => { const tr = e.target.closest('tr[data-id]'); if (tr) edit(P.find(p => p.partner_id === tr.dataset.id)); };
-  }
-
-  // ------------------------------------------------------------------ Revenue
-  // ------------------------------------------------------------------ Demos (client demo logins and what they did)
-  const fmtMins = sec => { sec = num(sec); if (!sec) return '-'; const m = Math.round(sec / 60); return m < 1 ? '<1 min' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
-  const daysLeft = r => Math.ceil((new Date(r.expires_at) - Date.now()) / 86400000);
-  const demoState = r => daysLeft(r) <= 0 ? 'expired' : !r.first_open ? 'unopened' : daysLeft(r) <= 3 ? 'soon' : 'active';
-  const demoUntil = r => { const d = daysLeft(r);
-    return d <= 0 ? `<span class="badge lost">Ended ${fmtD(new Date(r.expires_at).toISOString())}</span>`
-      : `${fmtD(new Date(new Date(r.expires_at).getTime() + 5.5 * 3600e3).toISOString())}<span class="sub">${d <= 3 ? '<b style="color:var(--bad)">' + plural(d, 'day') + ' left</b>' : plural(d, 'day') + ' left'}</span>`; };
-  const KIND = { open: 'Opened the demo', click: 'Clicked', guide: 'How-to-use guide', download: 'Downloaded' };
-  function demoDetail(r) {
-    const m = document.createElement('div'); m.className = 'modal';
-    const ses = (r.sessions || []).map(s => `<tr><td>${fmtDT(s.started)}</td><td>${fmtDT(s.last)}</td><td class="num">${fmtMins(s.active_seconds)}</td><td class="hide-sm">${esc(s.device || '')}</td></tr>`).join('');
-    const evs = (r.recent || []).map(e => `<tr><td>${fmtDT(e.at)}</td><td>${esc(KIND[e.kind] || e.kind)}</td><td>${esc(e.label || '')}</td></tr>`).join('');
-    m.innerHTML = `<div class="card" role="dialog" aria-modal="true" aria-label="Demo activity" style="width:min(820px,100%)">
-      <div class="rowbtns" style="align-items:flex-start"><div style="flex:1"><h2 style="margin:0">${esc(r.demo)}</h2>
-        <p class="small muted" style="margin:.2rem 0 0">${esc(r.display_name || '')} · ${esc(r.email)}${r.company ? ' · ' + esc(r.company) : ''}${r.lead_id ? ` · <a href="#/lead/${encodeURIComponent(r.lead_id)}">${esc(r.lead_id)}</a>` : ''}</p></div>
-        <button class="btn" type="button" data-close>Close</button></div>
-      <div class="kpis" style="margin-top:.8rem">
-        <div class="kpi"><div class="v">${fmtDT(r.created_at) || '-'}</div><div class="l">Login created</div></div>
-        <div class="kpi"><div class="v">${r.sent_at ? fmtDT(r.sent_at) : '-'}</div><div class="l">Email sent</div></div>
-        <div class="kpi ${daysLeft(r) <= 3 ? 'alert' : ''}"><div class="v">${daysLeft(r) <= 0 ? 'Ended' : plural(daysLeft(r), 'day')}</div><div class="l">Access left</div></div>
-        <div class="kpi"><div class="v">${fmtN(r.visits)}</div><div class="l">Visits</div></div>
-        <div class="kpi"><div class="v">${fmtMins(r.active_seconds)}</div><div class="l">Time in demo</div></div>
-        <div class="kpi"><div class="v">${fmtN(r.clicks)}</div><div class="l">Clicks</div></div></div>
-      <h3 class="sub3">Visits</h3>${ses ? `<div class="tablewrap"><table><thead><tr><th>Started</th><th>Last activity</th><th class="num">Active time</th><th class="hide-sm">Device</th></tr></thead><tbody>${ses}</tbody></table></div>` : '<div class="empty">Not opened yet.</div>'}
-      <h3 class="sub3">What they clicked <span class="small muted">newest first${(r.recent || []).length >= 300 ? ', last 300' : ''}</span></h3>
-      ${evs ? `<div class="tablewrap" style="max-height:340px;overflow:auto"><table><thead><tr><th>When</th><th>Action</th><th>Button / tab</th></tr></thead><tbody>${evs}</tbody></table></div>` : '<div class="empty">No clicks yet.</div>'}
-      <p class="small muted note">Time counts only while the demo tab is on screen and in use. Typed text and files are never recorded.</p></div>`;
-    document.body.appendChild(m);
-    const close = () => m.remove();
-    m.querySelector('[data-close]').onclick = close; m.addEventListener('click', e => { if (e.target === m || e.target.closest('a')) close(); });
-    m.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); m.querySelector('[data-close]').focus();
-  }
-  async function Demos(tok, parts, q) {
-    const all = await API.demoActivity(); if (stale(tok)) return;
-    const st = { show: q.show || 'all', internal: q.internal === '1' };
-    const draw = () => {
-      const R = all.filter(r => st.internal || !r.internal);
-      const rows = R.filter(r => st.show === 'all' || demoState(r) === st.show || (st.show === 'live' && daysLeft(r) > 0));
-      const people = new Set(R.map(r => r.email)).size, opened = R.filter(r => r.first_open).length, live = R.filter(r => daysLeft(r) > 0);
-      view().innerHTML = `
-      <div class="head"><div><h1>Demos</h1><p class="muted small">Client demo logins on anvaaya.co.in/demo/: who has access, when it ends, and what they did. Live from the demo site.</p></div></div>
-      <div class="kpis">
-        <div class="kpi"><div class="v">${fmtN(people)}</div><div class="l">People with a login</div></div>
-        <div class="kpi"><div class="v">${fmtN(R.length)}</div><div class="l">Demos shared</div></div>
-        <div class="kpi"><div class="v">${fmtN(opened)}</div><div class="l">Opened</div></div>
-        <div class="kpi ${R.length - opened ? 'alert' : ''}"><div class="v">${fmtN(R.length - opened)}</div><div class="l">Not opened yet</div></div>
-        <div class="kpi ${live.filter(r => daysLeft(r) <= 3).length ? 'alert' : ''}"><div class="v">${fmtN(live.filter(r => daysLeft(r) <= 3).length)}</div><div class="l">Ending in 3 days</div></div>
-        <div class="kpi"><div class="v">${fmtMins(R.reduce((a, r) => a + num(r.active_seconds), 0))}</div><div class="l">Total time in demos</div></div></div>
-      <div class="filters"><label class="small">Show <select id="dShow">${opt([['all', 'All'], ['live', 'Access still open'], ['unopened', 'Not opened yet'], ['active', 'Opened'], ['soon', 'Ending in 3 days'], ['expired', 'Ended']], st.show)}</select></label>
-        <label class="small" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="dInt" ${st.internal ? 'checked' : ''} style="width:auto"> Include Team Anvaaya logins</label></div>
-      <div class="tablewrap"><table><thead><tr><th>Client</th><th>Demo</th><th class="hide-sm">Login created</th><th class="hide-sm">Email sent</th><th>Access until</th><th>Opened</th><th class="num">Visits</th><th class="num">Time</th><th class="num">Clicks</th></tr></thead>
-      <tbody id="dbody">${rows.map(r => `<tr class="click" data-i="${all.indexOf(r)}"><td>${esc(r.display_name || r.email)}${r.internal ? ' <span class="badge">Team</span>' : ''}<span class="sub">${esc(r.email)}${r.company ? ' · ' + esc(r.company) : ''}</span></td>
-        <td>${esc(r.demo)}</td><td class="hide-sm">${fmtDT(r.created_at)}</td><td class="hide-sm">${r.sent_at ? fmtDT(r.sent_at) : '<span class="badge">Not sent yet</span>'}</td><td>${demoUntil(r)}</td>
-        <td>${r.first_open ? fmtDT(r.first_open) + `<span class="sub">last ${fmtDT(r.last_seen)}</span>` : '<span class="badge">Not opened yet</span>'}</td>
-        <td class="num">${fmtN(r.visits)}</td><td class="num">${fmtMins(r.active_seconds)}</td><td class="num">${fmtN(r.clicks)}</td></tr>`).join('') ||
-        '<tr><td class="empty" colspan="9">No demo logins match this filter.</td></tr>'}</tbody></table></div>
-      <p class="small muted note">Click a row for every visit and click. Time counts only while the demo is on screen and in use; what clients type or load is never recorded.</p>`;
-      $('#dShow').onchange = e => { st.show = e.target.value; setUrl('#/demos' + qsOf({ show: st.show === 'all' ? '' : st.show, internal: st.internal ? '1' : '' })); draw(); };
-      $('#dInt').onchange = e => { st.internal = e.target.checked; setUrl('#/demos' + qsOf({ show: st.show === 'all' ? '' : st.show, internal: st.internal ? '1' : '' })); draw(); };
-      $('#dbody').onclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) demoDetail(all[+tr.dataset.i]); };
-    };
-    draw();
-  }
-
-  async function Revenue(tok) {
-    const [R, S] = await Promise.all([API.revenue(), API.revenueSummary()]); if (stale(tok)) return;
-    view().innerHTML = `
-      <div class="head"><div><h1>Revenue</h1><p class="muted small">MRR counts projects whose renewal date is today or later (or blank).</p></div>
-        <button class="btn primary" id="addR" type="button">Add project</button></div>
-      <div class="kpis">
-        <div class="kpi"><div class="v">${inr(S.mrr)}</div><div class="l">MRR</div></div>
-        <div class="kpi"><div class="v">${inr(S.billed)}</div><div class="l">Total billed</div></div>
-        <div class="kpi"><div class="v">${inr(S.received)}</div><div class="l">Received</div></div>
-        <div class="kpi ${num(S.outstanding) > 0 ? 'alert' : ''}"><div class="v">${inr(S.outstanding)}</div><div class="l">Outstanding</div></div>
-        <div class="kpi"><div class="v">${inr(S.profit)}</div><div class="l">Profit</div></div>
-        <div class="kpi"><div class="v">${(num(S.margin) * 100).toFixed(1)}%</div><div class="l">Margin</div></div>
-        <div class="kpi"><div class="v">${fmtN(S.customers)}</div><div class="l">Customers</div></div></div>
-      <div class="tablewrap"><table><thead><tr><th>Customer / project</th><th class="num hide-sm">Implementation</th><th class="num">MRR</th><th class="num hide-sm">Months</th><th class="num">Billed</th><th class="num">Outstanding</th><th class="num hide-sm">Profit</th><th class="num hide-sm">Margin</th><th>Payment</th><th class="hide-sm">Renewal</th></tr></thead>
-      <tbody id="rbody">${R.map(r => `<tr class="click" data-id="${esc(r.revenue_id)}"><td>${esc((r.leads && r.leads.company) || r.lead_id)}<span class="sub">${esc(r.project)} · ${esc(r.lead_id)}</span></td>
-        <td class="num hide-sm">${inr(r.implementation_charges)}</td><td class="num">${inr(r.mrr)}</td><td class="num hide-sm">${esc(r.months_billed)}</td><td class="num">${inr(r.total_billed)}</td>
-        <td class="num ${num(r.outstanding) > 0 ? 'overdue' : ''}">${inr(r.outstanding)}</td><td class="num hide-sm">${inr(r.profit)}</td><td class="num hide-sm">${pct(num(r.profit), num(r.total_billed))}</td>
-        <td><span class="badge">${esc(r.payment_status)}</span></td><td class="hide-sm">${fmtD(r.renewal_date)}</td></tr>`).join('') ||
-        '<tr><td class="empty" colspan="10">No revenue yet.</td></tr>'}</tbody></table></div>`;
-    const edit = r => {
-      const isNew = !r; r = r || { payment_status: 'Not invoiced', implementation_charges: 0, mrr: 0, months_billed: 0, third_party_costs: 0, delivery_costs: 0, amount_received: 0 };
-      const f = modal(isNew ? 'Add project' : 'Edit project', `<div class="fields">
-        <label class="full">Lead (type a company or Lead ID)<input name="lead_id" required list="leadPick" value="${esc(r.lead_id || '')}" autocomplete="off"><datalist id="leadPick"></datalist></label>
-        <label class="full">Project<input name="project" required value="${esc(r.project || '')}"></label>
-        <label>Implementation charges<input name="implementation_charges" type="number" min="0" step="1" value="${esc(r.implementation_charges)}"></label>
-        <label>Monthly recurring (MRR)<input name="mrr" type="number" min="0" step="1" value="${esc(r.mrr)}"></label>
-        <label>Months billed<input name="months_billed" type="number" min="0" step="1" value="${esc(r.months_billed)}"></label>
-        <label>Third-party costs<input name="third_party_costs" type="number" min="0" step="1" value="${esc(r.third_party_costs)}"></label>
-        <label>Delivery costs<input name="delivery_costs" type="number" min="0" step="1" value="${esc(r.delivery_costs)}"></label>
-        <label>Payment status<select name="payment_status">${opt(PAY_STATUS, r.payment_status)}</select></label>
-        <label>Amount received<input name="amount_received" type="number" min="0" step="1" value="${esc(r.amount_received)}"></label>
-        <label>Invoice date<input name="invoice_date" type="date" value="${esc(r.invoice_date || '')}"></label>
-        <label>Renewal date<input name="renewal_date" type="date" value="${esc(r.renewal_date || '')}"></label>
-        <label class="full">Notes<textarea name="notes">${esc(r.notes || '')}</textarea></label></div>`,
-      async f2 => {
-        const row = vals(f2, ['lead_id', 'project', 'implementation_charges', 'mrr', 'months_billed', 'third_party_costs', 'delivery_costs', 'payment_status', 'amount_received', 'invoice_date', 'renewal_date', 'notes'],
-          ['implementation_charges', 'mrr', 'months_billed', 'third_party_costs', 'delivery_costs', 'amount_received']);
-        if (!isNew) row.revenue_id = r.revenue_id;
-        await API.saveRevenue(row); toast('Saved'); route();
-      }, isNew ? null : async () => { await API.deleteRevenue(r.revenue_id); toast('Deleted'); route(); });
-      f.elements.lead_id.addEventListener('input', debounce(async e => {
-        const v = e.target.value.trim(); if (v.length < 2) return;
-        const hits = await API.searchLeads(v).catch(() => []);
-        f.querySelector('#leadPick').innerHTML = hits.map(h => `<option value="${esc(h.lead_id)}">${esc(h.company)}</option>`).join('');
-      }, 250));
-    };
-    $('#addR').onclick = () => edit();
-    $('#rbody').onclick = e => { const tr = e.target.closest('tr[data-id]'); if (tr) edit(R.find(r => r.revenue_id === tr.dataset.id)); };
-  }
-
   boot();
 })();
