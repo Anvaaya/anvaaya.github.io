@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:10.870
+Inventory and stock control for a shutter and gate automation workshop. All data here is a sample.
+
+00:00:10.867 --> 00:00:19.358
+Stock value, low stock, reserved, dead stock and pending purchases. Click a tile to open its list.
+
+00:00:20.867 --> 00:00:29.967
+Where the stock is. One bin is one item. The line across it is the reorder level, so an amber bin needs a refill.
+
+00:00:32.000 --> 00:00:35.835
+These items are at or below their reorder level.
+
+00:00:36.933 --> 00:00:46.927
+For every item: on hand, minus reserved, equals free. Below it, where the stock is, and its serial numbers.
+
+00:00:52.200 --> 00:01:00.045
+Try to issue more than there is. The system refuses, and tells you why. Nothing is posted.
+
+00:01:02.533 --> 00:01:09.727
+The reorder list suggests what to buy. One click makes a draft purchase order for each supplier.
+
+00:01:10.800 --> 00:01:14.256
+The drafts wait for the Owner's approval.
+
+00:01:19.333 --> 00:01:26.527
+Goods arrive in parts. Enter only what came today. The rest stays pending on the order.
+
+00:01:29.000 --> 00:01:37.071
+Every receipt, issue, return and transfer is one line in the stock ledger. Every balance is its sum.
+
+00:01:39.733 --> 00:01:47.545
+Which site has this motor? Search the serial number: the site, the fitting date and the warranty.
+
+00:01:50.333 --> 00:01:57.758
+Pick a standard shutter and the number of sets. You see at once what is available and what is short.
+
+00:01:57.733 --> 00:02:04.923
+Stock count: the store counts, gives a reason for each difference, and the Owner approves.
+
+00:02:09.667 --> 00:02:13.553
+Ageing shows money lying in slow and dead stock.
+
+00:02:16.067 --> 00:02:19.702
+Ten reports, each with Excel export.
+
+00:02:23.667 --> 00:02:31.971
+Bring your own Excel or CSV, with your own headings. What we read shows how each column is used.
+
+00:02:31.933 --> 00:02:38.145
+Problem rows are listed with the reason. Then every screen works on your items.
+
+00:02:41.067 --> 00:02:48.371
+The site team sees stock, jobs and serial numbers on a phone, without rates or values.
+
+00:02:48.333 --> 00:02:57.655
+This demo keeps data in this browser only. The live system shares one database on all your devices. Team Anvaaya.
