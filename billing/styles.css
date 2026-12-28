@@ -129,7 +129,7 @@ body{font-family:"Segoe UI",Arial,sans-serif;background:#e9ecf2;color:#1d2433;fo
 #doc .items .n{text-align:right;white-space:nowrap}
 #doc .items .c{text-align:center}
 #doc .items .d small{display:block;color:#6b7385;font-size:7.3pt}
-#doc .free td{background:#fff8e8!important}
+#doc .nil td{background:#fff8e8!important}
 #doc .pill{display:inline-block;background:#fca311;color:#14213d;font-weight:700;font-size:6.8pt;padding:.2mm 1.8mm;border-radius:3mm;margin-left:1mm}
 #doc .tot{width:100%}
 #doc .tot td{padding:1.1mm 2mm}
@@ -167,6 +167,8 @@ body{font-family:"Segoe UI",Arial,sans-serif;background:#e9ecf2;color:#1d2433;fo
 #doc .accept .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:3mm}
 #doc .accept .line{border-bottom:1px solid #1d2433;height:10mm}
 #doc .accept .cap{font-size:7.2pt;color:#6b7385;margin-top:.8mm}
+#doc .nda .intro{font-size:9pt}#doc .ndal{margin:0;padding-left:6mm;font-size:9pt;line-height:1.45}#doc .ndal li{margin-bottom:2.2mm}
+#doc .ndas{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:2mm}#doc .ndas img{height:15mm;display:block;margin:1mm 0 0 3mm}#doc .ndas .sp{height:16mm}#doc .ndas .line{border-bottom:1px solid #1d2433;margin-bottom:1.5mm}
 
 /* ================= PRINT: only the document ================= */
 @media print{

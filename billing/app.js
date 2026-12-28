@@ -16,7 +16,8 @@ var DEF_SET={
  trade:'Anvaaya',legal:'',address:'',state:'',gstin:'',pan:'',udyam:'',email:'',web:'anvaaya.co.in',tagline:'',
  accName:'',bank:'',accNo:'',accType:'',ifsc:'',upi:'',payLink:'',showPay:true,acceptLink:'',termsUrl:'',
  dueDays:15,validDays:15,interest:'',city:'',prefix:'ANV',roundMode:'down',
- invTerms:'',quoteTerms:'',scope:'',assumptions:'',exclusions:''
+ invTerms:'',quoteTerms:'',scope:'',assumptions:'',exclusions:'',
+ ndaTerms:"**What is confidential:** all data, files, prices, formats, customer and supplier details, logins and business information that {customer} shares with Anvaaya, in any form.\n**Demos:** the demo login given to {customer}, and any data entered or uploaded in the demo, will not be shared with anyone outside {customer}'s company. The demo itself shows sample data only.\n**Use of data:** Anvaaya will use the data only to set up, test and support this system. It will not be sold, used for marketing, or shown to or used for any other customer.\n**At go-live:** the data shared for go-live is confidential and stays in {customer}'s own account. Anvaaya will not keep a copy. Any files received for setup or testing will be deleted within 7 days after go-live, and this will be confirmed in writing.\n**Access:** only Anvaaya team members who need the data for this work may access it. Access is removed when support ends, or earlier if {customer} asks.\n**Service providers:** data may be handled only by the hosting and software services needed for this work, and the hosting is chosen with {customer}'s approval.\n**If there is a data problem:** Anvaaya will inform {customer} without delay after learning of any loss or unauthorised access, and will help to correct it.\n**Both sides:** {customer} will keep Anvaaya's demo login, prices and designs confidential in the same way.\n**Exceptions:** information that is already public, was already lawfully known, or must be disclosed by law.\n**Period and law:** this applies from the date of Anvaaya's signature, during the work and for 3 years after it ends. Indian law applies, with {city} courts having jurisdiction.",signName:'',signRole:'Authorised signatory'
 };
 
 /* ---------- storage (every call guarded) ---------- */
@@ -25,13 +26,31 @@ var DEF_SET={
 var S={};
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+/* 28-Dec-2026: the first-month offer was withdrawn. Text stored before that (settings, catalogue, unsaved drafts) is brought to
+   the new wording when it is loaded; prices and discounts are not touched, and issued documents are never changed. */
+function tidyText(t){
+ if(typeof t!=='string')return t;
+ return t.split('\n').filter(function(x){return !/^\s*\*\*free pilot:\*\*/i.test(x);}).map(function(x){
+  if(/^\s*\*?\s*free pilot build\s*\|/i.test(x))x=x.replace(/^[^|]*\|/,'Build & testing |').replace(/Weeks 1(\s*[-\u2013]\s*4\s*)$/,'Weeks 2$1');
+  return x.replace(/\bMonth 2 onwards\b/g,'After go-live').replace(/\bduring the pilot\b/g,'during the build');}).join('\n');
+}
+function tidySet(o){if(o&&typeof o==='object')['quoteTerms','scope','assumptions'].forEach(function(k){if(k in o)o[k]=tidyText(o[k]);});return o;}
+function tidyCat(a){return Array.isArray(a)?a.filter(function(c){return !(c&&c.id==='pilot'&&/pilot|free/i.test(c.name));}).map(function(c){if(c&&c.src)c.src=String(c.src).replace('AI assistant pilot ','AI assistant ');return c;}):a;}
+function tidyDoc(d){
+ if(!d||d.status!=='draft')return d;
+ tidySet(d);(d.lines||[]).forEach(function(l){
+  if(/^Month 1 pilot\b/i.test(l.name))l.name='Monthly run & support';
+  if(/^First month free\b/i.test(l.desc))l.desc='Scheduled runs, monitoring, minor changes up to 4 hrs';
+  if(/^\s*(free pilot|month 1 free)\s*$/i.test(l.pill))l.pill='';});
+ return d;
+}
 function loadAll(){
- var st=lsGet('settings',null);S.settings=Object.assign({},DEF_SET,st&&typeof st==='object'?st:{});
- var c=lsGet('catalogue',null);S.catalogue=Array.isArray(c)?c:clone(BUILTIN);
+ var st=lsGet('settings',null);S.settings=Object.assign({},DEF_SET,tidySet(st&&typeof st==='object'?st:{}));
+ var c=lsGet('catalogue',null);S.catalogue=Array.isArray(c)?tidyCat(c):clone(BUILTIN);
  var cu=lsGet('customers',null);S.customers=Array.isArray(cu)?cu:[];
  var ct=lsGet('counters',null);S.counters=ct&&typeof ct==='object'?ct:{};
  var h=lsGet('history',null);S.history=Array.isArray(h)?h:[];
- var cur=lsGet('current',null);S.cur=cur&&cur.lines?cur:newDoc('inv');
+ var cur=lsGet('current',null);S.cur=cur&&cur.lines?tidyDoc(cur):newDoc('inv');
 }
 function saveAll(){lsSet('settings',S.settings);lsSet('catalogue',S.catalogue);lsSet('customers',S.customers);lsSet('counters',S.counters);lsSet('history',S.history);lsSet('current',S.cur);}
 var curT=null;function saveCur(){clearTimeout(curT);curT=setTimeout(function(){lsSet('current',S.cur);},250);}
@@ -96,7 +115,7 @@ function calc(doc,sup){
  var pos=effPos(doc,sup),intra=pos===sup.state;
  var lines=doc.lines.map(function(l){
   var qty=num(l.qty),rate=num(l.rate),gross=r2(qty*rate),dv=Math.max(0,Math.min(parseDisc(l.disc,gross),gross)),tx=r2(gross-dv);
-  return {src:l,name:l.name||'',desc:l.desc||'',sac:l.sac||'',unit:l.unit||'once',pill:l.pill||'',optional:!!l.optional&&doc.type==='quo',qty:qty,rate:rate,gross:gross,disc:dv,taxable:tx,gst:r2(tx*0.18),free:gross>0&&tx===0};
+  return {src:l,name:l.name||'',desc:l.desc||'',sac:l.sac||'',unit:l.unit||'once',pill:l.pill||'',optional:!!l.optional&&doc.type==='quo',qty:qty,rate:rate,gross:gross,disc:dv,taxable:tx,gst:r2(tx*0.18),nil:gross>0&&tx===0};
  });
  var counted=lines.filter(function(l){return !l.optional;});
  var gm={},order=[];
@@ -109,13 +128,13 @@ function calc(doc,sup){
 }
 /* quotation summary cards */
 function quoteSummary(C){
- var pilot=C.lines.some(function(l){return l.free&&!l.optional;});
+ var nil=C.lines.some(function(l){return l.nil&&!l.optional;});
  var once=0,month=0,oL=[],mL=[];
- C.lines.forEach(function(l,i){if(l.optional||l.free)return;var L=String.fromCharCode(65+i);if(l.unit==='month'){month=r2(month+l.taxable);mL.push(L);}else{once=r2(once+l.taxable);oL.push(L);}});
- var months=pilot?11:12;
+ C.lines.forEach(function(l,i){if(l.optional||l.nil)return;var L=String.fromCharCode(65+i);if(l.unit==='month'){month=r2(month+l.taxable);mL.push(L);}else{once=r2(once+l.taxable);oL.push(L);}});
+ var months=nil?11:12;
  var first=r2(once+month),firstG=Math.round(first*0.18);
  var year=r2(once+month*months),yearG=Math.round(year*0.18);
- return {pilot:pilot,once:once,month:month,oL:oL,mL:mL,months:months,first:first,firstG:firstG,year:year,yearG:yearG};
+ return {nil:nil,once:once,month:month,oL:oL,mL:mL,months:months,first:first,firstG:firstG,year:year,yearG:yearG};
 }
 function docAmount(doc){var sup=supOf(doc),C=calc(doc,sup);if(doc.type==='inv')return C.T.grand;var q=quoteSummary(C);return Math.round(q.first+q.firstG);}
 
@@ -164,7 +183,7 @@ function renderInvoice(doc,sup,copyLabel){
   +(String(doc.delivery||'').trim()?'<div class="kv" style="margin-top:1mm"><b>Delivery</b><span>'+esc(doc.delivery)+'</span></div>':'')+'</div></div>';
  h+='<table class="items"><thead><tr><th style="width:5mm">#</th><th>Description of service</th><th style="width:15mm">SAC</th><th class="c" style="width:9mm">Qty</th><th class="n" style="width:19mm">Rate (&#8377;)</th><th class="n" style="width:19mm">Discount (&#8377;)</th><th class="n" style="width:22mm">Taxable value (&#8377;)</th></tr></thead><tbody>';
  C.lines.forEach(function(l,i){
-  h+='<tr'+(l.free?' class="free"':'')+'><td>'+(i+1)+'</td><td class="d">'+esc(l.name)+(l.free&&l.pill?' <span class="pill">'+esc(l.pill)+'</span>':'')+(l.desc?'<small>'+esc(l.desc)+'</small>':'')+'</td><td>'+esc(l.sac)+'</td><td class="c">'+fmtQty(l.qty)+'</td><td class="n">'+fmt(l.rate)+'</td><td class="n">'+fmt(l.disc)+'</td><td class="n">'+fmt(l.taxable)+'</td></tr>';
+  h+='<tr'+(l.nil?' class="nil"':'')+'><td>'+(i+1)+'</td><td class="d">'+esc(l.name)+(l.nil&&l.pill?' <span class="pill">'+esc(l.pill)+'</span>':'')+(l.desc?'<small>'+esc(l.desc)+'</small>':'')+'</td><td>'+esc(l.sac)+'</td><td class="c">'+fmtQty(l.qty)+'</td><td class="n">'+fmt(l.rate)+'</td><td class="n">'+fmt(l.disc)+'</td><td class="n">'+fmt(l.taxable)+'</td></tr>';
  });
  if(!C.lines.length)h+='<tr><td></td><td class="d"><span class="ph">[Add services from the catalogue]</span></td><td></td><td></td><td></td><td></td><td></td></tr>';
  h+='</tbody></table>';
@@ -177,8 +196,6 @@ function renderInvoice(doc,sup,copyLabel){
  var supSt=esc(stName(sup.state)||'the supplier state'),posSt=esc(stName(C.pos));
  var note=C.intra?'<b>Intra-state vs inter-state.</b> Supplier and place of supply are both '+supSt+', so CGST 9% + SGST 9%. A customer in another state gets one <b>IGST 18%</b> line instead; the total is the same.'
   :'<b>Intra-state vs inter-state.</b> Supplier is in '+supSt+' and the place of supply is '+posSt+', so one <b>IGST 18%</b> line applies instead of CGST 9% + SGST 9%; the total is the same.';
- var freeNos=[];C.lines.forEach(function(l,i){if(l.free)freeNos.push(i+1);});
- if(freeNos.length)note+='<br><b>Free month.</b> Line'+(freeNos.length>1?'s ':' ')+freeNos.join(', ')+(freeNos.length>1?' show':' shows')+' the first-month free pilot: normal rate, 100% discount, so taxable value and GST are &#8377;0.';
  h+='</div>';
  // totals
  h+='<div><table class="tot"><tr><td>Total taxable value</td><td>'+fmt(T.taxable)+'</td></tr>';
@@ -200,6 +217,19 @@ function renderInvoice(doc,sup,copyLabel){
  return h;
 }
 
+/* NDA: last page of every quotation dated 28-Dec-2026 or later (owner's ruling) */
+function signHtml(){var v=String(S.settings.signImg||'');return /^data:image\/png;base64,/.test(v)?'<img src="'+esc(v)+'" alt="Signature">':'<div class="sp"><span class="ph">[Signature not loaded]</span></div>';}
+function ndaOn(doc){return doc.type==='quo'&&String(doc.date||'')>='2026-12-28';}
+function renderNda(doc,sup,no){
+ var c=doc.cust,cn=String(c.name||'').trim(),ctx={customer:cn?esc(cn):'<span class="ph">[Customer name]</span>',city:ph(sup.city,'[City]')};
+ var h='<div class="page nda">'+ribbon(doc)+band(sup,'NDA','Confidentiality &amp; data security');
+ h+='<p class="intro">This agreement is part of quotation <b>'+esc(no)+'</b> dated '+fmtD(doc.date)+', between <b>'+esc(sup.trade)+'</b> (GSTIN '+ph(sup.gstin,'[GSTIN]')+') and <b>'+ctx.customer+'</b>. It explains how the demos and your data are protected and used.</p>';
+ h+='<h2>Data security and data use</h2><ol class="ndal">'+linesOf(sup.ndaTerms).map(function(t){return '<li>'+tok(t,ctx)+'</li>';}).join('')+'</ol>';
+ h+='<h2>Signatures</h2><div class="ndas"><div class="box"><div class="lbl">For '+esc(sup.trade)+'</div>'+signHtml()+'<div class="line"></div><div class="small"><b>'+ph(sup.signName,'[Name]')+'</b>, '+esc(sup.signRole)+'<br>Signed electronically on '+fmtD(doc.date)+'</div></div>'
+  +'<div class="box"><div class="lbl">For '+ctx.customer+'</div><div class="sp"></div><div class="line"></div><div class="small">Name, designation and signature<br>Date and company seal</div></div></div>';
+ h+='<div class="foot"><span>NDA to quotation '+esc(no)+'</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 3 of 3</span></div></div>';
+ return h;
+}
 function renderQuote(doc,sup){
  var C=calc(doc,sup),c=doc.cust,no=doc.no||nextNo('quo',doc.date),Q=quoteSummary(C),ctx=tokCtx(doc,sup);
  var h='<div class="page">'+ribbon(doc)+band(sup,'QUOTATION','Proposal &amp; price estimate');
@@ -210,35 +240,33 @@ function renderQuote(doc,sup){
  var sc=linesOf(doc.scope);
  if(sc.length){
   h+='<h2>Scope summary</h2><table class="items scope"><thead><tr><th style="width:5mm">#</th><th style="width:34mm">Phase</th><th>Deliverables</th><th style="width:26mm">Timeline</th></tr></thead><tbody>';
-  sc.forEach(function(row,i){var free=row.charAt(0)==='*';if(free)row=row.slice(1).trim();var p=row.split('|').map(function(x){return x.trim();});
-   h+='<tr'+(free?' class="free"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(p[0]||'')+'</b>'+(free?' <span class="pill">MONTH 1 FREE</span>':'')+'</td><td>'+esc(p[1]||'')+'</td><td>'+esc(p[2]||'')+'</td></tr>';});
+  sc.forEach(function(row,i){var hi=row.charAt(0)==='*';if(hi)row=row.slice(1).trim();var p=row.split('|').map(function(x){return x.trim();});
+   h+='<tr'+(hi?' class="nil"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(p[0]||'')+'</b></td><td>'+esc(p[1]||'')+'</td><td>'+esc(p[2]||'')+'</td></tr>';});
   h+='</tbody></table>';
  }
  h+='<h2>Pricing</h2><table class="items price"><thead><tr><th style="width:5mm">#</th><th>Item</th><th style="width:14mm">SAC</th><th style="width:22mm">Basis</th><th class="n" style="width:21mm">Amount (&#8377;)</th><th class="n" style="width:20mm">GST 18% (&#8377;)</th><th class="n" style="width:22mm">Total (&#8377;)</th></tr></thead><tbody>';
  var optL=[];
  C.lines.forEach(function(l,i){var L=String.fromCharCode(65+i);if(l.optional)optL.push(L);
-  var basis=l.free?'Month 1':(UNITS[l.unit]||'')+(l.qty!==1?' &times; '+fmtQty(l.qty):'');
-  h+='<tr class="'+(l.free?'free':'')+(l.optional?' opt':'')+'"><td>'+L+'</td><td class="d">'+(l.optional?'Optional: '+esc(l.name):'<b>'+esc(l.name)+'</b>')+(l.desc?'<small>'+esc(l.desc)+'</small>':'')+'</td><td>'+esc(l.sac)+'</td><td>'+basis+'</td><td class="n">'+fmt(l.taxable)+'</td><td class="n">'+fmt(l.gst)+'</td><td class="n">'+fmt(l.taxable+l.gst)+'</td></tr>';});
+  var basis=(UNITS[l.unit]||'')+(l.qty!==1?' &times; '+fmtQty(l.qty):'');
+  h+='<tr class="'+(l.nil?'nil':'')+(l.optional?' opt':'')+'"><td>'+L+'</td><td class="d">'+(l.optional?'Optional: '+esc(l.name):'<b>'+esc(l.name)+'</b>')+(l.desc?'<small>'+esc(l.desc)+'</small>':'')+'</td><td>'+esc(l.sac)+'</td><td>'+basis+'</td><td class="n">'+fmt(l.taxable)+'</td><td class="n">'+fmt(l.gst)+'</td><td class="n">'+fmt(l.taxable+l.gst)+'</td></tr>';});
  if(!C.lines.length)h+='<tr><td></td><td class="d"><span class="ph">[Add services from the catalogue]</span></td><td></td><td></td><td></td><td></td><td></td></tr>';
  h+='</tbody></table>';
  h+='<div class="small" style="margin-top:1.4mm;position:relative;z-index:1">GST is charged separately at 18%: CGST 9% + SGST 9% within '+esc(stName(sup.state)||'the supplier state')+', or IGST 18% for a customer in another state.'+(optL.length?' Prices exclude optional item'+(optL.length>1?'s ':' ')+optL.join(', ')+' unless selected.':'')+'</div>';
  // summary cards
- var c1=Q.pilot?'<div class="card"><div class="small">To start (Month 1 pilot)</div><div class="v">&#8377; 0</div><div class="small">No advance, no card needed</div></div>'
-  :'<div class="card"><div class="small">One-time (incl. GST)</div><div class="v">&#8377; '+fmt0(Q.once+Math.round(Q.once*0.18))+'</div><div class="small">'+fmt0(Q.once)+' + GST '+fmt0(Math.round(Q.once*0.18))+'</div></div>';
- var parts=[];if(Q.once)parts.push((Q.oL.length===1?'One-time ':'One-time ')+fmt0(Q.once));if(Q.month)parts.push((Q.pilot?'Month 2 ':'Month 1 ')+fmt0(Q.month));
- var c2='<div class="card"><div class="small">First invoice'+(Q.pilot?', after pilot sign-off':'')+'</div><div class="v">&#8377; '+fmt0(Q.first+Q.firstG)+'</div><div class="small">'+(parts.join(' + ')||'0')+' + GST '+fmt0(Q.firstG)+'</div></div>';
+ var c1='<div class="card"><div class="small">One-time (incl. GST)</div><div class="v">&#8377; '+fmt0(Q.once+Math.round(Q.once*0.18))+'</div><div class="small">'+fmt0(Q.once)+' + GST '+fmt0(Math.round(Q.once*0.18))+'</div></div>';
+ var parts=[];if(Q.once)parts.push((Q.oL.length===1?'One-time ':'One-time ')+fmt0(Q.once));if(Q.month)parts.push((Q.nil?'Monthly ':'Month 1 ')+fmt0(Q.month));
+ var c2='<div class="card"><div class="small">First invoice'+(Q.nil?', after go-live':'')+'</div><div class="v">&#8377; '+fmt0(Q.first+Q.firstG)+'</div><div class="small">'+(parts.join(' + ')||'0')+' + GST '+fmt0(Q.firstG)+'</div></div>';
  var c3lbl=Q.month?'Year-1 estimate ('+(Q.oL.length?Q.oL.join(' + ')+' + ':'')+Q.months+' months of '+Q.mL.join(' + ')+')':'Total quoted (excl. optional)';
  var c3='<div class="card dark"><div class="small">'+c3lbl+'</div><div class="v">&#8377; '+fmt0(Q.year+Q.yearG)+'</div><div class="small">'+fmt0(Q.year)+' + GST '+fmt0(Q.yearG)+'<br>'+rupeesWords(Q.year+Q.yearG)+'</div></div>';
  h+='<div class="sum">'+c1+c2+c3+'</div>';
- h+='<div class="foot"><span>Quotation '+esc(no)+' &middot; Not a tax invoice</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 1 of 2</span></div></div>';
+ h+='<div class="foot"><span>Quotation '+esc(no)+' &middot; Not a tax invoice</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 1 of '+(ndaOn(doc)?3:2)+'</span></div></div>';
 
  // ---- page 2
  h+='<div class="page">'+ribbon(doc);
  h+='<h2 style="margin-top:4mm">Payment schedule</h2><table class="items"><thead><tr><th style="width:5mm">#</th><th>Milestone</th><th style="width:44mm">When invoiced</th><th class="n" style="width:22mm">Amount (&#8377;)</th><th class="n" style="width:20mm">GST (&#8377;)</th><th class="n" style="width:22mm">Total (&#8377;)</th></tr></thead><tbody>';
  var k=0;
- if(Q.pilot){k++;h+='<tr class="free"><td>'+k+'</td><td>Pilot start</td><td>On acceptance of this quote</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr>';}
- C.lines.forEach(function(l,i){if(l.optional||l.free)return;k++;var L=String.fromCharCode(65+i);
-  var when=l.unit==='month'?(Q.pilot?'1st of each month from Month 2, in advance':'1st of each month, in advance'):l.unit==='hour'?'Monthly, as used, in arrears':(Q.pilot?'On go-live sign-off, end of Month 1':'On acceptance / go-live');
+ C.lines.forEach(function(l,i){if(l.optional||l.nil)return;k++;var L=String.fromCharCode(65+i);
+  var when=l.unit==='month'?(Q.nil?'1st of each month after go-live, in advance':'1st of each month, in advance'):l.unit==='hour'?'Monthly, as used, in arrears':(Q.nil?'On go-live sign-off':'On acceptance / go-live');
   h+='<tr><td>'+k+'</td><td>'+esc(l.name)+' ('+L+')</td><td>'+when+'</td><td class="n">'+fmt(l.taxable)+'</td><td class="n">'+fmt(l.gst)+'</td><td class="n">'+fmt(l.taxable+l.gst)+'</td></tr>';});
  h+='</tbody></table><div class="small" style="margin-top:1.4mm;position:relative;z-index:1">Each invoice is due within '+esc(doc.dueDays||sup.dueDays)+' days. Pay by bank transfer or UPI.</div>';
  var as=linesOf(doc.assumptions),ex=linesOf(doc.exclusions);
@@ -252,7 +280,8 @@ function renderQuote(doc,sup){
  h+='<div class="accept"><div style="display:flex;justify-content:space-between;align-items:center;gap:4mm"><div><div class="lbl" style="margin:0">Acceptance</div><div class="small">Accept online in one click, or sign and email this page to '+esc(sup.email)+'.</div></div>'
   +'<div style="text-align:right"><a class="btn" href="'+(al?esc(hrefOf(al)):'#')+'">Accept quotation online &rarr;</a><div class="small" style="margin-top:.8mm">'+(al?esc(al):'<span class="ph">[anvaaya.co.in/q/'+esc(slugNo(no))+']</span>')+'</div></div></div>'
   +'<div class="g3"><div><div class="line"></div><div class="cap">For '+(String(c.name||'').trim()?esc(c.name):'the customer')+': name &amp; signature</div></div><div><div class="line"></div><div class="cap">Designation &amp; date</div></div><div><div class="line"></div><div class="cap">Company seal / PO number</div></div></div></div>';
- h+='<div class="foot"><span>This quotation is not a tax invoice. Computer-generated.</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 2 of 2</span></div></div>';
+ h+='<div class="foot"><span>This quotation is not a tax invoice. Computer-generated.</span><span>'+esc(sup.trade)+(sup.web?' &middot; '+esc(sup.web):'')+' &middot; Page 2 of '+(ndaOn(doc)?3:2)+'</span></div></div>';
+ if(ndaOn(doc))h+=renderNda(doc,sup,no);
  return h;
 }
 
@@ -309,13 +338,13 @@ function renderLines(){
    +'<label class="ui-l">Rate &#8377;<input data-lf="rate" type="number" step="any" min="0" value="'+esc(l.rate)+'"></label>'
    +'<label class="ui-l">Discount<input data-lf="disc" value="'+esc(l.disc)+'" placeholder="&#8377; or %"></label></div>'
    +'<div class="ui-lf"><span class="tx" data-tx="'+i+'"></span><label class="ui-chk qonly"><input type="checkbox" data-lf="optional"'+(l.optional?' checked':'')+'> Optional item</label>'
-   +'<label class="ui-chk">Badge <input data-lf="pill" value="'+esc(l.pill)+'" placeholder="e.g. FREE PILOT" style="width:110px;padding:4px 6px;font-size:12px"></label></div></div>';
+   +'<label class="ui-chk">Badge <input data-lf="pill" value="'+esc(l.pill)+'" placeholder="Optional" style="width:110px;padding:4px 6px;font-size:12px"></label></div></div>';
  }).join(''):'<div class="ui-empty">No lines yet. Pick a service above and click Add, or add a custom line.</div>';
  updateLineTotals();
 }
 function updateLineTotals(){
  var C=calc(S.cur,supOf(S.cur));
- C.lines.forEach(function(l,i){var el=document.querySelector('[data-tx="'+i+'"]');if(el)el.textContent='Taxable \u20b9'+fmt(l.taxable)+(l.free?'  (free)':'')+'  \u00b7  GST \u20b9'+fmt(l.gst);});
+ C.lines.forEach(function(l,i){var el=document.querySelector('[data-tx="'+i+'"]');if(el)el.textContent='Taxable \u20b9'+fmt(l.taxable)+(l.nil?'  (100% discount)':'')+'  \u00b7  GST \u20b9'+fmt(l.gst);});
 }
 function renderEdTotals(){
  var d=S.cur,C=calc(d,supOf(d)),T=C.T,h='';
@@ -336,7 +365,7 @@ function confirmDiscard(){
  if(!d.lines.length&&!String(d.cust.name||'').trim())return true;
  return confirm('Discard the current unsaved draft?');
 }
-function loadDoc(doc){S.cur=doc;lsSet('current',S.cur);fillEditor();showTab('create');window.scrollTo(0,0);}
+function loadDoc(doc){S.cur=tidyDoc(doc);lsSet('current',S.cur);fillEditor();showTab('create');window.scrollTo(0,0);}
 
 function issue(){
  var d=S.cur;
@@ -349,7 +378,7 @@ function issue(){
   if(no.length>16){toast('Number '+no+' is longer than the 16-character GST limit. Shorten the prefix in Settings.');return false;}
   d.no=no;d.status='issued';d.issuedAt=new Date().toISOString();S.counters[ctrKey(d.type,d.date)]=n;
  }
- d.sup=clone(S.settings);d.updatedAt=new Date().toISOString();d.amount=docAmount(d);d.taxable=calc(d,supOf(d)).T.taxable;
+ d.sup=clone(S.settings);delete d.sup.signImg;d.updatedAt=new Date().toISOString();d.amount=docAmount(d);d.taxable=calc(d,supOf(d)).T.taxable;
  var i=S.history.findIndex(function(x){return x.id===d.id;});
  if(i>=0)S.history[i]=clone(d);else S.history.push(clone(d));
  if(d.type==='inv'&&d.fromQuote){var q=S.history.filter(function(x){return x.id===d.fromQuote;})[0];if(q&&q.status==='issued'){q.status='converted';q.convertedTo=d.no;}}
@@ -416,7 +445,7 @@ function renderCustomers(){
 var SET_FIELDS=[
  ['Business',[['trade','Trade name'],['legal','Legal name (proprietor, as on GST)'],['address','Registered address','ta'],['state','State of GST registration','state'],['gstin','GSTIN'],['pan','PAN'],['udyam','Udyam no.'],['email','Email'],['web','Website'],['tagline','Tagline in header']]],
  ['Bank & payment',[['accName','Account name'],['bank','Bank / branch'],['accNo','Account no.'],['accType','Account type'],['ifsc','IFSC'],['upi','UPI ID'],['payLink','Pay-online link ({no} = document no.)'],['showPay','Show the Pay-online box on invoices','chk'],['acceptLink','Accept-quote link ({no} = quote no.)']]],
- ['Defaults & terms',[['prefix','Number prefix (3 letters keeps it within 16 characters)'],['roundMode','Invoice round-off','round'],['dueDays','Invoice due in (days)','num'],['validDays','Quote valid for (days)','num'],['interest','Late interest per month, e.g. 1.5%'],['city','Jurisdiction city'],['termsUrl','Full terms URL'],['invTerms','Invoice terms (one per line; {dueDays} {interest} {city}; **bold**)','ta'],['quoteTerms','Quotation terms (one per line)','ta'],['scope','Default quote scope (Phase | Deliverables | Timeline)','ta'],['assumptions','Default quote assumptions','ta'],['exclusions','Default quote exclusions ({hourly} = hourly rate)','ta']]]
+ ['Defaults & terms',[['prefix','Number prefix (3 letters keeps it within 16 characters)'],['roundMode','Invoice round-off','round'],['dueDays','Invoice due in (days)','num'],['validDays','Quote valid for (days)','num'],['interest','Late interest per month, e.g. 1.5%'],['city','Jurisdiction city'],['termsUrl','Full terms URL'],['invTerms','Invoice terms (one per line; {dueDays} {interest} {city}; **bold**)','ta'],['quoteTerms','Quotation terms (one per line)','ta'],['ndaTerms','NDA page, last page of every quotation (one clause per line; {customer} {city}; **bold**)','ta'],['signName','NDA signed by'],['signRole','Signatory role'],['scope','Default quote scope (Phase | Deliverables | Timeline)','ta'],['assumptions','Default quote assumptions','ta'],['exclusions','Default quote exclusions ({hourly} = hourly rate)','ta']]]
 ];
 function renderSettings(){
  $('#setForm').innerHTML=SET_FIELDS.map(function(g){
@@ -443,12 +472,12 @@ function downloadBackup(){
 }
 function importData(obj){
  if(!obj||obj.app!=='anvaaya-billing')throw new Error('This is not an Anvaaya billing backup file');
- S.settings=Object.assign({},DEF_SET,obj.settings||{});
- S.catalogue=Array.isArray(obj.catalogue)?obj.catalogue:clone(BUILTIN);
+ S.settings=Object.assign({},DEF_SET,tidySet(obj.settings||{}));
+ S.catalogue=Array.isArray(obj.catalogue)?tidyCat(obj.catalogue):clone(BUILTIN);
  S.customers=Array.isArray(obj.customers)?obj.customers:[];
  S.counters=obj.counters&&typeof obj.counters==='object'?obj.counters:{};
  S.history=Array.isArray(obj.history)?obj.history:[];
- S.cur=obj.current&&obj.current.lines?obj.current:newDoc('inv');
+ S.cur=obj.current&&obj.current.lines?tidyDoc(obj.current):newDoc('inv');
  saveAll();refreshAll();
 }
 
@@ -609,6 +638,7 @@ function applyServer(D){
   customers:D.customers,history:D.history,current:D.current};
  KV_KEYS.forEach(function(k){SNAP[k]=MEM[k]==null?undefined:JSON.stringify(MEM[k]);});
  SNAP.customers=snapArr(MEM.customers);SNAP.history=snapArr(MEM.history);SNAP.current=MEM.current?JSON.stringify(MEM.current):undefined;
+ tidySet(MEM.settings);MEM.catalogue=tidyCat(MEM.catalogue);BUILTIN=tidyCat(BUILTIN);tidyDoc(MEM.current);   // old wording in stored text (28-Dec)
 }
 /* Coming back to the tab: pick up what others issued / edited (keeps numbering in step across devices). */
 var lastRefresh=0;
@@ -631,7 +661,8 @@ window.addEventListener('focus',refreshShared);
 /* ---- import from the offline tool (this browser's storage, or its backup file); adds, never overwrites ---- */
 function portalImport(obj,from){
  if(!obj||obj.app!=='anvaaya-billing')throw new Error('This is not an Anvaaya billing backup file');
- var cu=Array.isArray(obj.customers)?obj.customers:[],hi=Array.isArray(obj.history)?obj.history:[],ca=Array.isArray(obj.catalogue)?obj.catalogue:[],ct=obj.counters&&typeof obj.counters==='object'?obj.counters:{};
+ var cu=Array.isArray(obj.customers)?obj.customers:[],hi=Array.isArray(obj.history)?obj.history:[],ca=Array.isArray(obj.catalogue)?tidyCat(obj.catalogue):[],ct=obj.counters&&typeof obj.counters==='object'?obj.counters:{};
+ tidySet(obj.settings);
  var haveId={},haveNo={},haveCu={},haveCa={};
  S.history.forEach(function(d){haveId[d.id]=1;if(d.no)haveNo[d.no]=1;});
  S.customers.forEach(function(c){haveCu[String(c.name||'').trim().toLowerCase()]=1;haveCu['#'+c.id]=1;});
