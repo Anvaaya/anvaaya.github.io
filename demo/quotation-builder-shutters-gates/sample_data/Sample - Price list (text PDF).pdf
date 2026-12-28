@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 859 >>
+stream
+BT /F1 14 Tf 40 545 Td (Price list - fictional sample) Tj ET
+BT /F1 10 Tf 40 510 Td (Code) Tj ET
+BT /F1 10 Tf 130 510 Td (Item Description) Tj ET
+BT /F1 10 Tf 430 510 Td (Unit) Tj ET
+BT /F1 10 Tf 530 510 Td (Rate \(Rs\)) Tj ET
+BT /F1 10 Tf 640 510 Td (Weight kg) Tj ET
+BT /F1 10 Tf 40 490 Td (PD-1) Tj ET
+BT /F1 10 Tf 130 490 Td (Rolling shutter, galvanium strips) Tj ET
+BT /F1 10 Tf 430 490 Td (Sq.m) Tj ET
+BT /F1 10 Tf 530 490 Td (3,650.00) Tj ET
+BT /F1 10 Tf 640 490 Td (12) Tj ET
+BT /F1 10 Tf 40 472 Td (PD-2) Tj ET
+BT /F1 10 Tf 130 472 Td (Swing gate, open grill, MS) Tj ET
+BT /F1 10 Tf 430 472 Td (Sq.m) Tj ET
+BT /F1 10 Tf 530 472 Td (4,250.00) Tj ET
+BT /F1 10 Tf 640 472 Td (22) Tj ET
+BT /F1 10 Tf 40 454 Td (PD-3) Tj ET
+BT /F1 10 Tf 130 454 Td (Shutter motor 600 kg) Tj ET
+BT /F1 10 Tf 430 454 Td (Nos) Tj ET
+BT /F1 10 Tf 530 454 Td (22,400.00) Tj ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001151 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1248
+%%EOF
