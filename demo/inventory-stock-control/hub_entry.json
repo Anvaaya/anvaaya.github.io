@@ -1,0 +1,24 @@
+{
+  "id": "inventory-stock-control",
+  "name": "Inventory & Stock Control",
+  "folder": "Anvaaya Demo - Inventory & Stock Control",
+  "status": "live",
+  "category": "Inventory · Stores",
+  "summary": "Stock control for a small maker and installer of shutters, gates and entrance automation: item master, stock ledger, goods receipt against orders, issue to jobs, returns, van stock, reservations, reorder list, serial numbers with warranty, stock counts with approval, bill of materials and ageing.",
+  "solves": "Stock is kept in Excel or a register: nobody knows what is really free, material promised to one site goes to another, motors cannot be traced to a site for warranty, and orders are placed after stock has run out. Here every balance is the sum of one ledger, and an entry that would take stock below zero is refused.",
+  "features": [
+    "Stock ledger as the single source of truth, with a check that adds every entry up again",
+    "Store, workshop, site vans and a repair shelf, with transfers between them",
+    "Goods receipt against purchase orders: part deliveries, rejected pieces, repeated challans refused",
+    "Issue to job and return from site; negative stock blocked with a clear message",
+    "Reservations: free stock = on hand less reserved, so one job cannot take another job's material",
+    "Reorder list that makes draft purchase orders, approved by the Owner",
+    "Serial numbers for motors and control units: which site, history, warranty date",
+    "Physical count with difference, reason and approval",
+    "Bill of materials for standard shutters and gates: what can be made, what is short",
+    "Ageing, slow and dead stock; 10 reports with Excel and CSV export",
+    "Reads your own Excel, CSV or text PDF by its headings, with problem rows shown before import",
+    "Owner, Store and Site team roles; works on a phone"
+  ],
+  "tip": "Try to issue more than the balance in \"Receive & issue\", then search serial SH300-1004 to see its site and warranty. Files to try the import with are in the \"Demo video & sample files\" page."
+}
