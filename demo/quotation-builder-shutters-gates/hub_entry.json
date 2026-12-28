@@ -1,0 +1,20 @@
+{
+  "id": "quotation-builder-shutters-gates",
+  "name": "Quotation Builder: Shutters, Gates & Entrance Automation",
+  "folder": "Anvaaya Demo - Quotation Builder (Shutters & Gates)",
+  "status": "live",
+  "category": "Sales · Shutters & gates",
+  "summary": "Quotation builder for a maker and installer of rolling shutters, gates and entrance automation: opening size in, area, weight and motor suggestion out, then accessories, fabrication, transport, installation, AMC, GST and a printable quotation. All prices, sizes and weights are sample values.",
+  "solves": "Quotations for shutters and gates are worked out on paper or in spreadsheets, so areas, motor sizes, discounts and GST go wrong, and nobody can find what was quoted before the site size changed. One screen prices each opening the same way every time and keeps every revision.",
+  "features": [
+    "Eight product families: rolling shutter, sliding gate, swing gate, boom barrier, automatic sliding door, garage door, retractable gate and industrial sliding door",
+    "Area, weight and needed capacity from the opening size in m, mm or feet, with a motor suggested from the list and a warning when none fits",
+    "Accessories, fabrication, installation, transport and an optional AMC line, with full workings",
+    "Discount limit and margin floor: a quotation outside them needs manager approval before it can be marked sent",
+    "CGST and SGST in your own state, IGST elsewhere, with editable rates and the amount in words",
+    "Revisions R1, R2 with the old ones kept, status, follow-up dates and a quotation log",
+    "Print or save as PDF, Excel for the customer and a separate internal costing sheet",
+    "Reads the user's own price list, opening schedule, customers and past quotations by their headings, with a What we read check; rates per sq ft are changed to per sq m. After that only their rates and company details are used"
+  ],
+  "tip": "Click \"Load example quotation\", change a width and watch the motor and the total change. The sample files to try are in the \"Demo video & sample files\" tab."
+}
