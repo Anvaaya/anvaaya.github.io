@@ -1,0 +1,12 @@
+Reel Automation demo by Team Anvaaya - tools and licences
+
+Kokoro-82M v1.0 (voices)                Apache 2.0   vendor/voice/LICENSE_Kokoro_Apache-2.0.txt
+eSpeak NG 1.0.2, WebAssembly (sounds)   GPL-3.0      vendor/voice/ESPEAK-NG_LICENSE_GPL3.txt
+    Unchanged and kept as a separate file. Source code: https://github.com/espeak-ng/espeak-ng
+ONNX Runtime Web                        MIT          vendor/ort/LICENSE_onnxruntime_MIT.txt
+Whisper base (reads speech)             MIT          vendor/speech/LICENSE_Whisper_MIT.txt
+Transformers.js 3.8.1                   Apache 2.0   vendor/speech/LICENSE_transformers.js_Apache-2.0.txt
+Mediabunny 1.66.8 and its AAC encoder   MPL-2.0      vendor/media/LICENSE_MPL-2.0.txt
+    Source code: https://github.com/Vanilagy/mediabunny
+Fonts                                   SIL Open Font Licence 1.1
+Sample footage                          Pexels licence: https://www.pexels.com/license/
